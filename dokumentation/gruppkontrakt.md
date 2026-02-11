@@ -1,4 +1,4 @@
-# Gruppkontrakt GRUPPNAMN
+# Gruppkontrakt The Galactic Council
 
 ## Tidigare grupparbeteserfarenheter
 - Vilka är respektive gruppmedlems top 3 sämsta erfarenheter med grupparbeten? Vilka "negativa förväntningar" kommer ni in i detta med?
@@ -45,7 +45,7 @@ Via WA, så fort man vet.
   L:  0724480840
   A: 
   G: 
-  M:
+  M:  0733828870
 
 
 - Hur föredrar vi att jobba? Live-koda tillsammans? På egen hand? Ska vi göra kod-merges ihop?
