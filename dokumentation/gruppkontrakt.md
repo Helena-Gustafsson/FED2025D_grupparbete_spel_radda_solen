@@ -3,41 +3,74 @@
 ## Tidigare grupparbeteserfarenheter
 - Vilka är respektive gruppmedlems top 3 sämsta erfarenheter med grupparbeten? Vilka "negativa förväntningar" kommer ni in i detta med?
 
-> Exempel: Personer gör inte det dom har lovat inom utsatt tid, och säger att "dom jobbar på det", men det blir aldrig klart.
-
-> [!TIP]
-> Det är bra att få ur sig de negativa förväntningarna och att diskutera öppet kring tidigare erfarenheter. Ju öppnare ni är i er kommunikation nu, desto bättre grupparbete kommer ni att få. På en arbetsplats kanske man känner varandra redan och det finns andra "krav". Av någon anledning beter sig många annorlunda i en skolmiljö när det gäller grupparbeten :thinking:
+ Medlemmar som: inte bidrar, inte är aktiva, inte kommunicerar, inte håller det man lovar.
+ - Att man inte är öppen med hur man som person fungerar i grupparbete. Kan skapa friktion i gruppdynamiken.
+ - Prata med varandra om något skaver
 
 ## Mötestider
-Vilka dagar och tider jobbar vi gemensamt?
+Vi har ett stående möte vardagar mellan 09.00 - 11.00
+Beroende på hur Wael jobbar får vi hitta en annan lösning, oavsett är daily obligatorisk för att stämma av. Om Wael arbetat på kvällen innan behöver vi få en status-update. 
+De dagar W arbetar kan han vara med på daily 15min, därefter arbetar han utifrån vad vi kommit fram till under resterande möte/delegation på kvällen. 
 
-Ni ska planera in:
 
-- Daily standup _varje vardag_. Det får gärna vara samma tid så att det är lätt att komma ihåg, men det är upp till gruppen att bestämma. Ni ska fylla i en loggbok dagligen med er daily.
+Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 09.00 - 09.15
+Resten av mötestiden är obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
+
+Mer tid för planering i början av projektet, 
+- . Ni ska fylla i en loggbok dagligen med er daily.
 - Tid för backlog refining varje vecka (cirka 1 h).
 - Tid för sprint planning varje vecka (cirka 1-2 h).
 - Tid för retrospektiv varje vecka (cirka 1 h).
 
 ## Möteskanaler & format
-- Hur träffas vi? Discord, Teams, på någon fysisk plats…
-- Kamera av/på?
-- Ska man komma förberedd eller går vi gemensamt igenom vad som ska göras på mötet?
-- Definiera vad som är "brådskande", och hur man kommunicerar om något är brådskande. SMS? Telefonsamtal?
-- Befinner vi oss alla i samma tidszon?
+- Teams
+- Kameran ska vara på under möten
+- Vi beslutar i mötet innan om man ska förbereda något till kommande möte.
+- Brådskande ärenden: WHATS APP
+  Vad är ett brådskande: sjukdom, vabb, förhinder, repot blir raderat, sunt förnuft (om det dyker upp något som inte riktigt känns sund förnuft så diskuterar vi det). 
+
 
 ## Kommunikation
-- Via vilka kanaler kommunicerar vi?
-- Vilka tider kommunicerar vi?
-- Inom vilken tidsfrist kan man förvänta sig svar/återkoppling?
-- Hur meddelar man förhinder? I hur god tid meddelar man förhinder?
-- Överväg att dela er mail/telefonnummer så att ni faktiskt kan nå varandra.
+- Via vilka kanaler kommunicerar vi?  
+Teams för kommunikation och videomöten, WA för brådskande ärenden. 
+- Vilka tider kommunicerar vi? 
+Mellan 06.00-00.00 är det okej att skriva i chatten.
+- Inom vilken tidsfrist kan man förvänta sig svar/återkoppling? 
+08.30 - 17.00
+- Hur meddelar man förhinder? I hur god tid meddelar man förhinder? 
+Via WA, så fort man vet.
+  Alla skriver sina telefonnummer för WA:
+  H: 
+  W: 
+  L:  0724480840
+  A: 
+  G: 
+  M:
+
+
 - Hur föredrar vi att jobba? Live-koda tillsammans? På egen hand? Ska vi göra kod-merges ihop?
+Varje medlem ansvarar för att sitta och koda själv, men finns tillgängliga för att hjälpa varandra under utsatta arbetstider 08.30-17.00
+Vi beslutar efter genomförd fördjupningsuppgift om hur i vill arbeta, om vi ska arbeta live/merge-ihop. 
+
 - Vem ansvarar för att dokumentera daily standup i repot? (Rotera gärna denna roll med någon frekvens så att inte en person gör det enbart).
+Vi roterar Scrummaster vad 2e dag. Helena börjar, Lottie, Märta, Anders, Gustav, Wael osv. 
 
 ## Personlighetstyp
 > Det kan kännas obekvämt att diskutera följande, men det är en grund för ett bra samarbete att dels ha lite självinsikt, men också förståelse för hur ens gruppmedlemmar fungerar i olika situationer.
 
+Vi alla tar på oss att kommunicera ifall man hamnar i ett stress-mode. 
+Försöker uttrycka en stressad medlem med eftertänksamhet, tonfall, kommunikationn osv. 
+Den stressade försöker snälltolka allt som medlemmarna säger.
+
 Hurdant reagerar varje gruppmedlem vid stress?
+
+Märta: Låser in, försöker lösa själv, utmanande att be om hjälp, försöker hitta roten till.
+Lottie: Jag har tyvärr jättedåligt tålamod och stressad av det (:D), kan bli tyst för att jag vill hitta lösningen till problemet, är det då stojigt i bakgrunden kan jag bli irriterad/aggressiv och kort i tonen av det. 
+Helena: Kod-stress? Stör mig inte. Gruppstress - kan frysa till, lösningsorienterad, letar efter roten till, sumerar och funderar över hur man kan lösa utmaningen och komma vidare.
+Anders: Försöker få kontroll, kan frysa till, försöker llösa i tystnad. Rör det gruppen vill jag diskutera med medlemmarna. 
+Gustav: Försöker hålla lugnet om något strular och skapar stress. Systematisk problemlösning, försöker hitta vad det är som gör att det inte går. Lättare att bli irriterad på sig själv än andra men fokuserar. 
+Wael: Stress är viktigt, älskar stress eftersom det tvingar mig att lösa problemet. Är inte en stressad person, men utmanar sig själv genom att vara tidseffektiv. 
+
 - Flyr situationen, slutar delta, ignorerar situationen/grupparbetet
 - Blir konfrontativ/aggressiv
 - Fryser till, vet inte vad man ska göra, svårt att komma igång och/eller vidare
