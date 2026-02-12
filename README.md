@@ -33,3 +33,5 @@ Spelet avslutas på Neptunus. <br>
 -  Om alla rum klaras innan timern tar slut räddas solsystemet.
 -  Om tiden tar slut exploderar solen och spelet är förlorat. <br>
 Här visas även total tid, poäng och highscore.
+
+## Lägg in förslag och idéer här nedanför: 
