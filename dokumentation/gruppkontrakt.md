@@ -71,52 +71,104 @@ Anders: Försöker få kontroll, kan frysa till, försöker llösa i tystnad. R�
 Gustav: Försöker hålla lugnet om något strular och skapar stress. Systematisk problemlösning, försöker hitta vad det är som gör att det inte går. Lättare att bli irriterad på sig själv än andra men fokuserar. 
 Wael: Stress är viktigt, älskar stress eftersom det tvingar mig att lösa problemet. Är inte en stressad person, men utmanar sig själv genom att vara tidseffektiv. 
 
-- Flyr situationen, slutar delta, ignorerar situationen/grupparbetet
-- Blir konfrontativ/aggressiv
-- Fryser till, vet inte vad man ska göra, svårt att komma igång och/eller vidare
-- Försöker få alla att må bra/komma överens
-- På något annat sätt?
 
 Vilken roll brukar varje gruppmedlem ta på sig i ett grupparbete? Vilken roll har du "i det tysta" för dig själv?
-- **Ledaren:** Drivande, dynamisk, tar initiativ.
-- **Planeraren/Genomföraren:** Organiserad, praktisk, pålitlig
-- **Experten/Specialisten:** Djup kunskap, fokuserad, analytisk
-- **Informationssökaren:** Nyfiken, faktabaserad, samlar data
-- **Slutföraren/Kvalitetssäkraren:** Noggrann, detaljfokuserad, avslutar i tid.
-- **Innovatören/Idésprutan:** Kreativ, fantasifull, ser nya lösningar.
-- **Granskaren/Utvärderaren:** Kritisk, strategisk, objektiv, logisk.
-- **Djävulens advokat:** Utmanande, ifrågasätter konstruktivt.
-- **Lagspelaren/Samordnaren:** Samarbetsvillig, diplomatisk, stöttande.
-- **Pepparen:** Positiv, empatisk, skapar god stämning.
-- **Dörrvakten/Processledaren:** Säkerställer deltagande, hanterar diskussionen.
+
+Lottie, Helena - **Ledaren:** Drivande, dynamisk, tar initiativ.
+Helena - **Planeraren/Genomföraren:** Organiserad, praktisk, pålitlig
+Gustav - **Experten/Specialisten:** Djup kunskap, fokuserad, analytisk
+Gustav - **Granskaren/Utvärderaren:** Kritisk, strategisk, objektiv, logisk.
+Anders, Gustav - **Informationssökaren:** Nyfiken, faktabaserad, samlar data
+Lottie - **Slutföraren/Kvalitetssäkraren:** Noggrann, detaljfokuserad, avslutar i tid.
+Wael, Helena, Märta - **Innovatören/Idésprutan:** Kreativ, fantasifull, ser nya lösningar.
+Gustav - **Djävulens advokat:** Utmanande, ifrågasätter konstruktivt.
+Wael, Anders, Helena, Märta, Lottie - **Lagspelaren/Samordnaren:** Samarbetsvillig, diplomatisk, stöttande.
+Helena, Märta, Lottie - **Pepparen:** Positiv, empatisk, skapar god stämning.
+Helena - **Dörrvakten/Processledaren:** Säkerställer deltagande, hanterar diskussionen.
+
+Vi ser till att reflektera över rollerna under arbetets gång vid möten.
+
 
 ## Uppgiftsfördelning
 - Hur fördelas uppgifter?
+  Vi fördelar uppgifterna under våra dagliga möten, efter daylies
+  
 - Hur kommunicerar man när man tar på sig en uppgift utanför daily standupen, eller ska man vänta till standupen?
+  Lufta iden med gruppen i Teams, påbörja gärna arbetet men committa inte förän idén är godkänd av hela gruppen. 
+  
 - Vad är definitionen på "klar"?
+  När en del av uppgiften är klar för granskning och därefter godkänd. Gäller även iterativa loopar. 
+  
 - Hur granskar vi varandras kod?
+  Vi har huvudansvar för sitt eget rum och ser till att få feedback genom att ex. presentera sin kod för en medlem, öppna
+  för att lära ut och ta till sig nya idéer och lösningar. 
+  Vi redigerar eller kommenterar INTE i varandras kod på eget initiativ!!!
+  
 
 ## Övriga förväntningar
 - Vilken ambitionsnivå har vi?
-- Hur mycket förväntas man delta/hur aktivt ska man vara?
-- Vad blir konsekvenserna om man inte är aktiv i projektet? Hur många kontaktförsök gör man? Hur snabbt ska personen återkomma som inte varit aktiv/gått att nå? Hur fort tar man kontakt med läraren om någon inte dyker upp/gör det man kommit överens om?
+  Vi siktar mot stjärnorn, VG. 
+  Vi går in för att göra någonting enkelt som är jättebra (snarare än ett advancerat som är halvdant).  
+  
+- Hur mycket förväntas man delta/hur aktiv ska man vara?
+  Samtliga i gruppen ses varje dag under dailys, vi kan räkna med att samtliga dyker upp. 
+  Vi ser grupparbetet som ett heltidsarbete och arbetar därmed 7,5h / vardag. Valfritt att arbeta på kvällar/helg.
+  
+- Vad blir konsekvenserna om man inte är aktiv i projektet? Hur många kontaktförsök gör man? Hur snabbt ska personen
+  återkomma som inte varit aktiv/gått att nå? Hur fort tar man kontakt med läraren om någon inte dyker upp/gör det man
+  kommit överens om?
+  Kommunikation kring förhinder, man hör av sig innan avtalad tid för möte (vanligtvis 09.00). 
+  Är det något allvarligt som sker förväntas kommunikation från vederbörande någon gång under dagen.
+  Dyker man inte upp 2 gånger utan att kommunicera detta ska Jenni kontaktas. 
+  
 - Vad är du bra på?
+  Helena: Kommunikation, Kreativitet, öga för design/UX, strukturera projekt, engelska
+  Lottie: Kommunikation, positiv energi, Kreativitet, öga för design/UX, 
+  Märta: Kommunikation, Kreativitet, öga för design/UX, 
+  Anders: Nyfiken, öga för design/UX, 
+  Gustav: VSC, system-logik, tekniskt kunnig, 
+  Wael: Grafisk design, video-produktion, it-support, VSC, system-logik, tekniskt kunnig, engelska,
+  
 - Vad är du sämre på?
+  Helena: tidsrelaterad stress, 
+  Lottie: Går lite för fort ibland, stavfel, snöar in på detaljer lite mycket ibland,
+  Märta: Går lite för fort ibland, stavfel, snöar in på detaljer lite mycket ibland, prata engelska,
+  Anders: Många parallella saker kan vara svårt och stressa, 
+  Gustav: Planering, sidetrackar lätt, kommunikation kan bli bättre
+  Wael: Skriva på svenska, 
+  
 - Finns det något du rent tekniskt vill träna extra på? HTMl, CSS, git? Projektledning?
+  Allt
 
 ## Scrum master
-Fördela dagarna så jämt det går i gruppen och kom överens om vem som är scrum master.
-
-T.ex. om ni är 4 personer i gruppen så kan en person vara scrum master i 3 dagar, och sedan går turen över till nästa person.
+   2 dagar var
+   Helena
+   Lottie 
+   Märta
+   Anders
+   Gustav
+   Wael
+   osv...
 
 ## Kodstandard
-- Hur skriver vi våra commit-meddelanden? Ska vi följa någon särskild standard (t.ex. Conventional Commits eller använda gitmoji).
+- Hur skriver vi våra commit-meddelanden?
+  Ska vi följa någon särskild standard (t.ex. Conventional Commits eller använda gitmoji).
+  Vi skriver Beskrivande på Engelska. 
+  
 - Hur indenterar vi vår kod?
-- Vilket språk använder vi i vår kod, för t.ex. CSS-selektorer?
-- Hur kommenterar vi vår kod?
+  Prettier är installerat i projektet och alla medlemmar behöver ladda ner Prettier själva i sitt VSC. 
+  Samtliga ser till att använda Prettier-config i projektet, vi går genom tillsammans så att alla har samma
+  inställningar.  
+  Efter någon vecka in i projektet kontrollerar vi tillsammans så att allt ser ut som vi önskar. 
+ 
 
-## Övrigt
-Om ni vill ta upp någonting utöver det fördefinierade. Skriv gärna en egen rubrik.
+- Vilket språk använder vi i vår kod, för t.ex. CSS-selektorer?
+  Engelska
+ 
+- Hur kommenterar vi vår kod?
+  Svenska / engelska
+
+## Kommer vi på någonting mer - skriv det här och ta upp fredag 13/2
 
 ## Underskrifter
-- [Förnamn Efternamn](https://github.com/ditt-github-användarnamn)
+- [Lottie Jonsson]()
