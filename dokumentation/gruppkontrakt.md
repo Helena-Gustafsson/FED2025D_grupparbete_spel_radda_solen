@@ -23,7 +23,7 @@ Vi avsätter mer tid för planering i början av projektet, när vi kommit igån
 - Vi avsätter tid för retrospektiv varje vecka (cirka 1 h).
 
 ## Möteskanaler & format
-- Teams
+- Möten sker via Teams
 - Kameran ska vara på under möten
 - Vi beslutar i mötet innan om man ska förbereda något till kommande möte.
 - Brådskande ärenden: WHATS APP
@@ -64,14 +64,15 @@ Vi alla tar på oss att kommunicera ifall man hamnar i ett stress-mode.
 Försöker uttrycka en stressad medlem med eftertänksamhet, tonfall, kommunikationn osv. 
 Den stressade försöker snälltolka allt som medlemmarna säger.
 
-Hurdant reagerar varje gruppmedlem vid stress?
+### Hurdant reagerar varje gruppmedlem vid stress?
+- Märta: Låser in, försöker lösa själv, utmanande att be om hjälp, försöker hitta roten till.
+- Lottie: Jag har tyvärr jättedåligt tålamod och stressad av det (:D), kan bli tyst för att jag vill hitta lösningen till problemet, är det då stojigt i bakgrunden kan jag bli irriterad/aggressiv och kort i tonen av det. 
+- Helena: Kod-stress? Stör mig inte. Gruppstress - kan frysa till, lösningsorienterad, letar efter roten till, sumerar och funderar över hur man kan lösa utmaningen och komma vidare.
+- Anders: Försöker få kontroll, kan frysa till, försöker llösa i tystnad. Rör det gruppen vill jag diskutera med medlemmarna. 
+- Gustav: Försöker hålla lugnet om något strular och skapar stress. Systematisk problemlösning, försöker hitta vad det är som gör att det inte går. Lättare att bli irriterad på sig själv än andra men fokuserar. 
+- Wael: Stress är viktigt, älskar stress eftersom det tvingar mig att lösa problemet. Är inte en stressad person, men utmanar sig själv genom att vara tidseffektiv. 
 
-Märta: Låser in, försöker lösa själv, utmanande att be om hjälp, försöker hitta roten till.
-Lottie: Jag har tyvärr jättedåligt tålamod och stressad av det (:D), kan bli tyst för att jag vill hitta lösningen till problemet, är det då stojigt i bakgrunden kan jag bli irriterad/aggressiv och kort i tonen av det. 
-Helena: Kod-stress? Stör mig inte. Gruppstress - kan frysa till, lösningsorienterad, letar efter roten till, sumerar och funderar över hur man kan lösa utmaningen och komma vidare.
-Anders: Försöker få kontroll, kan frysa till, försöker llösa i tystnad. Rör det gruppen vill jag diskutera med medlemmarna. 
-Gustav: Försöker hålla lugnet om något strular och skapar stress. Systematisk problemlösning, försöker hitta vad det är som gör att det inte går. Lättare att bli irriterad på sig själv än andra men fokuserar. 
-Wael: Stress är viktigt, älskar stress eftersom det tvingar mig att lösa problemet. Är inte en stressad person, men utmanar sig själv genom att vara tidseffektiv. 
+
 
 - Flyr situationen, slutar delta, ignorerar situationen/grupparbetet
 - Blir konfrontativ/aggressiv
