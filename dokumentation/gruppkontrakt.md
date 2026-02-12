@@ -13,7 +13,7 @@ Beroende på hur Wael jobbar får vi hitta en annan lösning, oavsett är daily 
 De dagar W arbetar kan han vara med på daily 15min, därefter arbetar han utifrån vad vi kommit fram till under resterande möte/delegation på kvällen. 
 
 
-Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 09.00 - 09.15
+Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 08.45 - 09.00
 Resten av mötestiden är obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
 
 Mer tid för planering i början av projektet, 
