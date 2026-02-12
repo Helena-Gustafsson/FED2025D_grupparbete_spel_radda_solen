@@ -40,7 +40,7 @@ Mellan 06.00-00.00 är det okej att skriva i chatten.
 - Hur meddelar man förhinder? I hur god tid meddelar man förhinder? 
 Via WA, så fort man vet.
   Alla skriver sina telefonnummer för WA:
-  H: 
+  H:  0707147084
   W: 
   L:  0724480840
   A: 
