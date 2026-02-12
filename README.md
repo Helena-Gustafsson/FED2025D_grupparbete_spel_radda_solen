@@ -6,12 +6,12 @@ Spelaren är medlem i The Galactic Council och har i uppdrag att rädda solsyste
 ## Spelupplägg
 Spelet är uppbyggt där varje rum representerar en planet i solsystemet.
 
-Startsida – Solen
+Startsida – Solen <br>
 Här finns:
 -  Spelregler
 -  Inloggning
 -  Information om oss och projektet
--  Startknapp
+-  Startknapp <br>
 När spelet startar påbörjas nedräkningen.
 
 Spelaren färdas genom planeterna (rummen) i ordning:
@@ -20,16 +20,16 @@ Spelaren färdas genom planeterna (rummen) i ordning:
 -  Jorden (Helena)
 -  Mars (Lottie)
 -  Jupiter (Märta)
--  Saturnus (Wael)
-Varje planet innehåller ett spel.
+-  Saturnus (Wael) <br>
+Varje planet innehåller ett spel. <br>
 När ett rum är klart får spelaren en artefakt som sparas och används i slutpusslet.
 
 Slutpussel – Uranus
-Efter att alla rum är avklarade öppnas slutpusslet upp på Uranus.
+Efter att alla rum är avklarade öppnas slutpusslet upp på Uranus. <br>
 Här måste spelaren använda alla insamlade artefakter för att rädda solsystemet.
 
 Game Over – Neptunus
 Spelet avslutas på Neptunus. 
 -  Om alla rum klaras innan timern tar slut räddas solsystemet.
--  Om tiden tar slut exploderar solen och spelet är förlorat.
+-  Om tiden tar slut exploderar solen och spelet är förlorat. <br>
 Här visas även total tid, poäng och highscore.
