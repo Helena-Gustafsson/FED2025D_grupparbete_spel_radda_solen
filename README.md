@@ -24,12 +24,12 @@ Spelaren färdas genom planeterna (rummen) i ordning:
 Varje planet innehåller ett spel. <br>
 När ett rum är klart får spelaren en artefakt som sparas och används i slutpusslet.
 
-Slutpussel – Uranus
+Slutpussel – Uranus <br>
 Efter att alla rum är avklarade öppnas slutpusslet upp på Uranus. <br>
 Här måste spelaren använda alla insamlade artefakter för att rädda solsystemet.
 
-Game Over – Neptunus
-Spelet avslutas på Neptunus. 
+Game Over – Neptunus <br>
+Spelet avslutas på Neptunus. <br>
 -  Om alla rum klaras innan timern tar slut räddas solsystemet.
 -  Om tiden tar slut exploderar solen och spelet är förlorat. <br>
 Här visas även total tid, poäng och highscore.
