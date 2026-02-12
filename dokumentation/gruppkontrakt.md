@@ -8,19 +8,19 @@
  - Prata med varandra om något skaver
 
 ## Mötestider
-Vi har ett stående möte vardagar mellan 09.00 - 11.00
-Beroende på hur Wael jobbar får vi hitta en annan lösning, oavsett är daily obligatorisk för att stämma av. Om Wael arbetat på kvällen innan behöver vi få en status-update. 
+Obligatoriskt: 
+- Daily standup _varje vardagsmorgon_ kl. 09.00 - 09.15
+- Stående möte vardagar mellan 09.00 - 11.00
+
+Beroende på hur Wael jobbar får vi evt. hitta en annan lösning. Daily är oavsett obligatorisk för att stämma av. Om Wael arbetat på kvällen innan behöver vi få en status-update under vårt daily. 
 De dagar W arbetar kan han vara med på daily 15min, därefter arbetar han utifrån vad vi kommit fram till under resterande möte/delegation på kvällen. 
 
-
-Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 09.00 - 09.15
-Resten av mötestiden är obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
-
-Mer tid för planering i början av projektet, 
-- . Ni ska fylla i en loggbok dagligen med er daily.
-- Tid för backlog refining varje vecka (cirka 1 h).
-- Tid för sprint planning varje vecka (cirka 1-2 h).
-- Tid för retrospektiv varje vecka (cirka 1 h).
+### Mötesupplägg 
+Vi avsätter mer tid för planering i början av projektet, när vi kommit igång överväger vi i team om ev. förändring.
+- Vi loggar varje daily där en medlem ansvarar för detta.
+- Vi avsätter tid för backlog refining varje vecka (cirka 1 h).
+- Vi avsätter tid för sprint planning varje vecka (cirka 1-2 h).
+- Vi avsätter tid för retrospektiv varje vecka (cirka 1 h).
 
 ## Möteskanaler & format
 - Teams
@@ -39,6 +39,8 @@ Mellan 06.00-00.00 är det okej att skriva i chatten.
 08.30 - 17.00
 - Hur meddelar man förhinder? I hur god tid meddelar man förhinder? 
 Via WA, så fort man vet.
+
+WA grupp skapad, ni hittar den här: https://chat.whatsapp.com/IKvZ1mRl5ddChopqGH9iPT?mode=gi_c
   Alla skriver sina telefonnummer för WA:
   H: 
   W: 
