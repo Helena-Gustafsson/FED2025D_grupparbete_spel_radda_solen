@@ -8,12 +8,12 @@
  - Prata med varandra om något skaver
 
 ## Mötestider
-Vi har ett stående möte vardagar mellan 09.00 - 11.00
+Vi har ett stående möte vardagar mellan 09.15 - 11.00
 Beroende på hur Wael jobbar får vi hitta en annan lösning, oavsett är daily obligatorisk för att stämma av. Om Wael arbetat på kvällen innan behöver vi få en status-update. 
 De dagar W arbetar kan han vara med på daily 15min, därefter arbetar han utifrån vad vi kommit fram till under resterande möte/delegation på kvällen. 
 
 
-Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 08.45 - 09.00
+Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 09.15 - 09.30
 Resten av mötestiden är obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
 
 Mer tid för planering i början av projektet, 
