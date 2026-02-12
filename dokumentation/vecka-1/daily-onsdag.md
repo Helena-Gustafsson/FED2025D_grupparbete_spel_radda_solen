@@ -47,13 +47,13 @@ Men tyvärr var vår projektdel inte möjlig att återfå då den var comittat m
 - **Närvarande**
 - **Bekräftade** att hon enl ök hade tagit reda på av en klasskompis hur man lägger till stroypoints i issues (beskrivning i chatten)
 
-## Namn: Märta
-- **Närvarande**
-- **Bekräftade** att hon clonat repot och gjort install
-
 ## Namn: Lottie
 - **Närvarande**
 - **Hade lagt till** "assinged to" för alla issues (som tyvärr hade försvunnit)
+
+## Namn: Märta
+- **Närvarande**
+- **Bekräftade** att hon clonat repot och gjort install
 
 ## Namn: Wael
 - **Närvarande** efter lite tekniska problem och byte av mötesplats på team
