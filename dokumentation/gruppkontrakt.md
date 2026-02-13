@@ -87,3 +87,4 @@ Om ni vill ta upp någonting utöver det fördefinierade. Skriv gärna en egen r
 
 ## Underskrifter
 - [Förnamn Efternamn](https://github.com/ditt-github-användarnamn)
+- Anders Olsson <https://github.com/aolssonnn>
