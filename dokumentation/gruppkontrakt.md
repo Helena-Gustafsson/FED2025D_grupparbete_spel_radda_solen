@@ -6,23 +6,25 @@ Vilka "negativa förväntningar" kommer ni in i detta med?
 
 - Gemensam erfarenhet från medlemmar som: inte bidrar, inte är aktiva, inte kommunicerar, inte håller det man lovar.
 - Att man inte är öppen/ärlig med hur man som person fungerar i grupparbete, vilket kan skapa slitsam friktion i gruppdynamiken.
-- Att man inte kommunicerar ordentligt med varandra.
+- Brist på proaktiv kommunikation, ex. informera om läkartid innan utsatt tid istället för efter utsatt läkartid. 
+  
 
 ## Mötestider
 
 Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 09.15 - 09.30
-Resten av mötestiden 09.30 - 12.00 är även den obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
+Resten av mötestiden 09.30 - 11.15 (12.00 vid behov) är även den obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
 
-  Undantag: Wael jobbar deltid. 
+  Undantag: Wael jobbar deltid, men även om han jobbar kan han delta på möten. Vi är medvetna om att om kameran stängs av är det pga. snabb utlämning. 
   Wael undersöker om ledighet från arbete mån, tis och fre. De dagarna är han tillgänglig efter 09.15 (då han lämnar på fsk 09.00-09-20.)
   
   På arbetsdagar kan Wael koda på kvällen/natten och har gått med på att vara tillgänglig vid daily enligt ök. i gruppen kl. 09.15. 
   Därefter ska gruppen delegera uppgifter som han ska göra när han är färdig på arbete. 
 
-
 Vi är överens om att: 
 - Vi kommer lägga mer tid på planering i början av projektet.
-- Fyller i en loggbok under vår daily.
+- Loggar varje daily, som sparas under dokument/vecka/"daily_veckodag.md".
+**Utvärderar veckovis när det passar bäst att planera in dessa**
+- Större avstämningar måndagar och fredagar. 
 - Vi avsätter tid för backlog refining varje vecka (cirka 1 h).
 - Vi avsätter tid för sprint planning varje vecka (cirka 1-2 h).
 - Vi avsätter tid för retrospektiv varje vecka (cirka 1 h).
@@ -33,7 +35,13 @@ Vi är överens om att:
 - Vi beslutar i mötet innan om man ska förbereda något till kommande möte.
 - Brådskande ärenden meddelas på: WHATS APP
   - Vad är ett brådskande ärende?
-  ex. Sjukdom, VABB, förhinder, repot blir raderat (gud förbjude)
+    ex. När man inte har tillgång till Teams. 
+        Man behöver få tag på folk snabbt.
+        Man misstänker att någonting f*ckats up och behöver att någon kollar med en
+        Repot blir raderat (gud förbjude)
+        
+- Kan meddelas i Teams & WA:
+    ex. Sjukdom, VABB, förhinder
 
   ### Grundregel: Common Sense
   Om vi snubblar över något som vi inte är överens om ska klassas som common sense så ska vi diskutera det i gruppen.
@@ -43,19 +51,20 @@ Vi är överens om att:
 ## Kommunikation
 - Kanal
 Teams: För kommunikation och videomöten.
-WA: För brådskande ärenden. 
+WA: För brådskande ärenden. Se ovan.
 
 - Vilka tider kommunicerar vi? 
 Mellan kl. 06.00-00.00 är det okej att skriva i chatten.
 
 - Inom vilken tidsfrist kan man förvänta sig svar/återkoppling? 
-KL. 08.30 - 17.00
+KL. 08.30 - 17.00 vardagar.
 
 - Hur meddelar man förhinder? I hur god tid meddelar man förhinder? 
-Via WA, så fort man vet, innan dailies start.
+Via WA/Teams, så fort man vet, innan dailies start.
 
 
 ### WA grupp skapad, ni hittar den här: https://chat.whatsapp.com/IKvZ1mRl5ddChopqGH9iPT?mode=gi_c
+Lottie lägger till alla.
   
 Telefonnummer till gruppmedlemmar (syfte WA):
   H:  0707147084
@@ -68,14 +77,15 @@ Telefonnummer till gruppmedlemmar (syfte WA):
 - Hur föredrar vi att jobba? Live-koda tillsammans? På egen hand? Ska vi göra kod-merges ihop?
 Varje medlem ansvarar för att sitta och koda själv, men finns tillgängliga för att hjälpa varandra under utsatta arbetstider 08.30-17.00
 Vi beslutar efter genomförd fördjupningsuppgift om hur i vill arbeta, om vi ska arbeta live/merge-ihop. 
+Utvärderas under projektets gång hur/vad som fungerar bäst för alla.
 
 - Vem ansvarar för att dokumentera daily standup i repot? (Rotera gärna denna roll med någon frekvens så att inte en person gör det enbart).
 Vi roterar Scrummaster vad 2e dag. Helena börjar, Lottie, Märta, Anders, Gustav, Wael osv. 
 
 ## Personlighetstyp
 Vi alla tar på oss att kommunicera ifall man hamnar i ett stress-mode. 
-Försöker uttrycka en stressad medlem med eftertänksamhet, tonfall, kommunikation osv. 
-Den stressade försöker snälltolka allt som medlemmarna säger, och om något landar fel/skär sig är det okej att ta en pause på 5 minuter och testa igen därefter. 
+Försöker uttrycka sig till en stressad medlem med eftertänksamhet, snällt tonfall, tydlig kommunikation osv. 
+Den stressade försöker snälltolka allt som medlemmarna säger, och om något landar fel/skär sig: be om en reset-pause på 5 minuter och testa igen därefter. 
 
 ### Hurdant reagerar varje gruppmedlem vid stress?
 
@@ -101,7 +111,6 @@ Har inte några problem med stress, det är en viktig del i arbetsvardagen. "Äl
 
 
 Vilken roll brukar varje gruppmedlem ta på sig i ett grupparbete? Vilken roll har du "i det tysta" för dig själv?
-
 
 #### Vi ser till att reflektera över rollerna under arbetets gång vid möten.
 
@@ -149,11 +158,13 @@ Helena, Märta, Lottie
   Vi har huvudansvar för sitt eget rum och ser till att få feedback genom att ex. presentera sin kod för en medlem, öppna
   för att lära ut och ta till sig nya idéer och lösningar. 
   Vi redigerar eller kommenterar INTE i varandras kod på eget initiativ!!!
+  Kopiera/klistra in kod som man har feedback/idéer till ändring på så är det enklare att hitta/justera (undvik screenshot). 
+  Layout-design är screenshot bättre för feedback.
   
 
 ## Övriga förväntningar
 - Vilken ambitionsnivå har vi?
-  Vi siktar (tematiskt) mot stjärnorna, VG. 
+  Vi siktar (tematiskt) mot stjärnorna, VG (även om man bara kan få G).
   Grund: Vi gör hellre någonting enkelt som är jättebra, snarare än ett super-advancerat som är halvbra. 
   
 - Hur mycket förväntas man delta/hur aktiv ska man vara?
@@ -193,7 +204,7 @@ Helena, Märta, Lottie
    Märta
    Anders
    Gustav
-   Wael
+   Wael (alla i gruppen är fine med att anpassa vilken dag som fungerar bäst för Wael att agera Scrum Master). 
    osv...
 
 ## Kodstandard
@@ -202,7 +213,7 @@ Helena, Märta, Lottie
   
 - Hur indenterar vi vår kod?
   Prettier är installerat i projektet och alla medlemmar behöver ladda ner Prettier själva i sitt VSC. 
-  Samtliga ser till att använda Prettier-config i projektet, vi går genom tillsammans så att alla har samma
+  Samtliga ser till att använda Prettier-config i projektet, vi går genom tillsammans på måndag 16/2 så att alla har samma
   inställningar.  
   Efter någon vecka in i projektet kontrollerar vi tillsammans så att allt ser ut som vi önskar. 
  
@@ -212,13 +223,10 @@ Helena, Märta, Lottie
 - Hur kommenterar vi vår kod?
   Svenska / engelska
 
-## Kommer vi på någonting mer - skriv det här och ta upp fredag 13/2
-- 
-
 
 ## Underskrifter
 
-### Lottie Jonsson https://github.com/lotjons
+### Lottie Jonsson <https://github.com/lotjons>
 ### Gustav Gereonsson <https://github.com/gulumige>
 ### Märta Törnqvist <https://github.com/martatornqvist>
 ###
