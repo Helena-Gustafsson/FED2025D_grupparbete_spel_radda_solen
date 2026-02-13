@@ -99,8 +99,8 @@ Lottie:
 Jag har tyvärr dåligt tålamod. Jag är dock ganska chill av mig, så undviker gärna stress i största mån, därmed är jag bekväm och hittar en enkel lösning snarare än att utmana tålamodet mer. Är jag stressad kan jag bli tyst för att jag vill hitta lösningen till problemet genom djup koncentration, är det då stojigt i bakgrunden kan jag bli irriterad och kort i tonen av det.
 
 Helena:
-Kod-stress - Stör mig inte.
-Gruppstress - Kan frysa till. Är i grunden lösningsorienterad, söker efter roten till, summerar och funderar över hur man kan lösa utmaningen och komma vidare.
+Vid kod-stress - behöver jag fokusera utan att bli störd.
+Gruppstress - Kan ev frysa till, men går oftast snabbt till problemlösning då jag är extremt lösningsorienterad, försöker analysera, summerar och funderar över hur man kan lösa utmaningen och komma vidare. Försöker kommunicera med gruppen och involvera gruppmedlemmar att bolla och gemmensamt kunna få fram ett bra resultat.  
 
 Anders:
 Försöker få kontroll över triggern. Kan frysa till och försöker lösa i tystnad. Rör det gruppen vill jag diskutera med medlemmarna.
@@ -174,14 +174,14 @@ Helena, Märta, Lottie
   Är det något allvarligt som sker förväntar gruppen någon form av kommunikation från vederbörande under dagen.
   Vid oanmäld frånvaro 2 ggr har gruppen rätt att koppla in kursansvarig.
 - Vad är du bra på?
-  Helena: Kommunikation, Kreativitet, öga för design/UX, strukturera projekt, engelska
+  Helena: Kommunikation, Kreativitet, gillar design/UX, positiv, problemlösning, strukturera projekt, koordinera, engelska
   Lottie: Kommunikation, positiv energi, Kreativitet, öga för design/UX,
   Märta: Kommunikation, Kreativitet, öga för design/UX,
   Anders: Nyfiken, öga för design/UX,
   Gustav: VSC, system-logik, tekniskt kunnig,
   Wael: Grafisk design, video-produktion, it-support, VSC, system-logik, tekniskt kunnig, engelska,
 - Vad är du sämre på?
-  Helena: Tidsrelaterad stress
+  Helena: Tidsrelaterad stress, stavfel, snöar in på detaljer lite mycket ibland, sidetrackar lätt
   Lottie: Går lite för fort ibland, stavfel, snöar in på detaljer lite mycket ibland, sidetrackar lätt
   Märta: Går lite för fort ibland, stavfel, snöar in på detaljer lite mycket ibland, prata engelska
   Anders: Många parallella saker kan vara svårt och stressa
@@ -230,6 +230,6 @@ osv...
 
 ### Anders Olsson <https://github.com/aolssonnn>
 
-###
+### Helena Gustafsson <https://github.com/Helena-Gustafsson>
 
 ###
