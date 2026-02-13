@@ -219,7 +219,7 @@ Helena, Märta, Lottie
 ## Underskrifter
 
 ### Lottie Jonsson https://github.com/lotjons
-###
+### Gustav Gereonsson <https://github.com/gulumige>
 ###
 ###
 ###
