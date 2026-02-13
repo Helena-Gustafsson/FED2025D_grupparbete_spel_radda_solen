@@ -62,7 +62,7 @@ Telefonnummer till gruppmedlemmar (syfte WA):
   L:  0724480840
   G:  0707737814
   M:  0733828870
-  W: 
+  W:  0729336344
   A: 
 
 - Hur föredrar vi att jobba? Live-koda tillsammans? På egen hand? Ska vi göra kod-merges ihop?
