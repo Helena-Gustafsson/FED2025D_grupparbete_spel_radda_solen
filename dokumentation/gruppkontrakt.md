@@ -5,7 +5,7 @@
 Vilka "negativa förväntningar" kommer ni in i detta med?
 
 - Gemensam erfarenhet från medlemmar som: inte bidrar, inte är aktiva, inte kommunicerar, inte håller det man lovar.
-- Att man inte är öppen/ärlig med hur man som person fungerar i grupparbete, vilket Kan skapa slitsam friktion i gruppdynamiken.
+- Att man inte är öppen/ärlig med hur man som person fungerar i grupparbete, vilket kan skapa slitsam friktion i gruppdynamiken.
 - Att man inte kommunicerar ordentligt med varandra.
 
 ## Mötestider
@@ -33,9 +33,9 @@ Vi är överens om att:
 - Vi beslutar i mötet innan om man ska förbereda något till kommande möte.
 - Brådskande ärenden meddelas på: WHATS APP
   - Vad är ett brådskande ärende?
-  ex. Sjukdom, VABB, förhinder, repot blir raderat(gud förbjude)
+  ex. Sjukdom, VABB, förhinder, repot blir raderat (gud förbjude)
 
-  ### Gundlregel: Common Sense
+  ### Grundregel: Common Sense
   Om vi snubblar över något som vi inte är överens om ska klassas som common sense så ska vi diskutera det i gruppen.
   (Kom ihåg att alla kommer från olika miljöer och har olika erfarenheter, det är naturligt att vi inte delar perseption och definitioner så INGEN SKAM I NÅGOT)
 
@@ -121,7 +121,7 @@ Gustav
 Anders, Gustav
 
 **Slutföraren/Kvalitetssäkraren:** Noggrann, detaljfokuserad, avslutar i tid.
-Lottie
+Lottie, Märta
 
 **Innovatören/Idésprutan:** Kreativ, fantasifull, ser nya lösningar.
 Wael, Helena, Märta, Lottie
@@ -220,7 +220,7 @@ Helena, Märta, Lottie
 
 ### Lottie Jonsson https://github.com/lotjons
 ### Gustav Gereonsson <https://github.com/gulumige>
-###
+### Märta Törnqvist <https://github.com/martatornqvist>
 ###
 ###
 ###
