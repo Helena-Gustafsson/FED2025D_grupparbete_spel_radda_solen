@@ -27,4 +27,4 @@ Vi vill ha tillräckligt med idéer och tankar för att kunna diskutera i morgon
 2) **Daily Standup** direkt efter lektion (Scrum master Anders)
 3) **Möte** Där diskuterar vi projektet, lägger upp en sprint och fördelar uppgifter enligt diskussion
 
-
+(Mötesledare/Minutes: Helena)
