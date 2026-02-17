@@ -1,6 +1,6 @@
 # När sidan laddas
 
-- Visa startsidan (Merkurius)
+- Visa startsidan (Neptunus)
 
 # Användaren skriver i sitt namn i input och klickar "start"
 
