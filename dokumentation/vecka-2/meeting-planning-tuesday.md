@@ -1,3 +1,40 @@
+# MEETING MINUTES TUESDAY 2026-02-17 (09.00-11.30)
+
+## MÖTES AGENDA
+
+1) kl 9 - Lektion med Jenni (gjorde alla övningar enligt lektionsplanen)
+2) Vi gjorde ett retroperspektiv som vi sedan pratade igenom.
+3) Direkt efter lektion körde vi som planerat daily standup med Märta som Scrum master. 
+4) Vi fortsatte planeringen av grupparbetet där alla presenterade sina idéer och vad de jobbat på under gårdagen till dagens möte
+6) Vi la upp nya issues till sprinten, bestämde vad alla skulle göra till morgondagens möte och satte upp en sprint som varar till morgondagens möte (dvs 0.5dagar = 1 SP)  
+12) Vi beslutade morgondagen agenda och vad vi alla skulle göra till imorgondagens möte.  
+13) Mötet avslutades
+
+## PLANERING, FÖRBEREDELSER & DISKUSSION
+
+- Lottie hade gjort en planering i Miro där hon lagt upp en struktur för flöde (enkel version och svårare)
+- Lottie och Helena hade haft ett kort spontanmöte eftermiddagen innan efter delad Miro med flödesdiskussion och frågeställningar som behövdes för att kunna besluta flödet
+- Helena hade gjort ett planeringsdokument (med frågeställningar, arbetssätt och idéer) som hon delade med gruppen
+- Gustav resonerade om mappstruktur i VSC så att alla rum får en egen mapp
+- Märta presenterade sina idéer och hade en tanke på att man som spel kunde bygga ihop en rymdraket (som vi kom fram till skulle kunna vara ett alternativ till slutspel)
+- Anders presenterade sina idéer var med och bollade alla olika förslag och idéer 
+
+
+## TO-DO-LIST - SE SPRINT PLANERING
+
+<img width="1910" height="944" alt="image" src="https://github.com/user-attachments/assets/1257aa41-ec4f-4074-85ac-8bb4296b8902" />
+
+## MORGONDAGENS PLAN:
+
+1) **Möte** kl 9 
+2) **Daily Standup**(Scrum master: Märta)
+3) **Planering och ny sprint**
+
+## MIRO INITIAL FLÖDES PLANERING v1 
+
+<img width="1721" height="503" alt="Miro Flowchart (enkel)" src="https://github.com/user-attachments/assets/bc89dfd1-4d8b-4aae-a8fd-8dabcf3b42dd" />
+
+<img width="1762" height="537" alt="Miro Flowchart (svårare)" src="https://github.com/user-attachments/assets/cf8f4b9d-928e-4a55-931e-df5206112140" />
 
 
 # PROJEKT PLANERING GRUPPARBETE – RYMD/PLANET SPELET 
@@ -31,10 +68,14 @@
 -	Matematik tal (kan vara med bilder stjärnor/planeter) 
 -	Lägga planeterna i rätt ordning (Rum 1 i såna fall) 
 -	Frågor om planeter (olika alternativ att klicka i)
--	(Diskuterat fakta rum) 
+-	(Diskuterat fakta rum på jorden) 
 -	Memoryspel 
--	Pussel (kan bade vara Slide och bitar som man klickar på och sedan klickar dem på rätt plats. 
+-	Pussel (kan både vara Slide och bitar som man klickar på och sedan klickar dem på rätt plats. 
 -	Hänga gubbe
 -	Rebus/korsord
+
+
+
+(Minutes/Planeringsprepp: Helena . Lagt in feedbacken och bidragen från gruppen.)
 
 
