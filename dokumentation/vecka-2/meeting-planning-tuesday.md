@@ -47,14 +47,18 @@
 
 **FRÅGESTÄLLNINGAR OCH ALTERNATIV:**
 
-- Ska man kunna plocka en eller flera artifakter per rum? 
--	Vid bara en a. per rum ska det bara finnas alternativ att klara eller inte klara? 
+- Ska man kunna plocka en eller flera artefakter per rum? 
+-	Vid bara en artefakt per rum ska det bara finnas alternativ att klara eller inte klara? 
 -	Får man gå vidare till nästa rum eller måste man spela om? 
 -	Har man flera försök, hur många?
--	Går det på tid? Eller några andra regler?  
+-	Ska det vara samma eller olika tid per rum pga av svårighet? Det ska finnas en total timer. Antar att tiden står stilla mellan spelen? 
+-	Ska det finnas några andra regler?  
 -	Om man samlar flera och det är baserat på tex antal rätt frågor, snabbhet, eller antal försök, ska man kunna välja att spela om eller kan man bara gå vidare till nästa rum?
 -	När blir det game over (under spelet eller i slutet av spelet)?
--	Vid slutet av spelet ska det finnas alternativ att spela om banor/rum? (Innan slutpusslet, om man inte klarar slutpusslet)? 
+-	Vid slutet av spelet ska det finnas alternativ att spela om banor/rum? (Innan slutpusslet, om man inte klarar slutpusslet)?
+-	Hur gör vid med poängställning och progressbar
+-	Är det några kravspecifikationer vi ska diskutera med Jenni om att ta bort (eller lägga lägre prio på och bara ta med om vi hinner?)
+-	Kan vi göra en steg för steg planning (minimum nivå och sen öka på om vi hinner)?
 
 **FÖRSLAG PÅ SLUTSPEL:** 
 
