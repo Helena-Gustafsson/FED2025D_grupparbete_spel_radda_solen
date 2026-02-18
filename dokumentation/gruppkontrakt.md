@@ -220,7 +220,6 @@ osv...
 ## Underskrifter
 
 - [Förnamn Efternamn](https://github.com/ditt-github-användarnamn)
-- # Anders Olsson <https://github.com/aolssonnn>
 
 ### Lottie Jonsson <https://github.com/lotjons>
 
