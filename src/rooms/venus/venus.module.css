@@ -1,2 +1,39 @@
-.venus {
+.puzzle {
+	position: relative;
+	width: 90vw;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background: #222;
+	margin: 2rem auto;
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+	box-sizing: border-box;
+}
+
+.tile {
+	position: absolute;
+
+	top: 0.5rem;
+	left: 0.5rem;
+
+	width: var(--tile-size);
+	height: var(--tile-size);
+
+	padding: 0.25rem;
+	background-clip: content-box;
+
+	background-image: url("./venus.webp");
+	background-size: calc(var(--grid-size) * 100%);
+	background-position: var(--tile-x) var(--tile-y);
+
+	transform: translate(var(--offset-x), var(--offset-y));
+	transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.empty {
+	opacity: 0;
+	pointer-events: none;
 }
