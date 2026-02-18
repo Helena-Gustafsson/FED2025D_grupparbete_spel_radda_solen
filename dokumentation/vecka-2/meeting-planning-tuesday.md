@@ -51,7 +51,8 @@
 -	Vid bara en artefakt per rum ska det bara finnas alternativ att klara eller inte klara? 
 -	Får man gå vidare till nästa rum eller måste man spela om? 
 -	Har man flera försök, hur många?
--	Ska det vara samma eller olika tid per rum pga av svårighet? Det ska finnas en total timer. Antar att tiden står stilla mellan spelen? 
+-	Ska det vara en tidsgräns per rum eller ska timern bara räkna upp till en totaltid? 
+-	Ska det vara samma eller olika tid per rum pga av svårighet (vid tidsgräns)? Antar att tiden står stilla mellan spelen? 
 -	Ska det finnas några andra regler?  
 -	Om man samlar flera och det är baserat på tex antal rätt frågor, snabbhet, eller antal försök, ska man kunna välja att spela om eller kan man bara gå vidare till nästa rum?
 -	När blir det game over (under spelet eller i slutet av spelet)?
