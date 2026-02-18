@@ -45,7 +45,7 @@ export function showJupiterRoom() {
     <!-- DEL 1: VÄLKOMST (visas först) -->
     <div id="jupiter-welcome" class="jupiter-screen">
       <h1>🪐 Välkommen till Jupiter Jump!</h1>
-      <p>Hoppa mellan plattformarna för att nå andra sidan och hämta objektet! Men pass på för att ramla ner i Jupiters frätande juice!</p>
+      <p>Hoppa mellan plattformarna för att nå andra sidan och hämta objektet! Men pass på för att ramla ner i Jupiters frätande rymdlava!</p>
       <button id="jupiter-start-btn" class="btn-primary">Starta plattformsspelet</button>
     </div>
     
@@ -91,5 +91,27 @@ export function showJupiterRoom() {
 		welcomeScreen.classList.add("hidden")
 		gameScreen.classList.remove("hidden")
 		console.log("Spelet startar!")
+		startGame()
 	})
+
+	function startGame() {
+		const canvas = document.getElementById(
+			"jupiter-canvas",
+		) as HTMLCanvasElement
+		const ctx = canvas.getContext("2d")!
+		ctx.fillStyle = "#8B4513" // Stenarna man hoppar på (färg)
+		ctx.fillRect(10, 350, 100, 20) // Sten 1 (start)
+		ctx.fillRect(150, 320, 20, 20) // Sten 2 (smal!)
+		ctx.fillRect(320, 320, 50, 20) // Sten 3
+		ctx.fillRect(420, 330, 90, 20) // Sten 4
+		ctx.fillRect(540, 280, 70, 20) // Sten 5 (smalast!)
+		ctx.fillRect(200, 300, 100, 20) // Sten 9
+		ctx.fillRect(680, 300, 120, 20) // Sten 10 (mål!)
+		// Grön frätande syra
+		ctx.fillStyle = "#00FF00"
+		ctx.fillRect(0, 380, 800, 20)
+
+		ctx.font = "40px Arial"
+		ctx.fillText("🧑‍🚀", 60, 345)
+	}
 }
