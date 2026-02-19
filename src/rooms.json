@@ -1,8 +1,5 @@
 
-
-
 {
-
   "rooms": [
     {
       "id": 0,
@@ -21,6 +18,7 @@
       "name": "Uranusbasen", 
       "description": "", // se exempel på Mars
       "maxScore": 1000, // eller har ni något annat förslag?
+
       "artifact": " XX "
     }
   ],
