@@ -14,8 +14,7 @@ Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är l
 
 **Exempel:**
 
-```
-"Varje bokstav har ett nummer: A=1, B=2, C=3..."
+// "Varje bokstav har ett nummer: A=1, B=2, C=3..."
 "Vad blir MARS?"
 
 M = 13
@@ -23,7 +22,7 @@ A = 1
 R = 18
 S = 19
 Summa: 51
-```
+//
 
 Spelaren skriver sitt svar i ett input-fält och klickar "Lås upp dörren".
 
@@ -41,69 +40,57 @@ Spelaren skriver sitt svar i ett input-fält och klickar "Lås upp dörren".
 
 ### 1. Rummet laddas
 
-```
+//
 → Hämta rumsinfo från rooms.json (namn, beskrivning, rätt svar)
 → Visa intro-skärm med beskrivning
 → Knapp: "Starta rummet"
-```
+//
 
 ### 2. Rummet startar (när spelaren klickar "Starta")
 
-```
+//
 → Starta timer (räknar upp sekunder)
-→ Visa pusslet:
-    - Instruktion: "Varje bokstav = nummer, räkna ut MARS"
-    - Input-fält för svar
-    - Knapp: "Lås upp dörren"
-    - Knapp: "Gå vidare utan artefakt"            // kanske kan ta bort detta om man inte ska kunna lämna rummet utan att klara det ?????
-```
+→ Visa pusslet: - Instruktion: "Varje bokstav = nummer, räkna ut MARS" - Input-fält för svar - Knapp: "Lås upp dörren" - Knapp: "Gå vidare utan artefakt" // kanske kan ta bort detta om man inte ska kunna lämna rummet utan att klara det ?????
+//
 
 ### 3. Spelaren svarar
 
 **OM RÄTT (svar = "51"):**
 
-```
+//
 → Stoppa timer
 → Beräkna poäng: 1000 - (sekunder × 10)
 → Visa feedback: "🎉 Rätt! Dörren öppnas..."
-→ Spara i gameState:
-    - artifact: "51"
-    - correct: true
-    - score: beräknad poäng
-    - time: sekunder
+→ Spara i gameState: - artifact: "51" - correct: true - score: beräknad poäng - time: sekunder
 → Visa resultat-skärm med tid + poäng
 → Knapp: "Fortsätt" → nästa rum
-```
+//
 
 **OM FEL:**
 
-```
+//
 → Timer fortsätter ticka
 → Visa feedback: "Fel kod! Försök igen."
 → Om försök >= 3: visa ledtråd
 → Spelaren kan fortsätta försöka
-```
+//
 
 ### 4. Spelaren ger upp (klickar "Gå vidare utan artefakt")
 
-```
+//
 → Visa bekräftelse: "Säker? Du går vidare utan artefakt"
 → Om JA:
-    → Stoppa timer
-    → Spara i gameState:
-        - artifact: null
-        - correct: false
-        - score: 0
-        - time: sekunder
-    → Visa resultat-skärm
-    → Knapp: "Fortsätt" → nästa rum
-```
+→ Stoppa timer
+→ Spara i gameState: - artifact: null - correct: false - score: 0 - time: sekunder
+→ Visa resultat-skärm
+→ Knapp: "Fortsätt" → nästa rum
+//
 
 ---
 
 ## Tekniska detaljer
 
-### Variabler som behövs:
+### Variabler som behövs
 
 ```javascript
 roomTimer = 0 // Sekunder sedan start
@@ -112,7 +99,7 @@ correctAnswer = "51" // Från rooms.json
 maxScore = 1000 // Från rooms.json
 ```
 
-### Poängberäkning:
+### Poängberäkning
 
 ```javascript
 score = 1000 - (roomTimer × 10)
@@ -121,11 +108,11 @@ score = max(0, score)  // Viktigt, se till att detta aldrig blir negativt!!!
 Exempel:
 10 sek → 1000 - 100 = 900 poäng
 60 sek → 1000 - 600 = 400 poäng
-```
+//
 
 ### Vad som sparas till gameState:
 
-```javascript
+//javascript
 collectedArtifacts[0] = {
   roomId: 0,
   artifact: "51" eller null,
@@ -135,7 +122,7 @@ collectedArtifacts[0] = {
 roomScores[0] = poäng
 roomTimes[0] = sekunder
 roomsCompleted[0] = true eller false
-```
+//
 
 ---
 
@@ -155,7 +142,7 @@ roomsCompleted[0] = true eller false
 
 ## Enkelt flödesschema
 
-```
+//
 START
   ↓
 Visa intro + beskrivning
@@ -186,7 +173,7 @@ resultat
 Klick "Fortsätt"
    ↓
 NÄSTA RUM
-```
+//
 
 ---
 
@@ -216,3 +203,4 @@ NÄSTA RUM
 - [ ] Feedback-meddelanden (grön/röd)
 
 ---
+```
