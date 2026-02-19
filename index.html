@@ -7,54 +7,104 @@
 		<title>fed25d-js-intro-grupparbete-the-galactic-council</title>
 	</head>
 	<body>
+		<header></header>
 
-	<header>
+		<main>
+			<!-- ========================= -->
+			<!--    STARTSIDA – NEPTUNUS   -->
+			<!-- ========================= -->
 
-	</header>	
+			<!-- ========================= -->
+			<!--      RUM 1 – URANUS       -->
+			<!-- ========================= -->
 
-	<main>
+			<!-- ========================= -->
+			<!--      RUM 2 – SATURNUS     -->
+			<!-- ========================= -->
 
-	<!-- ========================= -->
-	<!--    STARTSIDA – NEPTUNUS   -->
-	<!-- ========================= -->
+			<!-- ========================= -->
+			<!--      RUM 3 – JUPITER      -->
+			<!-- ========================= -->
 
-	<!-- ========================= -->
-	<!--      RUM 1 – URANUS       -->
-	<!-- ========================= -->
+			<!-- ========================= -->
+			<!--      RUM 4 – MARS         -->
+			<!-- ========================= -->
+			<!-- MARS ROOM -->
+			<section id="mars-room" class="room" style="display: none">
+				<!-- Intro -->
+				<div id="mars-intro" class="room-intro">
+					<h1 id="mars-title"></h1>
+					<p id="mars-description"></p>
+					<button id="mars-start-btn" class="btn btn-primary">
+						Starta rummet
+					</button>
+				</div>
 
-	<!-- ========================= -->
-	<!--      RUM 2 – SATURNUS     -->
-	<!-- ========================= -->
+				<!-- Game -->
+				<div id="mars-game" class="room-game" style="display: none">
+					<div class="game-header">
+						<span id="mars-timer">Tid: 0s</span>
+						<span id="mars-score">Poäng: 1000</span>
+					</div>
 
-	<!-- ========================= -->
-	<!--      RUM 3 – JUPITER      -->
-	<!-- ========================= -->
+					<div class="puzzle-container">
+						<h2>Knäck koden</h2>
+						<p class="puzzle-instruction">
+							Varje bokstav har ett nummer.<br />
+							A=1, B=2, C=3, och så vidare...<br /><br />
+							Vad blir <strong>MARS</strong>?
+						</p>
 
-	<!-- ========================= -->
-	<!--      RUM 4 – MARS         -->
-	<!-- ========================= -->
+						<div class="code-input">
+							<label for="mars-answer">Ange koden:</label>
+							<input type="number" id="mars-answer" placeholder="?" min="0" />
+						</div>
 
-	<!-- ========================= -->
-	<!--      FAKTASIDA – JORDEN   -->
-	<!-- ========================= -->
+						<button id="mars-submit-btn" class="btn btn-primary">
+							Lås upp dörren
+						</button>
 
-	<!-- ========================= -->
-	<!--      RUM 5 – VENUS        -->
-	<!-- ========================= -->
+						<p id="mars-feedback" class="feedback" style="display: none"></p>
+						<p id="mars-hint" class="hint" style="display: none"></p>
+					</div>
 
-	<!-- ========================= -->
-	<!--   SLUTPUSSEL – MERKURIUS  -->
-	<!-- ========================= -->
+					<button id="mars-skip-btn" class="btn btn-secondary">
+						Gå vidare utan artefakt
+					</button>
+				</div>
 
-	<!-- ========================= -->
-	<!--      AVSLUT - SOLEN       -->
-	<!-- ========================= -->
+				<!-- Result -->
+				<div id="mars-result" class="room-result" style="display: none">
+					<h2 id="mars-result-title"></h2>
+					<p id="mars-result-text"></p>
+					<div class="result-stats">
+						<p>Tid: <span id="mars-final-time">0</span>s</p>
+						<p>Poäng: <span id="mars-final-score">0</span></p>
+					</div>
+					<button id="mars-continue-btn" class="btn btn-primary">
+						Fortsätt till nästa planet
+					</button>
+				</div>
+			</section>
 
-	</main>
+			<!-- ========================= -->
+			<!--      FAKTASIDA – JORDEN   -->
+			<!-- ========================= -->
 
-	<footer>
+			<!-- ========================= -->
+			<!--      RUM 5 – VENUS        -->
+			<!-- ========================= -->
 
-	</footer>
+			<!-- ========================= -->
+			<!--   SLUTPUSSEL – MERKURIUS  -->
+			<!-- ========================= -->
+
+			<!-- ========================= -->
+			<!--      AVSLUT - SOLEN       -->
+			<!-- ========================= -->
+		</main>
+
+		<footer></footer>
 
 		<script type="module" src="/src/main.ts"></script>
 	</body>

@@ -89,6 +89,10 @@
       "artifact": " XX "
     }
 ]
-} 
 
-// hur ska vi tänka kring scoring, hur ska den logiken räknas ut?
+  ],
+  "scoring": {
+    "maxScore": 1000,
+    "penaltyPerSecond": 10
+  }
+}

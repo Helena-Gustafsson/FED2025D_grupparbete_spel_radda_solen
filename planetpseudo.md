@@ -97,11 +97,11 @@ roomTimer = 0 // Sekunder sedan start
 attempts = 0 // Antal försök??? ska de räknas in??
 correctAnswer = "51" // Från rooms.json
 maxScore = 1000 // Från rooms.json
-```
+//
 
 ### Poängberäkning
 
-```javascript
+//javascript
 score = 1000 - (roomTimer × 10)
 score = max(0, score)  // Viktigt, se till att detta aldrig blir negativt!!!
 
