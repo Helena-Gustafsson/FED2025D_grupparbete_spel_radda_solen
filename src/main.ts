@@ -3,8 +3,8 @@ import "./style.css"
 // MARS, RUM 4
 import { initMarsRoom } from "./rooms/mars/mars"
 
-// Ladda rooms.json (fetch från /src så vi får JSON, inte index.html)
-const roomsData = await fetch("/src/rooms.json").then((r) => r.json())
+// Ladda rooms.json från public-mappen
+const roomsData = await fetch("/rooms.json").then((r) => r.json())
 
 // Starta Mars
 const marsData = roomsData.rooms[0] // Index 0 = Mars
