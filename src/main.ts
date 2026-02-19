@@ -1,7 +1,7 @@
 import "./style.css"
 
 // MARS, RUM 4
-import { initMarsRoom } from "./rooms/mars"
+import { initMarsRoom } from "./rooms/mars/mars"
 
 // Ladda rooms.json
 const roomsData = await fetch("./rooms.json").then((r) => r.json())
