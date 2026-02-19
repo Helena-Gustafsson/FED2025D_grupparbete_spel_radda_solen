@@ -94,24 +94,53 @@ export function showJupiterRoom() {
 		startGame()
 	})
 
-	function startGame() {
+	let playerX = 60 //Spelarens position på x och y axel
+	let playerY = 345
+
+	function draw() {
 		const canvas = document.getElementById(
 			"jupiter-canvas",
 		) as HTMLCanvasElement
-		const ctx = canvas.getContext("2d")!
-		ctx.fillStyle = "#8B4513" // Stenarna man hoppar på (färg)
-		ctx.fillRect(10, 350, 100, 20) // Sten 1 (start)
-		ctx.fillRect(150, 320, 20, 20) // Sten 2 (smal!)
-		ctx.fillRect(320, 320, 50, 20) // Sten 3
-		ctx.fillRect(420, 330, 90, 20) // Sten 4
-		ctx.fillRect(540, 280, 70, 20) // Sten 5 (smalast!)
-		ctx.fillRect(200, 300, 100, 20) // Sten 9
-		ctx.fillRect(680, 300, 120, 20) // Sten 10 (mål!)
+		const ctx = canvas.getContext("2d")! // hämta penseln för att "rita" på canvas
+
+		ctx.clearRect(0, 0, 800, 400) // rensar canvasen från förra bild
+
+		const platforms = [
+			// Array med stenarna
+			{ x: 10, y: 350, width: 100, height: 20 },
+			{ x: 150, y: 320, width: 20, height: 20 },
+			{ x: 320, y: 320, width: 50, height: 20 },
+			{ x: 420, y: 330, width: 90, height: 20 },
+			{ x: 540, y: 280, width: 70, height: 20 },
+			{ x: 200, y: 300, width: 100, height: 20 },
+			{ x: 680, y: 300, width: 120, height: 20 },
+		]
+
+		// ritar alla stenar med en loop
+		ctx.fillStyle = "#8B4513"
+		platforms.forEach((platform) => {
+			ctx.fillRect(platform.x, platform.y, platform.width, platform.height)
+		})
+
 		// Grön frätande syra
 		ctx.fillStyle = "#00FF00"
 		ctx.fillRect(0, 380, 800, 20)
 
 		ctx.font = "40px Arial"
-		ctx.fillText("🧑‍🚀", 60, 345)
+		ctx.fillText("🧑‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
+	}
+
+	function startGame() {
+		draw() // ritar spelet när det startar
+
+		document.addEventListener("keydown", (e) => {
+			// lägger till eventlyssnare på piltangenterna
+			if (e.key === "ArrowUp") {
+				// om spelaren trycker på hoppa pil upp
+				playerY = playerY - 50 // flyttar spelaren 50 px uppåt
+				draw() // ritar om astronauts nya position
+				console.log("hopp", playerY)
+			}
+		})
 	}
 }
