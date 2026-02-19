@@ -3,8 +3,9 @@ import "./style.css"
 // MARS, RUM 4
 import { initMarsRoom } from "./rooms/mars/mars"
 
-// Ladda rooms.json från public-mappen
-const roomsData = await fetch("/rooms.json").then((r) => r.json())
+// Ladda rooms.json från public-mappen — respektera Vite `base` genom att använda BASE_URL
+const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
+const roomsData = await fetch(roomsUrl).then((r) => r.json())
 
 // Starta Mars
 const marsData = roomsData.rooms[0] // Index 0 = Mars
