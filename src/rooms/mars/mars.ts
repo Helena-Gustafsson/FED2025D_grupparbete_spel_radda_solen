@@ -70,15 +70,30 @@ marsAnswer?.addEventListener("keypress", (e) => {
 export function initMarsRoom(roomData: any): void {
 	marsData = roomData
 
-	// Fyll intro från JSON
-	marsTitle.textContent = roomData.name
-	marsDescription.textContent = roomData.description
+	// Debug: kontrollera att DOM-elementen hittas
+	console.log("initMarsRoom called", { roomData })
+	console.log("DOM-referenser:", {
+		marsRoom,
+		marsIntro,
+		marsGame,
+		marsResult,
+		marsTitle,
+		marsDescription,
+		marsStartBtn,
+		marsTimer,
+		marsScore,
+		marsAnswer
+	})
 
-	// Visa intro
-	marsRoom.style.display = "block"
-	marsIntro.style.display = "block"
-	marsGame.style.display = "none"
-	marsResult.style.display = "none"
+	// Fyll intro från JSON
+	if (marsTitle) marsTitle.textContent = roomData.name
+	if (marsDescription) marsDescription.textContent = roomData.description
+
+	// Visa intro (sätt bara om elementen finns)
+	if (marsRoom) marsRoom.style.display = "block"
+	if (marsIntro) marsIntro.style.display = "block"
+	if (marsGame) marsGame.style.display = "none"
+	if (marsResult) marsResult.style.display = "none"
 
 	// Återställ
 	resetRoomState()
