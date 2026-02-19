@@ -10,8 +10,6 @@
       "name": "Neptunusbasen", 
       "description": "", // se exempel på Mars
       "maxScore": 1000, // eller har ni något annat förslag?
-      "correctAnswer": " ",
-      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
       "artifact": " XX "
     }
   ],
@@ -23,8 +21,6 @@
       "name": "Uranusbasen", 
       "description": "", // se exempel på Mars
       "maxScore": 1000, // eller har ni något annat förslag?
-      "correctAnswer": " ",
-      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
       "artifact": " XX "
     }
   ],
@@ -36,8 +32,6 @@
       "name": "Saturnusbasen", 
       "description": "", // se exempel på Mars
       "maxScore": 1000, // eller har ni något annat förslag?
-      "correctAnswer": " ",
-      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
       "artifact": " XX "
     }
   ],
@@ -49,8 +43,7 @@
       "name": "Jupiterbasen", 
       "description": "", // se exempel på Mars
       "maxScore": 1000, // eller har ni något annat förslag?
-      "correctAnswer": " ",
-      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+      "artifact": " XX "
     }
 
    ],
@@ -62,8 +55,17 @@
       "name": "Marsbasen", 
       "description": "Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är låst med en krypteringskod. Kan du knäcka den?",
       "maxScore": 1000, // eller vad tror ni?
-      "correctAnswer": "51", // som förslag att detta är en artifakt, men kan ju också vara en skylt som del till rymdraketen eller 51 st godispapper
-      "hint": "Varje bokstav har ett nummer: A=1, B=2, C=3... Räkna ut MARS!",
+      "artifact": "51"
+    }
+  ],
+
+     [
+    {
+      "id": 5,
+      "planet": "Jorden",
+      "name": "Jordbasen", 
+      "description": " någonting om jorden ",
+      "maxScore": 1000, // eller vad tror ni?
       "artifact": "51"
     }
   ],
@@ -75,8 +77,18 @@
       "name": "Venusbasen", 
       "description": "", // se exempel på Mars
       "maxScore": 1000, // eller har ni något annat förslag?
-      "correctAnswer": " ",
-      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+      "artifact": " XX "
+    }
+]
+
+  [
+    {
+      "id": 6,
+      "planet": "Merkurius",
+      "name": "Merkuriusbasen", 
+      "description": "Nu är det upp till bevis, har du klarat av att samla de artefakter som behövs för att rädda solen från att sprängas? Lycka til.", // se exempel på Mars
+      "maxScore": 1000, // eller har ni något annat förslag?
+      "artifact": " XX "
     }
 ]
 } 
