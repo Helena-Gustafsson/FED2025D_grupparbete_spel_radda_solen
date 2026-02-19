@@ -22,9 +22,15 @@ export function initVenus({ container, gridSize }: PuzzleOptions) {
 		`calc((100% - ${0.5 * 2}rem) / ${gridSize})`,
 	)
 
+	puzzleElement.setAttribute("tabindex", "0")
+
+	puzzleElement.addEventListener("keydown", handleKeyDown)
+
 	const tileElements = tileIndices.map((index) => {
-		const tileElement = document.createElement("div")
+		const tileElement = document.createElement("button")
 		const isEmpty = index === EMPTY_TILE
+
+		tileElement.setAttribute("tabindex", "-1")
 
 		tileElement.className =
 			isEmpty ? `${styles.tile} ${styles.empty}` : styles.tile
@@ -49,7 +55,7 @@ export function initVenus({ container, gridSize }: PuzzleOptions) {
 		return tileElement
 	})
 
-	const handleClick = (index: number) => {
+	function handleClick(index: number) {
 		const clickedTileIndex = tileIndices.indexOf(index)
 		const emptyTileIndex = tileIndices.indexOf(EMPTY_TILE)
 
@@ -61,19 +67,41 @@ export function initVenus({ container, gridSize }: PuzzleOptions) {
 			]
 			updateTilePositions()
 		}
+	}
 
-		if (isSolved()) {
-			puzzleElement.setAttribute("inert", "true")
-			setTimeout(() => {
-				alert("Venus pussel löst")
-			}, 100)
+	function handleKeyDown(event: KeyboardEvent) {
+		const emptyTileIndex = tileIndices.indexOf(EMPTY_TILE)
+		const row = Math.floor(emptyTileIndex / gridSize)
+		const col = emptyTileIndex % gridSize
+		let targetPosition = -1
+
+		if (event.key === "ArrowUp" && row < gridSize - 1) {
+			targetPosition = emptyTileIndex + gridSize
+		} else if (event.key === "ArrowDown" && row > 0) {
+			targetPosition = emptyTileIndex - gridSize
+		} else if (event.key === "ArrowLeft" && col < gridSize - 1) {
+			targetPosition = emptyTileIndex + 1
+		} else if (event.key === "ArrowRight" && col > 0) {
+			targetPosition = emptyTileIndex - 1
+		}
+
+		if (targetPosition !== -1) {
+			event.preventDefault()
+			;[tileIndices[emptyTileIndex], tileIndices[targetPosition]] = [
+				tileIndices[targetPosition],
+				tileIndices[emptyTileIndex],
+			]
+			updateTilePositions()
 		}
 	}
 
-	const isSolved = () =>
-		tileIndices.every((value, index) => value === index || value === EMPTY_TILE)
+	function isSolved() {
+		return tileIndices.every(
+			(value, index) => value === index || value === EMPTY_TILE,
+		)
+	}
 
-	const updateTilePositions = () => {
+	function updateTilePositions() {
 		tileIndices.forEach((index, i) => {
 			const tileElement =
 				index === EMPTY_TILE ?
@@ -86,6 +114,14 @@ export function initVenus({ container, gridSize }: PuzzleOptions) {
 			tileElement.style.setProperty("--offset-x", `${col * 100}%`)
 			tileElement.style.setProperty("--offset-y", `${row * 100}%`)
 		})
+
+		if (isSolved()) {
+			container.setAttribute("inert", "")
+
+			setTimeout(() => {
+				alert("Venus pussel löst")
+			}, 300)
+		}
 	}
 
 	shufflePuzzle(tileIndices, gridSize)
