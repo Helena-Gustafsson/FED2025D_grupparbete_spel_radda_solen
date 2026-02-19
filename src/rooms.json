@@ -1,0 +1,84 @@
+
+
+
+{
+
+  "rooms": [
+    {
+      "id": 0,
+      "planet": "Neptunus",
+      "name": "Neptunusbasen", 
+      "description": "", // se exempel på Mars
+      "maxScore": 1000, // eller har ni något annat förslag?
+      "correctAnswer": " ",
+      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+      "artifact": " XX "
+    }
+  ],
+
+  [
+    {
+      "id": 1,
+      "planet": "Uranus",
+      "name": "Uranusbasen", 
+      "description": "", // se exempel på Mars
+      "maxScore": 1000, // eller har ni något annat förslag?
+      "correctAnswer": " ",
+      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+      "artifact": " XX "
+    }
+  ],
+
+  [
+    {
+      "id": 2,
+      "planet": "Saturnus",
+      "name": "Saturnusbasen", 
+      "description": "", // se exempel på Mars
+      "maxScore": 1000, // eller har ni något annat förslag?
+      "correctAnswer": " ",
+      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+      "artifact": " XX "
+    }
+  ],
+  
+  [
+    {
+      "id": 3,
+      "planet": "Jupiter",
+      "name": "Jupiterbasen", 
+      "description": "", // se exempel på Mars
+      "maxScore": 1000, // eller har ni något annat förslag?
+      "correctAnswer": " ",
+      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+    }
+
+   ],
+   
+   [
+    {
+      "id": 4,
+      "planet": "Mars",
+      "name": "Marsbasen", 
+      "description": "Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är låst med en krypteringskod. Kan du knäcka den?",
+      "maxScore": 1000, // eller vad tror ni?
+      "correctAnswer": "51", // som förslag att detta är en artifakt, men kan ju också vara en skylt som del till rymdraketen eller 51 st godispapper
+      "hint": "Varje bokstav har ett nummer: A=1, B=2, C=3... Räkna ut MARS!",
+      "artifact": "51"
+    }
+  ],
+
+  [
+    {
+      "id": 5,
+      "planet": "Venus",
+      "name": "Venusbasen", 
+      "description": "", // se exempel på Mars
+      "maxScore": 1000, // eller har ni något annat förslag?
+      "correctAnswer": " ",
+      "hint": " Beskrivning av spellogik och hur man kan använda ledtråden för att lösa gåtan.",
+    }
+]
+} 
+
+// hur ska vi tänka kring scoring, hur ska den logiken räknas ut?
