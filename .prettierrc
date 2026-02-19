@@ -1,7 +1,5 @@
 {
-	"experimentalTernaries": true,
-	"semi": false,
-	"useTabs": true,
-	"objectWrap": "collapse",
-	"bracketSameLine": true
+    "semi": false,
+    "useTabs": true,
+    "bracketSameLine": true
 }

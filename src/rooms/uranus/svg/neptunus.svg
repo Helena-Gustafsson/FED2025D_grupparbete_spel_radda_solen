@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <!-- Deep blue base -->
+    <radialGradient id="neptunus_base" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#b8d9ff"/>   <!-- light icy blue -->
+      <stop offset="55%" stop-color="#4a7ed9"/>  <!-- strong Neptune blue -->
+      <stop offset="100%" stop-color="#1a2f7a"/> <!-- deep dark blue -->
+    </radialGradient>
+
+    <!-- Strong highlight -->
+    <radialGradient id="neptunus_highlight" cx="28%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.75)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <!-- Deep shadow -->
+    <radialGradient id="neptunus_shadow" cx="75%" cy="85%" r="70%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.45)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+
+    <!-- Soft atmospheric streaks -->
+    <radialGradient id="neptunus_streak" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.20)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <!-- Mask to keep all details inside the planet -->
+    <mask id="planetMask">
+      <rect width="600" height="600" fill="black"/>
+      <circle cx="300" cy="260" r="150" fill="white"/>
+    </mask>
+  </defs>
+
+  <!-- Card (560x560) -->
+  <rect x="20" y="20" width="560" height="560" rx="44"
+        fill="#ffffff" stroke="#d2d2d2" stroke-width="4"/>
+
+  <!-- Planet base -->
+  <circle cx="300" cy="260" r="150" fill="url(#neptunus_base)"/>
+
+  <!-- Soft atmospheric streaks (masked) -->
+  <g mask="url(#planetMask)">
+    <ellipse cx="300" cy="240" rx="170" ry="45" fill="rgba(255,255,255,0.12)"/>
+    <ellipse cx="300" cy="280" rx="180" ry="50" fill="rgba(255,255,255,0.08)"/>
+    <ellipse cx="300" cy="320" rx="160" ry="40" fill="rgba(255,255,255,0.10)"/>
+  </g>
+
+  <!-- Highlight -->
+  <circle cx="300" cy="260" r="150" fill="url(#neptunus_highlight)"/>
+
+  <!-- Shadow -->
+  <circle cx="300" cy="260" r="150" fill="url(#neptunus_shadow)"/>
+
+  <!-- Text -->
+  <text x="300" y="540" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="64" font-weight="700" fill="#111">
+    Neptunus
+  </text>
+</svg>
