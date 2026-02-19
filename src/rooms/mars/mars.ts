@@ -82,7 +82,7 @@ export function initMarsRoom(roomData: any): void {
 		marsStartBtn,
 		marsTimer,
 		marsScore,
-		marsAnswer
+		marsAnswer,
 	})
 
 	// Fyll intro från JSON
@@ -101,8 +101,19 @@ export function initMarsRoom(roomData: any): void {
 
 // ===== STARTA RUMMET =====
 function startMarsRoom(): void {
+	// Förhindra att startas flera gånger
+	if (timerInterval) return
+
+	// Inaktivera startknappen så användaren inte kan trycka igen
+	if (marsStartBtn) marsStartBtn.disabled = true
+
 	marsIntro.style.display = "none"
 	marsGame.style.display = "block"
+
+	// Nollställ timer innan start
+	roomTimer = 0
+	updateTimerDisplay()
+	updateScoreDisplay()
 
 	startTimer()
 }
@@ -244,4 +255,6 @@ function resetRoomState(): void {
 	marsHint.style.display = "none"
 	updateTimerDisplay()
 	updateScoreDisplay()
+	// Återaktivera startknappen
+	if (marsStartBtn) marsStartBtn.disabled = false
 }
