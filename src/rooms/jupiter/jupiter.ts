@@ -94,8 +94,22 @@ export function showJupiterRoom() {
 		startGame()
 	})
 
-	let playerX = 60 //Spelarens position på x och y axel
+	let playerX = 20 //Spelarens position på x och y axel
 	let playerY = 345
+	let playerVelocityY = 0 // Spelarens hastighet uppåt/nedåt
+
+	const keys = { left: false, right: false }
+
+	const platforms = [
+		// Array med stenarna
+		{ x: 0, y: 350, width: 70, height: 20 },
+		{ x: 150, y: 320, width: 20, height: 20 },
+		{ x: 320, y: 320, width: 50, height: 20 },
+		{ x: 420, y: 330, width: 30, height: 20 },
+		{ x: 540, y: 280, width: 30, height: 20 },
+		{ x: 200, y: 300, width: 25, height: 20 },
+		{ x: 755, y: 300, width: 45, height: 20 },
+	]
 
 	function draw() {
 		const canvas = document.getElementById(
@@ -104,17 +118,6 @@ export function showJupiterRoom() {
 		const ctx = canvas.getContext("2d")! // hämta penseln för att "rita" på canvas
 
 		ctx.clearRect(0, 0, 800, 400) // rensar canvasen från förra bild
-
-		const platforms = [
-			// Array med stenarna
-			{ x: 10, y: 350, width: 100, height: 20 },
-			{ x: 150, y: 320, width: 20, height: 20 },
-			{ x: 320, y: 320, width: 50, height: 20 },
-			{ x: 420, y: 330, width: 90, height: 20 },
-			{ x: 540, y: 280, width: 70, height: 20 },
-			{ x: 200, y: 300, width: 100, height: 20 },
-			{ x: 680, y: 300, width: 120, height: 20 },
-		]
 
 		// ritar alla stenar med en loop
 		ctx.fillStyle = "#8B4513"
@@ -130,17 +133,79 @@ export function showJupiterRoom() {
 		ctx.fillText("🧑‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
 	}
 
+	function gameLoop() {
+		// Applicera gravitation (drar spelaren nedåt)
+		playerVelocityY += 0.5
+
+		// Uppdatera spelarens position baserat på hastighet
+		playerY += playerVelocityY
+
+		if (keys.right) {
+			playerX += 5
+		}
+		if (keys.left) {
+			playerX -= 5
+		}
+
+		// (kollision): stoppa på första plattformen
+		if (playerY >= 345) {
+			playerY = 345
+			playerVelocityY = 0
+		}
+
+		checkPlatformCollision()
+
+		// Rita om spelet
+		draw()
+
+		// Fortsätt loopen
+		requestAnimationFrame(gameLoop)
+	}
+
+	function checkPlatformCollision() {
+		// botten av astronaut
+		const playerBottom = playerY
+		const playerLeft = playerX
+		const playerRight = playerX + 40 //astronautbredd
+
+		for (let platform of platforms) {
+			// är astronaut över plattformen?
+			const isAbovePlatform =
+				playerRight > platform.x && playerLeft < platform.x + platform.width
+
+			const isLanding = // landar astronaut på plattformen?
+				playerBottom >= platform.y &&
+				playerBottom <= platform.y + 20 &&
+				playerVelocityY >= 0
+
+			if (isAbovePlatform && isLanding) {
+				playerY = platform.y
+				playerVelocityY = 0
+				return true // astronaut står på en plattform
+			}
+		}
+		return false // astronaut är i luften
+	}
+
 	function startGame() {
 		draw() // ritar spelet när det startar
+		gameLoop()
 
 		document.addEventListener("keydown", (e) => {
 			// lägger till eventlyssnare på piltangenterna
 			if (e.key === "ArrowUp") {
-				// om spelaren trycker på hoppa pil upp
-				playerY = playerY - 50 // flyttar spelaren 50 px uppåt
-				draw() // ritar om astronauts nya position
-				console.log("hopp", playerY)
+				if (playerY === 345) {
+					playerVelocityY = -12 // astronaut får kraft uppåt
+
+					console.log("hopp", playerY)
+				}
 			}
+			if (e.key === "ArrowRight") keys.right = true
+			if (e.key === "ArrowLeft") keys.left = true
+		})
+		document.addEventListener("keyup", (e) => {
+			if (e.key === "ArrowRight") keys.right = false
+			if (e.key === "ArrowLeft") keys.left = false
 		})
 	}
 }
