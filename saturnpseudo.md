@@ -2,51 +2,73 @@
 
 ## Berättelse
 
-Spelaren har landat på Saturnus, där en galaktisk storm har förstört ringarna som omger planeten. För att kunna fortsätta resan genom solsystemet måste spelaren matcha rätt fakta till rätt planet och på så sätt återställa ringarna runt Saturnus.
+Spelaren har dragits in på saturnus av en galaktiskt storm. För att kunna fortsätta resan genom solsystemet måste spelaren först skjuta ner stenar som omger raketen och Saturnus, och det innan stenarna träffar raketen eller når marken!
 
 ## Utmaning
 
-Det kommer att vara ett drag and drop pussel/tangentbordsanpassat matchningsspel där spelaren ska dra rätt faktakort till rätt planet.
+Spelet är en enklare variant av Space invaders. Spelaren styr en raket som kan röra sig i sidled och skjuta uppåt. Målet är att skjuta ner fem fallande stenar. Om en sten når marken eller nuddar raketen är det game over. Oavsett om spelaren klarar sig eller förlorar kan man välja att spela om eller gå vidare till nästa rum. Men artefakten blir olika beroende på om man vinner eller förlorar.
 
-Spelaren ser:
+## Flöde från Uranusrummet
 
-- 4 planeter (droppzoner)
-- 4 faktakort (draggable)
+När spelaren klickar på "gå till nästa rum" i Uranusrummet, öppnas Saturnus.
 
-Målet: Matcha fakta till rätt planet
+Saturnusrummet innehåller:
 
-## Artefakt
+- Kort infotext
+- En knapp: Starta spelet
 
-- Typ: Föremål/Emoji till slutpusslet
-- Rätt artefakt: [vad är rätt svar?]
-- Fel artefakt: null (sparas om spelaren ger upp)
+## När spelaren klickar på "starta spelet"
 
-## Spelflöde för rummet
+När spelaren klickar på "Starta spelet":
 
-### Rummet laddas:
+Sätt stenarKvar = 5
+Sätt speletÄrIgång = true
+Starta rumstimer
+Visa totaltimer
+Visa progressionbar
 
-- Hämta data från rooms.json
-- Starta rum-timer
-- Visa instruktionen
+Skapa raket längst ner på skärmen
 
-### Spelaren svarar:
+Loop medan speletÄrIgång:
 
-OM rätt:
-→ Visa feedback: Rätt!
-→ Markera planeten som klar
-→ Ta bort faktakort från spelplanen
-→ När alla 4 är korrekt: Feedback (Snyggt jobbat, du är en stjärna! Här får du en artefakt och kan nu resa vidare till nästa planet), Stoppa timer, beräkna poäng, spara artefakt, fortsätt-knapp syns
+    Om det är dags att skapa ny sten:
+        Skapa sten högst upp
 
-OM fel:
-→ Visa feedback: Fel planet, försök igen (eller ge upp)
-→ Spelaren kan försöka igen ELLER ge upp
+    Flytta alla stenar nedåt
 
-### Spelaren ger upp:
+    Om spelaren trycker vänster/höger:
+        Flytta raketen
 
-→ Spara null som artefakt
-→ Gå vidare till nästa planet
-→ Saturnus kan spelas om senare
+    Om spelaren trycker space:
+        Skapa skott
 
-## Frågor till gruppen
+    Flytta skott uppåt
 
-- Ska man kunna ge upp?
+    Om skott träffar sten:
+        Ta bort sten
+        Ta bort skott
+        Minska stenarKvar med 1
+
+    Om sten träffar raketen:
+        speletÄrIgång = false
+        Skapa artefakt med status "fel"
+        Spara artefakt
+        Visa Game Over
+        Lås upp "Spela om"
+        Lås upp "Gå till nästa rum"
+
+    Om sten når marken:
+        speletÄrIgång = false
+        Skapa artefakt med status "fel"
+        Spara artefakt
+        Visa Game Over
+        Lås upp "Spela om"
+        Lås upp "Gå till nästa rum"
+
+    Om stenarKvar = 0:
+        speletÄrIgång = false
+        Skapa artefakt med status "rätt"
+        Spara artefakt
+        Visa "Du har nu räddat Saturnus!"
+        Lås upp "Gå till nästa rum"
+        Lås upp "Spela om"
