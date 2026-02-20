@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <!-- Rounded card shape -->
+    <clipPath id="roundedCard">
+      <rect x="0" y="0" width="600" height="600" rx="40" ry="40"/>
+    </clipPath>
+
+    <!-- Background gradient -->
+    <radialGradient id="bg" cx="50%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#3a1a5f"/>
+      <stop offset="50%" stop-color="#1b0f3a"/>
+      <stop offset="100%" stop-color="#0a0820"/>
+    </radialGradient>
+
+    <!-- Lila planet (original) -->
+    <radialGradient id="planetPurple" cx="35%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="rgba(180,80,255,0.9)"/>
+      <stop offset="60%" stop-color="rgba(120,50,200,0.4)"/>
+      <stop offset="100%" stop-color="rgba(80,30,150,0)"/>
+    </radialGradient>
+
+    <!-- Blå planet (oförändrad) -->
+    <radialGradient id="planetBlue" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="rgba(80,150,255,0.9)"/>
+      <stop offset="60%" stop-color="rgba(50,100,200,0.4)"/>
+      <stop offset="100%" stop-color="rgba(30,60,150,0)"/>
+    </radialGradient>
+
+    <!-- Small star glow -->
+    <radialGradient id="star" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="white"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Apply rounded corners -->
+  <g clip-path="url(#roundedCard)">
+
+    <!-- Background -->
+    <rect width="600" height="600" fill="url(#bg)"/>
+
+    <!-- LILA planet (tillbaka till original storlek och stil) -->
+    <circle cx="260" cy="300" r="180" fill="url(#planetPurple)" opacity="0.75"/>
+
+    <!-- BLÅ planet (precis som den var) -->
+    <circle cx="360" cy="310" r="130" fill="url(#planetBlue)" opacity="0.70"/>
+
+    <!-- Small stars -->
+    <g opacity="0.9">
+      <circle cx="120" cy="150" r="1.4" fill="white"/>
+      <circle cx="180" cy="300" r="1" fill="white"/>
+      <circle cx="260" cy="180" r="1.2" fill="white"/>
+      <circle cx="330" cy="120" r="1.6" fill="white"/>
+      <circle cx="420" cy="200" r="1.1" fill="white"/>
+      <circle cx="500" cy="260" r="1.4" fill="white"/>
+      <circle cx="450" cy="380" r="1.2" fill="white"/>
+      <circle cx="300" cy="450" r="1.5" fill="white"/>
+      <circle cx="180" cy="420" r="1.1" fill="white"/>
+
+      <!-- Extra subtle stars -->
+      <circle cx="80" cy="220" r="0.9" fill="white"/>
+      <circle cx="520" cy="320" r="1.1" fill="white"/>
+      <circle cx="400" cy="480" r="0.9" fill="white"/>
+      <circle cx="240" cy="500" r="1" fill="white"/>
+      <circle cx="520" cy="150" r="1.2" fill="white"/>
+      <circle cx="350" cy="520" r="1" fill="white"/>
+      <circle cx="100" cy="350" r="0.9" fill="white"/>
+    </g>
+
+    <!-- Occasional glowing stars -->
+    <g opacity="0.6">
+      <circle cx="260" cy="330" r="5" fill="url(#star)"/>
+      <circle cx="420" cy="160" r="4" fill="url(#star)"/>
+      <circle cx="150" cy="380" r="3" fill="url(#star)"/>
+    </g>
+
+  </g>
+</svg>
