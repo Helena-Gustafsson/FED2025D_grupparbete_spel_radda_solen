@@ -73,14 +73,24 @@ export function initSaturn() {
 function update() {
 	requestAnimationFrame(update)
 
-	// Skeppet körs om och om igen
-	context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
+
+	context.fillStyle = "black"
+	context.fillRect(0, 0, board.width, board.height) // Målar upp bakgrunden igen
+
+	// Ritar skeppet igen på den nya positionen
+	if (shipImg) {
+		context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+	}
 }
 
 function moveShip(e: KeyboardEvent) {
-	if (e.code == "ArrowLeft") {
-		ship.x_pos -= shipVelocityX // Movel left one tile
-	} else if (e.code == "ArrowRight") {
-		ship.x_pos += shipVelocityX // Move right  one tile
+	if (e.code == "ArrowLeft" && ship.x_pos - shipVelocityX >= 0) {
+		ship.x_pos -= shipVelocityX // Movel left one tile, men inte längre än utanför bilden
+	} else if (
+		e.code == "ArrowRight" &&
+		ship.x_pos + shipVelocityX + ship.width <= board.width
+	) {
+		ship.x_pos += shipVelocityX // Move right  one tile, men inte längre än utanför bild
 	}
 }
