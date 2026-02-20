@@ -29,6 +29,7 @@ const ship: Ship = {
 }
 
 let shipImg: HTMLImageElement
+let shipVelocityX = tileSize // Ship moving speed
 
 export function initSaturn() {
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
@@ -38,17 +39,23 @@ export function initSaturn() {
 		return
 	}
 
-	const ctx = canvas.getContext("2d") as CanvasRenderingContext2D | null
+	const context = canvas.getContext("2d") as CanvasRenderingContext2D | null
 
-	if (ctx) {
-		ctx.fillStyle = canvas.style.backgroundColor
-		ctx.fillRect(0, 0, canvas.width, canvas.height)
+	if (context) {
+		context.fillStyle = "black"
+		context.fillRect(0, 0, canvas.width, canvas.height)
 
 		shipImg = new Image()
 
 		shipImg.onload = () => {
 			console.log("Image loaded successfully")
-			ctx.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+			context.drawImage(
+				shipImg,
+				ship.x_pos,
+				ship.y_pos,
+				ship.width,
+				ship.height,
+			)
 		}
 
 		shipImg.onerror = (err) => {
@@ -57,5 +64,23 @@ export function initSaturn() {
 		}
 
 		shipImg.src = shipUrl
+	}
+
+	requestAnimationFrame(update)
+	document.addEventListener("keydown", moveShip)
+}
+
+function update() {
+	requestAnimationFrame(update)
+
+	// Skeppet körs om och om igen
+	context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+}
+
+function moveShip(e: KeyboardEvent) {
+	if (e.code == "ArrowLeft") {
+		ship.x_pos -= shipVelocityX // Movel left one tile
+	} else if (e.code == "ArrowRight") {
+		ship.x_pos += shipVelocityX // Move right  one tile
 	}
 }
