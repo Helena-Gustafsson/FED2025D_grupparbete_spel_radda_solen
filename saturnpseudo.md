@@ -2,7 +2,7 @@
 
 ## Berättelse
 
-Spelaren har dragits in i en omloppsbana runt saturnus av en galaktiskt storm. För att kunna fortsätta resan genom solsystemet måste spelaren först skjuta ner stenar som omger raketen och Saturnus, och det innan stenarna träffar raketen eller sugs in i Saturnus kärna!
+En galaktisk storm har dragit in spelaren i omloppsbanan runt saturnus. För att kunna fortsätta resan genom solsystemet måste spelaren först skjuta ner stenar som omger raketen och Saturnus. Det innan stenarna träffar raketen eller sugs in i Saturnus kärna!
 
 ## Utmaning
 
@@ -30,6 +30,7 @@ Visa progressionbar
 Skapa raket längst ner på skärmen
 
 Loop medan speletÄrIgång:
+
 ```
 Om det är dags att skapa ny sten:
     Skapa sten högst upp
@@ -72,3 +73,4 @@ Om stenarKvar = 0:
     Visa "Du har nu räddat Saturnus!"
     Lås upp "Gå till nästa rum"
     Lås upp "Spela om"
+```
