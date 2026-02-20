@@ -30,45 +30,45 @@ Visa progressionbar
 Skapa raket längst ner på skärmen
 
 Loop medan speletÄrIgång:
+```
+Om det är dags att skapa ny sten:
+    Skapa sten högst upp
 
-    Om det är dags att skapa ny sten:
-        Skapa sten högst upp
+Flytta alla stenar nedåt
 
-    Flytta alla stenar nedåt
+Om spelaren trycker vänster/höger:
+    Flytta raketen
 
-    Om spelaren trycker vänster/höger:
-        Flytta raketen
+Om spelaren trycker space:
+    Skapa skott
 
-    Om spelaren trycker space:
-        Skapa skott
+Flytta skott uppåt
 
-    Flytta skott uppåt
+Om skott träffar sten:
+    Ta bort sten
+    Ta bort skott
+    Minska stenarKvar med 1
 
-    Om skott träffar sten:
-        Ta bort sten
-        Ta bort skott
-        Minska stenarKvar med 1
+Om sten träffar raketen:
+    speletÄrIgång = false
+    Skapa artefakt med status "fel"
+    Spara artefakt
+    Visa Game Over
+    Lås upp "Spela om"
+    Lås upp "Gå till nästa rum"
 
-    Om sten träffar raketen:
-        speletÄrIgång = false
-        Skapa artefakt med status "fel"
-        Spara artefakt
-        Visa Game Over
-        Lås upp "Spela om"
-        Lås upp "Gå till nästa rum"
+Om sten når marken:
+    speletÄrIgång = false
+    Skapa artefakt med status "fel"
+    Spara artefakt
+    Visa Game Over
+    Lås upp "Spela om"
+    Lås upp "Gå till nästa rum"
 
-    Om sten når marken:
-        speletÄrIgång = false
-        Skapa artefakt med status "fel"
-        Spara artefakt
-        Visa Game Over
-        Lås upp "Spela om"
-        Lås upp "Gå till nästa rum"
-
-    Om stenarKvar = 0:
-        speletÄrIgång = false
-        Skapa artefakt med status "rätt"
-        Spara artefakt
-        Visa "Du har nu räddat Saturnus!"
-        Lås upp "Gå till nästa rum"
-        Lås upp "Spela om"
+Om stenarKvar = 0:
+    speletÄrIgång = false
+    Skapa artefakt med status "rätt"
+    Spara artefakt
+    Visa "Du har nu räddat Saturnus!"
+    Lås upp "Gå till nästa rum"
+    Lås upp "Spela om"
