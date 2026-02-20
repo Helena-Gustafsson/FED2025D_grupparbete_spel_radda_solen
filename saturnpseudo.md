@@ -2,11 +2,11 @@
 
 ## Berättelse
 
-Spelaren har dragits in på saturnus av en galaktiskt storm. För att kunna fortsätta resan genom solsystemet måste spelaren först skjuta ner stenar som omger raketen och Saturnus, och det innan stenarna träffar raketen eller når marken!
+Spelaren har dragits in i en omloppsbana runt saturnus av en galaktiskt storm. För att kunna fortsätta resan genom solsystemet måste spelaren först skjuta ner stenar som omger raketen och Saturnus, och det innan stenarna träffar raketen eller sugs in i Saturnus kärna!
 
 ## Utmaning
 
-Spelet är en enklare variant av Space invaders. Spelaren styr en raket som kan röra sig i sidled och skjuta uppåt. Målet är att skjuta ner fem fallande stenar. Om en sten når marken eller nuddar raketen är det game over. Oavsett om spelaren klarar sig eller förlorar kan man välja att spela om eller gå vidare till nästa rum. Men artefakten blir olika beroende på om man vinner eller förlorar.
+Spelet är en enklare variant av Space invaders. Spelaren styr en raket som kan röra sig i sidled och skjuta uppåt. Målet är att skjuta ner fem fallande stenar. Om en sten når kärnan eller nuddar raketen är det game over. Oavsett om spelaren klarar sig eller förlorar kan man välja att spela om eller gå vidare till nästa rum. Men artefakten blir olika beroende på om man vinner eller förlorar.
 
 ## Flöde från Uranusrummet
 
