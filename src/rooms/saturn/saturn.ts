@@ -14,11 +14,18 @@ board.width = tileSize * columns
 board.height = tileSize * rows
 
 // ship
-const ship = {
+interface Ship {
+	width: number
+	height: number
+	x_pos: number
+	y_pos: number
+}
+
+const ship: Ship = {
 	width: tileSize * 2,
 	height: tileSize,
-	x: board.width / 2 - tileSize,
-	y: board.height - tileSize * 2,
+	x_pos: board.width / 2 - tileSize,
+	y_pos: board.height - tileSize * 2,
 }
 
 let shipImg: HTMLImageElement
@@ -41,7 +48,7 @@ export function initSaturn() {
 
 		shipImg.onload = () => {
 			console.log("Image loaded successfully")
-			ctx.drawImage(shipImg, ship.x, ship.y, ship.width, ship.height)
+			ctx.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
 		}
 
 		shipImg.onerror = (err) => {
