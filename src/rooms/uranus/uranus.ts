@@ -4,6 +4,7 @@
 
 import "./uranus.css"
 import { planetCards } from "./planetcards"
+import memoryBackSvg from "./svg/memory-back.svg"
 export function initUranusRoom() {
 	// export för att starta rummet från main.js
 
@@ -19,7 +20,7 @@ export function initUranusRoom() {
 
 	// Objekt för baksidans bild och alt-text
 	const memoryBack = {
-		svg: "assets/memory-back.svg", // Sökväg till baksidans SVG
+		svg: memoryBackSvg, // Sökväg till baksidans SVG
 		alt: "Memorykort, baksida som visar en abstrakt illustration av rymden med två planeter och stjärnor", // Alt-text för baksidan
 	}
 
