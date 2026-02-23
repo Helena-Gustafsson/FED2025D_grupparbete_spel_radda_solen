@@ -4,8 +4,8 @@
 	flex-direction: column;
 	align-items: center; /* Centrerar horisontellt */
 	justify-content: center; /* Centrerar vertikalt */
-	background-color: rgb(31, 149, 179);
-	border: solid 5px rgb(31, 149, 179);
+	background-color: rgb(15, 166, 204);
+	border: solid 5px rgb(15, 166, 204);
 
 	/* Grid-container för memoryspelet */
 	#game-board {
@@ -74,5 +74,10 @@
 	.card.flipped .card-rotate {
 		transform: rotateY(180deg);
 		/* Framsidan syns genom att vänds upp 180 grader och baksidan göms genom att vändas ner 180 grader */
+	}
+
+	.card:focus {
+		outline: 3px solid rgb(223, 173, 229); /* Visuell indikation för fokus */
+		box-shadow: 0 0 14px 6px rgba(180, 80, 255, 0.9);
 	}
 }
