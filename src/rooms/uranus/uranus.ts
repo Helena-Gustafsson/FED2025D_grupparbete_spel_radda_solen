@@ -13,6 +13,9 @@ export function initUranusRoom() {
 	// ========================= //
 
 	const gameBoard = document.getElementById("game-board") // Hämtar elementet med id "game-board" där korten ska läggas
+	if (gameBoard === null) {
+		return
+	} // Om elementet inte hittas, avbryt funktionen för att undvika fel
 
 	// ========================= //
 	//        CREATE CARDS       //
@@ -45,6 +48,7 @@ export function initUranusRoom() {
 
 		const card = document.createElement("div") // Skapar kortets ytter-container för korten som ska innehålla både framsidan och baksidan
 		card.classList.add("card") // Lägger till klassen "card"
+		card.tabIndex = 0 // gör kortet tabb-bart
 
 		const cardRotate = document.createElement("div") // Skapar containern som ska rotera vid flip
 		cardRotate.classList.add("card-rotate") // Lägger till klassen "card-rotate"
@@ -54,6 +58,25 @@ export function initUranusRoom() {
 
 		const cardBack = document.createElement("div") // Skapar en container för baksidan av kortet
 		cardBack.classList.add("card-back") // Lägger till klassen "card-back"
+
+		// == ADD FLIP FUNCTIONALITY == //
+
+		let flippedCard = false // Variabel för att hålla koll på om kortet är vänt upp eller ner
+		// false = baksidan syns (grundläge)
+
+		function flipCard() {
+			// Funktion som vänder kortet
+
+			if (flippedCard === false) {
+				flippedCard = true // Om kortet är ovänt → gör det vänt
+			} else {
+				flippedCard = false // Om kortet är vänt → gör det ovänt
+			}
+
+			card.classList.toggle("flipped")
+			// Lägger till eller tar bort klassen "flipped" på kortet, nvänds av CSS för att rotera kortet
+		}
+		card.addEventListener("click", flipCard) // Eventlistener för att vända kortet med musklick
 
 		// == ADD SVG IMAGES == //
 
