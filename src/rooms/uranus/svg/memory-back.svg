@@ -12,14 +12,14 @@
       <stop offset="100%" stop-color="#0a0820"/>
     </radialGradient>
 
-    <!-- Lila planet (original) -->
+    <!-- Lila planet -->
     <radialGradient id="planetPurple" cx="35%" cy="40%" r="50%">
       <stop offset="0%" stop-color="rgba(180,80,255,0.9)"/>
       <stop offset="60%" stop-color="rgba(120,50,200,0.4)"/>
       <stop offset="100%" stop-color="rgba(80,30,150,0)"/>
     </radialGradient>
 
-    <!-- Blå planet (oförändrad) -->
+    <!-- Blå planet -->
     <radialGradient id="planetBlue" cx="35%" cy="35%" r="70%">
       <stop offset="0%" stop-color="rgba(80,150,255,0.9)"/>
       <stop offset="60%" stop-color="rgba(50,100,200,0.4)"/>
@@ -33,16 +33,19 @@
     </radialGradient>
   </defs>
 
+  <!-- FIX: Solid bakgrund bakom allt för att stoppa blink i 3D-flip -->
+  <rect width="600" height="600" fill="#0a0820"/>
+
   <!-- Apply rounded corners -->
   <g clip-path="url(#roundedCard)">
 
     <!-- Background -->
     <rect width="600" height="600" fill="url(#bg)"/>
 
-    <!-- LILA planet (tillbaka till original storlek och stil) -->
+    <!-- LILA planet -->
     <circle cx="260" cy="300" r="180" fill="url(#planetPurple)" opacity="0.75"/>
 
-    <!-- BLÅ planet (precis som den var) -->
+    <!-- BLÅ planet -->
     <circle cx="360" cy="310" r="130" fill="url(#planetBlue)" opacity="0.70"/>
 
     <!-- Small stars -->
@@ -67,7 +70,7 @@
       <circle cx="100" cy="350" r="0.9" fill="white"/>
     </g>
 
-    <!-- Occasional glowing stars -->
+    <!-- Glowing stars -->
     <g opacity="0.6">
       <circle cx="260" cy="330" r="5" fill="url(#star)"/>
       <circle cx="420" cy="160" r="4" fill="url(#star)"/>
