@@ -1,6 +1,6 @@
 import "./saturn.css"
 import shipUrl from "./ship.svg"
-import rockurl from "./rocks.svg"
+import rockurl from "./rock.svg"
 
 //board
 const tileSize = 32
@@ -8,7 +8,8 @@ const rows = 16
 const columns = 16
 
 const board = document.getElementById("board") as HTMLCanvasElement
-const context = board.getContext("2d") as CanvasRenderingContext2D
+const context = board.getContext("2d")
+if (!context) throw new Error("No 2D context")
 
 board.width = tileSize * columns
 board.height = tileSize * rows
@@ -30,6 +31,41 @@ const ship: Ship = {
 
 let shipImg: HTMLImageElement
 let shipVelocityX = tileSize // Ship moving speed
+
+interface Rock {
+	image: HTMLImageElement
+	width: number
+	height: number
+	x_pos: number
+	y_pos: number
+	alive: boolean
+}
+
+// rocks
+const rockArray: Rock[] = []
+const rockWidth = tileSize * 2
+const rockHeight = tileSize
+const rockX = tileSize
+const rockY = tileSize
+let rockImg: HTMLImageElement
+
+const rockRows = 2
+const rockColumns = 3
+let rockCount = 0 // Antal stenar att skjuta ner
+const rockVelocityY = 1
+let rockVelocityX = 1
+
+// bullets
+interface Bullet {
+	x: number
+	y: number
+	width: number
+	height: number
+	used: boolean
+}
+
+let bulletArray: Bullet[] = []
+let bulletVelocityY = -10 // Hastighet på kulorna
 
 export function initSaturn() {
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
@@ -66,8 +102,13 @@ export function initSaturn() {
 		shipImg.src = shipUrl
 	}
 
+	rockImg = new Image()
+	rockImg.src = rockurl
+	createRocks()
+
 	requestAnimationFrame(update)
 	document.addEventListener("keydown", moveShip)
+	document.addEventListener("keyup", shoot)
 }
 
 function update() {
@@ -82,6 +123,39 @@ function update() {
 	if (shipImg) {
 		context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
 	}
+
+	// Ritar stenarana
+	for (let i = 0; i < rockArray.length; i++) {
+		let rock = rockArray[i]
+
+		if (rock.alive) {
+			rock.x_pos += rockVelocityX
+
+			if (rock.x_pos + rock.width >= board.width || rock.x_pos <= 0) {
+				rockVelocityX *= -1
+				rock.x_pos += rockVelocityX * 2 // Byt riktning om stenen når kanterna
+
+				for (let j = 0; j < rockArray.length; j++) {
+					rockArray[j].y_pos += rockHeight // Flytta ner alla stenar när dom når kanten
+				}
+			}
+
+			context.drawImage(
+				rock.image,
+				rock.x_pos,
+				rock.y_pos,
+				rock.width,
+				rock.height,
+			)
+		}
+	}
+	// bullets
+	for (let i = 0; i < bulletArray.length; i++) {
+		let bullet = bulletArray[i]
+		bullet.y += bulletVelocityY
+		context.fillStyle = "white"
+		context.fillRect(bullet.x, bullet.y, bullet.width, bullet.height)
+	}
 }
 
 function moveShip(e: KeyboardEvent) {
@@ -92,5 +166,36 @@ function moveShip(e: KeyboardEvent) {
 		ship.x_pos + shipVelocityX + ship.width <= board.width
 	) {
 		ship.x_pos += shipVelocityX // Move right  one tile, men inte längre än utanför bild
+	}
+}
+
+function createRocks() {
+	for (let c = 0; c < rockColumns; c++) {
+		for (let r = 0; r < rockRows; r++) {
+			let rock: Rock = {
+				image: rockImg,
+				x_pos: rockX + c * rockWidth,
+				y_pos: rockY + r * rockHeight,
+				width: rockWidth,
+				height: rockHeight,
+				alive: true,
+			}
+			rockArray.push(rock)
+		}
+	}
+	rockCount = rockArray.length
+}
+
+function shoot(e: KeyboardEvent) {
+	if (e.code == "Space") {
+		//dhoot
+		let bullet = {
+			x: ship.x_pos + (ship.width * 15) / 32,
+			y: ship.y_pos,
+			width: tileSize / 8,
+			height: tileSize / 2,
+			used: false,
+		}
+		bulletArray.push(bullet)
 	}
 }
