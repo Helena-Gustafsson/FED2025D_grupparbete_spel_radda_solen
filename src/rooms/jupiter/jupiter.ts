@@ -25,8 +25,6 @@ import "./jupiter.css"
  - Spara artifacten som correct: true i gameState
 # Om artifacten är fel: spara som fel
  - vid fel artifact får man spela om spelet eftersom slutpusslet inte går att lösa. 
- 
-# Fortsätt
 
 # Visa en knapp: "Fortsätt till nästa rum"
 # Gå vidare till nästa rum i spelet
@@ -56,6 +54,11 @@ export function showJupiterRoom() {
     <p>Tryck ↑ för att hoppa!</p>
     </div>
     
+	  <div id="jupiter-game-over" class="jupiter-screen hidden">
+      <h2>💥 Du ramlade i lavan! 💥</h2>
+      <p>Försöker igen om 3 sekunder...</p>
+    </div>
+
     <!-- DEL 3: ARTIFACTS (dold från början) -->
     <div id="jupiter-artifacts" class="jupiter-screen hidden">
       <h2>Bra jobbat! Välj en artefakt:</h2>
@@ -97,18 +100,21 @@ export function showJupiterRoom() {
 	let playerX = 20 //Spelarens position på x och y axel
 	let playerY = 345
 	let playerVelocityY = 0 // Spelarens hastighet uppåt/nedåt
+	let gameTime = 0
+
+	let levelFinished = false
+	let gamePaused = false
+	let timerId: number | null = null
 
 	const keys = { left: false, right: false }
 
 	const platforms = [
 		// Array med stenarna
 		{ x: 0, y: 350, width: 70, height: 20 },
-		{ x: 150, y: 320, width: 20, height: 20 },
-		{ x: 320, y: 320, width: 50, height: 20 },
 		{ x: 420, y: 330, width: 30, height: 20 },
 		{ x: 540, y: 280, width: 30, height: 20 },
 		{ x: 200, y: 300, width: 25, height: 20 },
-		{ x: 755, y: 300, width: 45, height: 20 },
+		{ x: 755, y: 300, width: 45, height: 20, isGoal: true },
 	]
 
 	function draw() {
@@ -133,7 +139,14 @@ export function showJupiterRoom() {
 		ctx.fillText("🧑‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
 	}
 
+	function updateTimerDisplay() {
+		const timerElement = document.getElementById("jupiter-timer")!
+		timerElement.textContent = `Tid: ${gameTime}s`
+	}
+
 	function gameLoop() {
+		if (gamePaused) return
+
 		// Applicera gravitation (drar spelaren nedåt)
 		playerVelocityY += 0.5
 
@@ -147,13 +160,11 @@ export function showJupiterRoom() {
 			playerX -= 5
 		}
 
-		// (kollision): stoppa på första plattformen
-		if (playerY >= 345) {
-			playerY = 345
-			playerVelocityY = 0
-		}
-
 		checkPlatformCollision()
+
+		if (playerY > 400) {
+			gameOver()
+		}
 
 		// Rita om spelet
 		draw()
@@ -186,15 +197,34 @@ export function showJupiterRoom() {
 		}
 		return false // astronaut är i luften
 	}
+	function gameOver() {
+		gameScreen.classList.add("hidden")
+		const gameOverScreen = document.getElementById("jupiter-game-over")!
+		gameOverScreen.classList.remove("hidden")
+
+		setTimeout(() => {
+			gameOverScreen.classList.add("hidden")
+			gameScreen.classList.remove("hidden")
+			playerX = 20
+			playerY = 345
+			playerVelocityY = 0
+		}, 3000)
+	}
 
 	function startGame() {
 		draw() // ritar spelet när det startar
 		gameLoop()
 
+		// Starta timer - ökar varje sekund
+		setInterval(() => {
+			gameTime++
+			updateTimerDisplay()
+		}, 1000) // 1000ms = 1 sekund
+
 		document.addEventListener("keydown", (e) => {
 			// lägger till eventlyssnare på piltangenterna
 			if (e.key === "ArrowUp") {
-				if (playerY === 345) {
+				if (checkPlatformCollision()) {
 					playerVelocityY = -12 // astronaut får kraft uppåt
 
 					console.log("hopp", playerY)
