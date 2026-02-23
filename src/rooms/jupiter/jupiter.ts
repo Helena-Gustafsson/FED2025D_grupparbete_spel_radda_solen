@@ -61,14 +61,8 @@ export function showJupiterRoom() {
 
     <!-- DEL 3: ARTIFACTS (dold från början) -->
     <div id="jupiter-artifacts" class="jupiter-screen hidden">
-      <h2>Bra jobbat! Välj en artefakt:</h2>
-      <div class="artifact-buttons">
-        <button class="artifact-btn" data-artifact="rocket-wing">
-          🚀 Rymdraketvinge
-        </button>
-        <button class="artifact-btn" data-artifact="gold-nugget">
-          💎 Guldklimp
-        </button>
+      <h2>Bra jobbat! Du klarade Jupiter</h2>
+		<p>Du hittade en papperslapp med en mystisk kod!</p>
       </div>
     </div>
     
@@ -166,6 +160,10 @@ export function showJupiterRoom() {
 			gameOver()
 		}
 
+		if (playerX > 750 && checkPlatformCollision()) {
+			winGame()
+		}
+
 		// Rita om spelet
 		draw()
 
@@ -209,6 +207,15 @@ export function showJupiterRoom() {
 			playerY = 345
 			playerVelocityY = 0
 		}, 3000)
+	}
+
+	function winGame() {
+		// Dölj spelet
+		gameScreen.classList.add("hidden")
+
+		// Visa artifact-val
+		const artifactsScreen = document.getElementById("jupiter-artifacts")!
+		artifactsScreen.classList.remove("hidden")
 	}
 
 	function startGame() {
