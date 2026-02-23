@@ -1,98 +1,71 @@
-
 {
-  "rooms": [
-    {
-      "id": 0,
-      "planet": "Neptunus",
-      "name": "Neptunusbasen", 
-      "description": "", // se exempel på Mars
-      "maxScore": 1000, // eller har ni något annat förslag?
-      "artifact": " XX "
-    }
-  ],
+	"rooms": [
+		{
+			"id": 0,
+			"planet": "Neptunus",
+			"name": "Neptunusbasen",
+			"description": "", // se exempel på Mars
+			"maxScore": 1000, // eller har ni något annat förslag?
+			"artifact": " XX "
+		},
+		{
+			"id": 1,
+			"planet": "Uranus",
+			"name": "Uranusbasen",
+			"description": "", // se exempel på Mars
+			"maxScore": 1000, // eller har ni något annat förslag?
 
-  [
-    {
-      "id": 1,
-      "planet": "Uranus",
-      "name": "Uranusbasen", 
-      "description": "", // se exempel på Mars
-      "maxScore": 1000, // eller har ni något annat förslag?
+			"artifact": " XX "
+		},
+		{
+			"id": 2,
+			"planet": "Saturnus",
+			"name": "Saturnusbasen",
+			"description": "", // se exempel på Mars
+			"maxScore": 1000, // eller har ni något annat förslag?
+			"artifact": " XX "
+		},
+		{
+			"id": 3,
+			"planet": "Jupiter",
+			"name": "Jupiterbasen",
+			"description": "", // se exempel på Mars
+			"maxScore": 1000, // eller har ni något annat förslag?
+			"artifact": " XX "
+		},
+		{
+			"id": 4,
+			"planet": "Mars",
+			"name": "Marsbasen",
+			"description": "Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är låst med en krypteringskod. Kan du knäcka den?",
+			"maxScore": 1000, // eller vad tror ni?
+			"artifact": "51"
+		},
+		{
+			"id": 5,
+			"planet": "Jorden",
+			"name": "Jordbasen",
+			"description": " någonting om jorden ",
+			"maxScore": 1000, // eller vad tror ni?
+			"artifact": " XX "
+		},
+		{
+			"id": 5,
+			"planet": "Venus",
+			"name": "Venusbasen",
+			"description": "", // se exempel på Mars
+			"maxScore": 1000, // eller har ni något annat förslag?
+			"artifact": " XX "
+		},
+		{
+			"id": 6,
+			"planet": "Merkurius",
+			"name": "Merkuriusbasen",
+			"description": "Nu är det upp till bevis, har du klarat av att samla de artefakter som behövs för att rädda solen från att sprängas? Lycka til.", // se exempel på Mars
+			"maxScore": 1000, // eller har ni något annat förslag?
+			"artifact": " XX "
+		}
+	],
 
-      "artifact": " XX "
-    }
-  ],
-
-  [
-    {
-      "id": 2,
-      "planet": "Saturnus",
-      "name": "Saturnusbasen", 
-      "description": "", // se exempel på Mars
-      "maxScore": 1000, // eller har ni något annat förslag?
-      "artifact": " XX "
-    }
-  ],
-  
-  [
-    {
-      "id": 3,
-      "planet": "Jupiter",
-      "name": "Jupiterbasen", 
-      "description": "", // se exempel på Mars
-      "maxScore": 1000, // eller har ni något annat förslag?
-      "artifact": " XX "
-    }
-
-   ],
-   
-   [
-    {
-      "id": 4,
-      "planet": "Mars",
-      "name": "Marsbasen", 
-      "description": "Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är låst med en krypteringskod. Kan du knäcka den?",
-      "maxScore": 1000, // eller vad tror ni?
-      "artifact": "51"
-    }
-  ],
-
-     [
-    {
-      "id": 5,
-      "planet": "Jorden",
-      "name": "Jordbasen", 
-      "description": " någonting om jorden ",
-      "maxScore": 1000, // eller vad tror ni?
-      "artifact": "51"
-    }
-  ],
-
-  [
-    {
-      "id": 5,
-      "planet": "Venus",
-      "name": "Venusbasen", 
-      "description": "", // se exempel på Mars
-      "maxScore": 1000, // eller har ni något annat förslag?
-      "artifact": " XX "
-    }
-]
-
-  [
-    {
-      "id": 6,
-      "planet": "Merkurius",
-      "name": "Merkuriusbasen", 
-      "description": "Nu är det upp till bevis, har du klarat av att samla de artefakter som behövs för att rädda solen från att sprängas? Lycka til.", // se exempel på Mars
-      "maxScore": 1000, // eller har ni något annat förslag?
-      "artifact": " XX "
-    }
-]
-
-  ],
-  "scoring": {
-    "maxScore": 1000,
-    "penaltyPerSecond": 10
-  }
+	"scoring": { "maxScore": 1000, "penaltyPerSecond": 10 }
 }

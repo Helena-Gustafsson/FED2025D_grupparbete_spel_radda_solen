@@ -1,7 +1,7 @@
 import "./mars.css"
 
 // ===== KONSTANTER (rätt svar hårdkodat i koden) =====
-const CORRECT_ANSWER = "51"
+const CORRECT_ANSWER = marsData.artifact // "51" enligt rooms.json, kan ändras om man vill av någon anledning
 const HINT_TEXT =
 	"Varje bokstav har ett nummer: A=1, B=2, C=3... Räkna ut MARS!"
 const MAX_ATTEMPTS_BEFORE_HINT = 3
@@ -13,7 +13,7 @@ let timerInterval: any = null
 let attempts: number = 0
 
 // ===== DOM REFERENCES =====
-const marsRoom = document.querySelector("#mars-room") as HTMLElement
+const marsRoom = document.querySelector("#mars-room") as HTMLElement // stämma av med samtliga om detta format är ok??
 const marsIntro = document.querySelector("#mars-intro") as HTMLElement
 const marsGame = document.querySelector("#mars-game") as HTMLElement
 const marsResult = document.querySelector("#mars-result") as HTMLElement
@@ -80,7 +80,7 @@ export function initMarsRoom(roomData: any): void {
 		marsTitle,
 		marsDescription,
 		marsStartBtn,
-		marsTimer,
+		marsTimer, // vad heter timern som gustav gjort?
 		marsScore,
 		marsAnswer,
 	})
@@ -180,7 +180,10 @@ function handleCorrectAnswer(): void {
 }
 
 function handleWrongAnswer(): void {
-	showFeedback(`❌ Fel kod! Försök igen. (Försök ${attempts})`, "error")
+	showFeedback(
+		`Det var fel kod, kompis! Försök igen. (Försök ${attempts})`,
+		"error",
+	)
 
 	if (attempts >= MAX_ATTEMPTS_BEFORE_HINT) {
 		marsHint.textContent = `💡 Ledtråd: ${HINT_TEXT}`
@@ -205,10 +208,10 @@ function showResult(success: boolean, score: number): void {
 	marsResult.style.display = "block"
 
 	if (success) {
-		marsResultTitle.textContent = "✅ Rummet klarat!"
+		marsResultTitle.textContent = "Rummet klarat!"
 		marsResultText.textContent = `Du hittade artefakten: ${CORRECT_ANSWER}`
 	} else {
-		marsResultTitle.textContent = "⚠️ Rummet hoppat över"
+		marsResultTitle.textContent = "Rummet hoppat över"
 		marsResultText.textContent =
 			"Du gick vidare utan artefakt. Du kan spela om senare."
 	}
