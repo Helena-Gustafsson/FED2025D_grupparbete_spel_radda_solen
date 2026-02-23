@@ -5,7 +5,7 @@
 	align-items: center; /* Centrerar horisontellt */
 	justify-content: center; /* Centrerar vertikalt */
 	background-color: rgb(31, 149, 179);
-	border: solid 4px rgb(31, 149, 179);
+	border: solid 5px rgb(31, 149, 179);
 
 	/* Grid-container för memoryspelet */
 	#game-board {

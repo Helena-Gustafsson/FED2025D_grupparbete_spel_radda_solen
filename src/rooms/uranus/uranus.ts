@@ -9,7 +9,7 @@ export function initUranusRoom() {
 	// export för att starta rummet från main.js
 
 	// ========================= //
-	// HÄMTA HTML DIV FÖR SPELET //
+	// GET HTML DIV FOR GAME //
 	// ========================= //
 
 	const gameBoard = document.getElementById("game-board") // Hämtar elementet med id "game-board" där korten ska läggas
@@ -44,7 +44,9 @@ export function initUranusRoom() {
 
 		const planet = duplicatedCards[i] // Hämtar planet-objektet för detta kort genom indexet i arrayen
 
-		// == CREATE ELEMENTS == //
+		// ========================= //
+		//       CREATE ELEMENTS     //
+		// ========================= //
 
 		const card = document.createElement("div") // Skapar kortets ytter-container för korten som ska innehålla både framsidan och baksidan
 		card.classList.add("card") // Lägger till klassen "card"
@@ -59,7 +61,9 @@ export function initUranusRoom() {
 		const cardBack = document.createElement("div") // Skapar en container för baksidan av kortet
 		cardBack.classList.add("card-back") // Lägger till klassen "card-back"
 
-		// == ADD FLIP FUNCTIONALITY == //
+		// ========================= //
+		//   ADD FLIP FUNCTIONALITY  //
+		// ========================= //
 
 		let flippedCard = false // Variabel för att hålla koll på om kortet är vänt upp eller ner
 		// false = baksidan syns (grundläge)
@@ -78,7 +82,54 @@ export function initUranusRoom() {
 		}
 		card.addEventListener("click", flipCard) // Eventlistener för att vända kortet med musklick
 
-		// == ADD SVG IMAGES == //
+		// ============================= //
+		//   ADD KEYBOARD FUNCTIONALITY  //
+		// ============================= //
+
+		// Tangentbord: Enter och Space vänder kortet
+		card.addEventListener("keydown", function (event) {
+			// lyssnar på tangenttryck när kortet har fokus
+
+			if (event.key === "Enter" || event.key === " ") {
+				// om användaren trycker Enter eller Space
+				event.preventDefault() // hindrar att Space scrollar sidan
+				flipCard() // vänder kortet med samma funktion som klick
+			}
+		})
+
+		// Tangentbord: piltangenter flyttar fokus mellan korten
+		card.addEventListener("keydown", function (event) {
+			// lyssnar på piltangenter
+
+			const cardsArray: HTMLDivElement[] = Array.from(
+				document.querySelectorAll(".card"),
+			) // hämtar alla kort i ordning som HTML DivElement och gör det till en array för att kunna använda indexOf
+			const index = cardsArray.indexOf(card) // tar reda på vilket kort vi står på
+
+			if (event.key === "ArrowRight") {
+				// högerpil
+				cardsArray[index + 1]?.focus() // flytta fokus till nästa kort om det finns
+			}
+
+			if (event.key === "ArrowLeft") {
+				// vänsterpil
+				cardsArray[index - 1]?.focus() // flytta fokus till föregående kort om det finns
+			}
+
+			if (event.key === "ArrowUp") {
+				// uppåtpil
+				cardsArray[index - 4]?.focus() // flytta fokus till kortet ovanför (4 kolumner)
+			}
+
+			if (event.key === "ArrowDown") {
+				// nedåtpil
+				cardsArray[index + 4]?.focus() // flytta fokus till kortet under (4 kolumner)
+			}
+		})
+
+		// ============================= //
+		//         ADD SVG IMAGES        //
+		// ============================= //
 
 		const frontImg = document.createElement("img") // Skapar img-element för framsidan
 		frontImg.src = planet.svg // Sätter SVG-bilden från importen
@@ -90,7 +141,9 @@ export function initUranusRoom() {
 		backImg.alt = memoryBack.alt // Sätter alt-texten för baksidan
 		cardBack.appendChild(backImg) // Lägger bilden i baksidan
 
-		// == BUILD STRUCTURE _ APPENDCHILD == //
+		// ============================= //
+		// BUILD STRUCTURE _ APPENDCHILD //
+		// ============================= //
 
 		cardRotate.appendChild(cardFront) // Lägger framsidan i rotate-containern
 		cardRotate.appendChild(cardBack) // Lägger baksidan i rotate-containern
