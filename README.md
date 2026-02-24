@@ -2,7 +2,7 @@
 
 Detta är ett grupparbete genomfört inom kurserna Agilt projektarbete och JavaScript på Front End Developer-utbildningen, de som har varit med i grupparbetet är Märta, Helena, Anders, Gustav, Lottie och Wael. Escape the Solar System är ett webbaserat escape room-spel med rymdtema, utvecklat i HTML, CSS och JavaScript/Typescript.
 
-Spelaren är medlem i The Galactic Council och har i uppdrag att rädda solsystemet innan solen exploderar. För att lyckas måste spelaren resa genom solsystemets planeter, lösa pussel och samla artefakter – allt innan timern når noll.
+Spelaren är medlem i The Galactic Council och har i uppdrag att rädda solsystemet innan solen exploderar. För att lyckas måste spelaren resa genom solsystemets planeter, lösa utmaningar och samla artefakter, innan tiden tar slut.
 
 ## Spelupplägg
 
@@ -28,8 +28,8 @@ Spelaren färdas genom planeterna (rummen) i ordning:
   Varje planet innehåller ett spel. <br>
   När ett rum är klart får spelaren en artefakt som sparas och används i slutpusslet.
 
-Slutpussel – Uranus <br>
-Efter att alla rum är avklarade öppnas slutpusslet upp på Uranus. <br>
+Slutpussel – Merkurius <br>
+Efter att alla rum är avklarade öppnas slutpusslet upp på Merkurius. <br>
 Här måste spelaren använda alla insamlade artefakter för att rädda solsystemet.
 
 Game Over – Neptunus <br>
