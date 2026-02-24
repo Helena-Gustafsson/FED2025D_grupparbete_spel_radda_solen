@@ -32,7 +32,7 @@ import "./jupiter.css"
 
 // =============================================================
 
-export function showJupiterRoom() {
+export function initJupiterRoom(roomData?: any) {
 	// ======== Dom Elements ============
 	const jupiterSection = document.getElementById("jupiter-room")!
 

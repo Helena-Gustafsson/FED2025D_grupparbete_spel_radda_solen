@@ -7,9 +7,8 @@ initUranusRoom() // Startar rummet Uranus när sidan laddas
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 `
 */
-import { showJupiterRoom } from "./rooms/jupiter/jupiter"
-
-showJupiterRoom()
+import { initJupiterRoom } from "./rooms/jupiter/jupiter"
+initJupiterRoom()
 
 /*
 import { initVenus } from "./rooms/venus/venus.ts"
