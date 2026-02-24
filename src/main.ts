@@ -1,24 +1,59 @@
 import "./style.css"
 
-// MARS, RUM 4
+import "./style.css"
+import { initNeptuneRoom } from "./rooms/neptune/neptune"
+import { initUranusRoom } from "./rooms/uranus/uranus"
+import { initSaturn } from "./rooms/saturn/saturn"
+import { showJupiterRoom } from "./rooms/jupiter/jupiter"
 import { initMarsRoom } from "./rooms/mars/mars"
+import { initVenus } from "./rooms/venus/venus"
+import { showMercuryRoom } from "./rooms/mercury/mercury"
 
-// Ladda rooms.json från public-mappen — respektera Vite `base` genom att använda BASE_URL (här fick jag hjälp av Copilot)
+const roomMap: Record<string, Function> = {
+	Neptune: initNeptuneRoom,
+	Uranus: initUranusRoom,
+	Saturnus: initSaturnRoom,
+	Jupiter: showJupiterRoom,
+	Mars: initMarsRoom,
+	Earth: initEarthRoom,
+	Venus: showVenusRoom,
+}
+
 const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
 const roomsData = await fetch(roomsUrl).then((r) => r.json())
 
-// Starta Mars-spelet
-const marsData = roomsData.rooms[4] // Index 4 = Mars
-initMarsRoom(marsData)
+let currentRoomIndex = 0
 
-// Lyssna på Mars events
-window.addEventListener("save-room-result", (e: any) => {
+const gameState = { totalScore: 0, artifacts: [] }
+
+function loadRoom(index: number) {
+	const roomData = roomsData.rooms[index]
+	const initFunction = roomMap[roomData.planet]
+
+	if (!initFunction) {
+		console.error("Saknar init-funktion för", roomData.planet)
+		return
+	}
+
+	initFunction(roomData)
+}
+
+window.addEventListener("room-complete", (e: any) => {
 	const result = e.detail
-	// Spara till gameState här
-	console.log("Mars resultat:", result)
+
+	gameState.totalScore += result.score
+
+	if (result.artifactCollected) {
+		gameState.artifacts.push(result.id)
+	}
+
+	currentRoomIndex++
+
+	if (currentRoomIndex < roomsData.rooms.length) {
+		loadRoom(currentRoomIndex)
+	} else {
+		console.log("Spelet är klart!")
+	}
 })
 
-window.addEventListener("mars-complete", () => {
-	// Laddar nästa
-	console.log("Mars klart, gå vidare!")
-})
+loadRoom(currentRoomIndex)
