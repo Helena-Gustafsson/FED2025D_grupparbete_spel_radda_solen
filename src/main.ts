@@ -1,19 +1,13 @@
 import "./style.css"
-import { setupCounter } from "./counter.ts"
+
 import { initUranusRoom } from "./rooms/uranus/uranus.ts"
+import { showJupiterRoom } from "./rooms/jupiter/jupiter"
+import { initSaturn } from "./rooms/saturn/saturn"
+import { initVenus } from "./rooms/venus/venus.ts"
 
 initUranusRoom() // Startar rummet Uranus när sidan laddas
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
-`
-import { showJupiterRoom } from "./rooms/jupiter/jupiter"
-
 showJupiterRoom()
-
-import { initVenus } from "./rooms/venus/venus.ts"
-
-import { initSaturn } from "./rooms/saturn/saturn"
-
 
 initSaturn()
 
