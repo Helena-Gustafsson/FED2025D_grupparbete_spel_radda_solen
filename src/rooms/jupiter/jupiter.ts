@@ -49,9 +49,8 @@ export function showJupiterRoom() {
     
     <!-- DEL 2: SPEL (dold från början) -->
     <div id="jupiter-game" class="jupiter-screen hidden">
-    <div id="jupiter-timer" class="timer">Tid: 0s</div>
     <canvas id="jupiter-canvas" width="800" height="400"></canvas>
-    <p>Tryck ↑ för att hoppa!</p>
+    <p>Tryck ↑ för att hoppa! Pilar för höger vänster.</p>
     </div>
     
 	  <div id="jupiter-game-over" class="jupiter-screen hidden">
@@ -131,6 +130,10 @@ export function showJupiterRoom() {
 
 		ctx.font = "40px Arial"
 		ctx.fillText("🧑‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
+
+		ctx.fillStyle = "yellow"
+		ctx.font = "bold 24px Arial"
+		ctx.fillText(`⏱️ Tid: ${gameTime}s`, 20, 30)
 	}
 
 	function updateTimerDisplay() {
@@ -229,20 +232,29 @@ export function showJupiterRoom() {
 		}, 1000) // 1000ms = 1 sekund
 
 		document.addEventListener("keydown", (e) => {
-			// lägger till eventlyssnare på piltangenterna
 			if (e.key === "ArrowUp") {
+				e.preventDefault()
 				if (checkPlatformCollision()) {
-					playerVelocityY = -12 // astronaut får kraft uppåt
-
-					console.log("hopp", playerY)
+					playerVelocityY = -12
 				}
 			}
-			if (e.key === "ArrowRight") keys.right = true
-			if (e.key === "ArrowLeft") keys.left = true
+			if (e.key === "ArrowRight") {
+				e.preventDefault()
+				keys.right = true
+			}
+			if (e.key === "ArrowLeft") {
+				e.preventDefault()
+				keys.left = true
+			}
 		})
+
 		document.addEventListener("keyup", (e) => {
-			if (e.key === "ArrowRight") keys.right = false
-			if (e.key === "ArrowLeft") keys.left = false
+			if (e.key === "ArrowRight") {
+				keys.right = false
+			}
+			if (e.key === "ArrowLeft") {
+				keys.left = false
+			}
 		})
 	}
 }
