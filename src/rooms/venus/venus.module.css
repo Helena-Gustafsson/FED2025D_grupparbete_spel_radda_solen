@@ -1,0 +1,86 @@
+.container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1rem;
+}
+
+.puzzle {
+	position: relative;
+	width: 90vw;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background: #222;
+	margin: 2rem auto;
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+	box-sizing: border-box;
+	overflow: hidden;
+
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0.5rem;
+		background-image: url("./venus.webp");
+		background-size: cover;
+		background-position: center;
+		background-clip: content-box;
+		opacity: 0.25;
+		pointer-events: none;
+	}
+}
+
+.puzzle:focus-visible {
+	outline: 2px solid -webkit-focus-ring-color;
+	outline-offset: 4px;
+}
+
+.tile {
+	border: 2px solid transparent;
+	border-radius: 0.5rem;
+
+	position: absolute;
+
+	top: 0.5rem;
+	left: 0.5rem;
+
+	width: var(--tile-size);
+	height: var(--tile-size);
+
+	padding: 0.25rem;
+	background-clip: content-box;
+
+	background-image: url("./venus.webp");
+	background-size: calc(var(--grid-size) * 100%);
+	background-position: var(--tile-x) var(--tile-y);
+
+	transform: translate(var(--offset-x), var(--offset-y));
+	transition:
+		transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+		border-color 0.12s ease-in-out;
+
+	cursor: pointer;
+	box-sizing: border-box;
+
+	z-index: 1;
+
+	filter: drop-shadow(0 0.25rem 0.25rem rgba(0, 0, 0, 0.5));
+
+	&:hover {
+		border-color: #fff;
+	}
+
+	&:focus,
+	&:focus-visible {
+		outline: none;
+	}
+}
+
+.empty {
+	opacity: 0;
+	pointer-events: none;
+}
+
+.timer {
+	font-variant-numeric: tabular-nums;
+}
