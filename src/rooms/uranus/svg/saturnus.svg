@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <!-- Planet gradient -->
+    <radialGradient id="g_saturnus" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff7d1"/>
+      <stop offset="55%" stop-color="#d9c48f"/>
+      <stop offset="100%" stop-color="#a48e55"/>
+    </radialGradient>
+
+    <!-- Highlight -->
+    <radialGradient id="highlight" cx="30%" cy="25%" r="25%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.9)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <!-- Shadow -->
+    <radialGradient id="shadow" cx="75%" cy="75%" r="55%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.4)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+
+    <!-- Glow for ring -->
+    <radialGradient id="ringGlow" cx="50%" cy="50%" r="90%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.7)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <!-- Mask that hides ONLY the part of the ring above the planet -->
+    <mask id="hideUpperArc">
+      <rect width="600" height="600" fill="white"/>
+      <path d="
+        M 150 110
+        A 150 150 0 0 1 450 110
+        L 450 260
+        L 150 260
+        Z
+      " fill="black"/>
+    </mask>
+  </defs>
+
+  <!-- Card (560x560) -->
+  <rect x="20" y="20" width="560" height="560" rx="44"
+        fill="#ffffff" stroke="#d2d2d2" stroke-width="4"/>
+
+  <!-- BACK RINGS -->
+  <g transform="rotate(-18 300 260)" opacity="0.7">
+    <ellipse cx="300" cy="260" rx="240" ry="80" fill="none" stroke="#d8c8a0" stroke-width="6"/>
+    <ellipse cx="300" cy="260" rx="255" ry="85" fill="none" stroke="#c0b090" stroke-width="5"/>
+    <ellipse cx="300" cy="260" rx="270" ry="90" fill="none" stroke="#a89a80" stroke-width="4"/>
+    <ellipse cx="300" cy="260" rx="285" ry="95" fill="none" stroke="#8c7b63" stroke-width="3"/>
+
+    <!-- Glow -->
+    <ellipse cx="300" cy="260" rx="285" ry="95" fill="none" stroke="url(#ringGlow)" stroke-width="26" opacity="0.4"/>
+  </g>
+
+  <!-- PLANET -->
+  <circle cx="300" cy="260" r="150" fill="url(#g_saturnus)"/>
+  <circle cx="300" cy="260" r="150" fill="url(#shadow)"/>
+  <circle cx="300" cy="260" r="150" fill="url(#highlight)"/>
+
+  <!-- FRONT RINGS -->
+  <g transform="rotate(-18 300 260)" mask="url(#hideUpperArc)" opacity="0.95">
+    <ellipse cx="300" cy="260" rx="240" ry="80" fill="none" stroke="#d8c8a0" stroke-width="6"/>
+    <ellipse cx="300" cy="260" rx="255" ry="85" fill="none" stroke="#c0b090" stroke-width="5"/>
+    <ellipse cx="300" cy="260" rx="270" ry="90" fill="none" stroke="#a89a80" stroke-width="4"/>
+    <ellipse cx="300" cy="260" rx="285" ry="95" fill="none" stroke="#8c7b63" stroke-width="3"/>
+
+    <!-- Glow -->
+    <ellipse cx="300" cy="260" rx="285" ry="95" fill="none" stroke="url(#ringGlow)" stroke-width="26" opacity="0.6"/>
+  </g>
+
+  <!-- TEXT -->
+  <text x="300" y="540" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="64" font-weight="700" fill="#111">
+    Saturnus
+  </text>
+</svg>

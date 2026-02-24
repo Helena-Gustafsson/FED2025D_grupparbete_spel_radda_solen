@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <!-- Base gradient: warm grey / metallic -->
+    <radialGradient id="mercury_base" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f2f2f2"/>   <!-- bright highlight grey -->
+      <stop offset="55%" stop-color="#b8b1a8"/>  <!-- warm mid grey -->
+      <stop offset="100%" stop-color="#6e6862"/> <!-- deep stone grey -->
+    </radialGradient>
+
+    <!-- Highlight -->
+    <radialGradient id="mercury_highlight" cx="28%" cy="22%" r="50%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.75)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+    </radialGradient>
+
+    <!-- Shadow -->
+    <radialGradient id="mercury_shadow" cx="75%" cy="85%" r="70%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.45)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+
+    <!-- Soft crater-like patches -->
+    <radialGradient id="mercury_patch" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="rgba(80,80,80,0.35)"/>
+      <stop offset="100%" stop-color="rgba(80,80,80,0)"/>
+    </radialGradient>
+
+    <!-- Mask to keep all details inside the planet -->
+    <mask id="planetMask">
+      <rect width="600" height="600" fill="black"/>
+      <circle cx="300" cy="260" r="150" fill="white"/>
+    </mask>
+  </defs>
+
+  <!-- Card (560x560) -->
+  <rect x="20" y="20" width="560" height="560" rx="44"
+        fill="#ffffff" stroke="#d2d2d2" stroke-width="4"/>
+
+  <!-- Planet base -->
+  <circle cx="300" cy="260" r="150" fill="url(#mercury_base)"/>
+
+  <!-- Surface details (masked) -->
+  <g mask="url(#planetMask)">
+    <!-- Soft crater-like areas -->
+    <ellipse cx="260" cy="250" rx="55" ry="35" fill="url(#mercury_patch)" opacity="0.45"/>
+    <ellipse cx="330" cy="300" rx="45" ry="30" fill="url(#mercury_patch)" opacity="0.40"/>
+    <ellipse cx="300" cy="280" rx="70" ry="45" fill="url(#mercury_patch)" opacity="0.30"/>
+    <ellipse cx="340" cy="230" rx="40" ry="25" fill="url(#mercury_patch)" opacity="0.35"/>
+  </g>
+
+  <!-- Highlight -->
+  <circle cx="300" cy="260" r="150" fill="url(#mercury_highlight)"/>
+
+  <!-- Shadow -->
+  <circle cx="300" cy="260" r="150" fill="url(#mercury_shadow)"/>
+
+  <!-- Text -->
+  <text x="300" y="540" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="64" font-weight="700" fill="#111">
+    Merkurius
+  </text>
+</svg>

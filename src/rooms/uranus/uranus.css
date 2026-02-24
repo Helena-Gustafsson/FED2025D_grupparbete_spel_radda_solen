@@ -1,2 +1,83 @@
 .uranus {
+	/* Grundläggande styling med flex för Uranus-rummet */
+	display: flex;
+	flex-direction: column;
+	align-items: center; /* Centrerar horisontellt */
+	justify-content: center; /* Centrerar vertikalt */
+	background-color: rgb(15, 166, 204);
+	border: solid 5px rgb(15, 166, 204);
+
+	/* Grid-container för memoryspelet */
+	#game-board {
+		display: grid;
+		grid-template-columns: repeat(
+			4,
+			200px
+		); /* 4 kolumner, varje kort är 200px brett */
+		gap: 5px;
+	}
+
+	/* Korten */
+	.card {
+		width: 200px;
+		height: 200px;
+		position: relative; /* behövs för att framsidan/baksidan av korten ska kunna ligga ovanpå varandra */
+	}
+
+	/* Grundposition för båda sidorna */
+	.card-front,
+	.card-back {
+		position: absolute; /* lägger dem ovanpå varandra */
+		inset: 0; /* fyller hela kortet */
+		backface-visibility: hidden; /* döljer baksidan när framsidan är vänd mot användaren */
+	}
+
+	.card-front {
+		border: solid 3px white;
+	}
+
+	/* Framsidan överst */
+	.card-front {
+		z-index: 2; /* ligger över baksidan */
+	}
+
+	/* Baksidan underst */
+	.card-back {
+		z-index: 1; /* ligger under framsidan */
+	}
+
+	/*Bilderna*/
+	.card img {
+		width: 100%;
+		height: 100%;
+	}
+
+	/* Gör så att cardRotate kan rotera */
+	.card-rotate {
+		width: 100%;
+		height: 100%;
+		transition: transform 0.7s; /* mjuk rotation */
+		transform-style: preserve-3d; /* behövs för 3D-flip */
+	}
+
+	/* Grundläge: framsidan är vänd bort */
+	.card-front {
+		transform: rotateY(180deg); /* framsidan gömd */
+	}
+
+	/* Baksidan syns i grundläge */
+	.card-back {
+		transform: rotateY(0deg); /* baksidan synlig */
+	}
+
+	/* När kortet är vänt */
+	.card.flipped .card-rotate {
+		transform: rotateY(180deg);
+		/* Framsidan syns genom att vänds upp 180 grader och baksidan göms genom att vändas ner 180 grader */
+	}
+
+	.card:focus {
+		outline: 3px solid rgb(223, 173, 229); /* Visuell indikation för fokus */
+		box-shadow: 0 0 14px 6px rgba(180, 80, 255, 0.9);
+	}
 }

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <!-- Blue Earth gradient (kept from your original style) -->
+    <radialGradient id="g_jorden" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#cfe8ff"/>
+      <stop offset="55%" stop-color="#2f7fd6"/>
+      <stop offset="100%" stop-color="#0f3b7a"/>
+    </radialGradient>
+
+    <!-- Clip to keep land inside the planet -->
+    <clipPath id="clip_earth">
+      <circle cx="300" cy="260" r="150"/>
+    </clipPath>
+  </defs>
+
+  <!-- Card -->
+  <rect x="20" y="20" width="560" height="560" rx="44"
+        fill="#ffffff" stroke="#d2d2d2" stroke-width="4"/>
+
+  <!-- Planet base -->
+  <circle cx="300" cy="260" r="150" fill="url(#g_jorden)"/>
+
+  <!-- Land + clouds (clipped) -->
+  <g clip-path="url(#clip_earth)" opacity="0.95">
+
+    <!-- NEW LAND SHAPES (soft, stylized, more Earth-like) -->
+    <!-- Europe / Africa style -->
+    <path d="M255 220
+             C275 210, 310 215, 330 235
+             C350 255, 350 285, 330 305
+             C310 325, 275 330, 255 310
+             C240 295, 240 240, 255 220 Z"
+          fill="#2ea44f"/>
+
+    <!-- North America style -->
+    <path d="M210 260
+             C225 240, 255 235, 275 250
+             C295 265, 295 295, 275 310
+             C255 325, 225 320, 210 300
+             C200 285, 200 270, 210 260 Z"
+          fill="#2ea44f"/>
+
+    <!-- South America style -->
+    <path d="M310 315
+             C330 300, 355 305, 365 325
+             C375 345, 360 370, 335 375
+             C315 378, 300 350, 310 315 Z"
+          fill="#2ea44f"/>
+
+    <!-- Clouds (kept from your original style) -->
+    <g opacity="0.55" fill="#ffffff">
+      <ellipse cx="250" cy="200" rx="40" ry="18"/>
+      <ellipse cx="290" cy="190" rx="55" ry="20"/>
+      <ellipse cx="360" cy="320" rx="70" ry="26"/>
+      <ellipse cx="320" cy="340" rx="45" ry="18"/>
+    </g>
+  </g>
+
+  <!-- Text -->
+  <text x="300" y="540" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="64" font-weight="700" fill="#111">
+    Jorden
+  </text>
+</svg>
