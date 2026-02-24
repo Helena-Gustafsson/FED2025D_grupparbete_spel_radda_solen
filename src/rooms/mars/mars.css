@@ -1,2 +1,68 @@
-.mars {
+.mercury-game-container {
+	width: 65vmin;
+	height: 70vmin;
+	display: flex;
+	overflow: hidden;
+	border-radius: 1px;
+	flex-direction: column;
+	justify-content: center;
+	background: #a9a9a9;
+}
+
+.game-details {
+	color: #b8c6dc;
+	font-weight: 500;
+	font-size: 1.2rem;
+	padding: 20px 27px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.play-board {
+	width: 100%;
+	height: 100%;
+	display: grid;
+	background: #888888;
+	grid-template: repeat(30, 1fr) / repeat(30, 1fr);
+}
+
+.play-board .food {
+	background: #ffd500;
+}
+
+.play-board .head {
+	background: #0b870b;
+}
+
+.controls {
+	display: none;
+	justify-content: space-between;
+}
+
+.controls i {
+	padding: 25px 0;
+	text-align: center;
+	font-size: 1.3rem;
+	color: #b8c6dc;
+	width: calc(100% / 4);
+	cursor: pointer;
+	border-right: 1px solid #171b26;
+}
+
+@media screen and (max-width: 800px) {
+	.wrapper {
+		width: 90vmin;
+		height: 115vmin;
+	}
+	.game-details {
+		font-size: 1rem;
+		padding: 15px 27px;
+	}
+	.controls {
+		display: flex;
+	}
+	.controls i {
+		padding: 15px 0;
+		font-size: 1rem;
+	}
 }
