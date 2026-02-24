@@ -1,2 +1,28 @@
 .jupiter {
 }
+
+.hidden {
+	display: none;
+}
+
+#jupiter-canvas {
+	border: 2px solid #ffd700;
+	background:
+		radial-gradient(2px 2px at 20% 30%, white, transparent),
+		radial-gradient(2px 2px at 60% 70%, white, transparent),
+		radial-gradient(1px 1px at 50% 50%, white, transparent),
+		radial-gradient(1px 1px at 80% 10%, white, transparent),
+		radial-gradient(2px 2px at 90% 60%, white, transparent),
+		radial-gradient(1px 1px at 33% 80%, white, transparent),
+		radial-gradient(1px 1px at 15% 90%, white, transparent),
+		radial-gradient(2px 2px at 45% 20%, white, transparent),
+		radial-gradient(1px 1px at 70% 40%, white, transparent),
+		radial-gradient(1px 1px at 25% 60%, white, transparent),
+		radial-gradient(2px 2px at 85% 85%, white, transparent),
+		radial-gradient(1px 1px at 10% 15%, white, transparent),
+		radial-gradient(1px 1px at 95% 35%, white, transparent),
+		radial-gradient(2px 2px at 40% 90%, white, transparent),
+		radial-gradient(1px 1px at 55% 65%, white, transparent),
+		linear-gradient(to bottom, #000000, #0a0a2e, #1a1a4e);
+	background-size: 100% 100%;
+}
