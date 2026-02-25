@@ -214,4 +214,16 @@ export function initUranusRoom() {
 		card.appendChild(cardRotate) // Lägger rotate-containern i kortet
 		gameBoard.appendChild(card) // Lägger kortet i game-board (griden)
 	}
+
+	//    ATT JOBBA PÅ //
+
+	//window.dispatchEvent(
+	//new CustomEvent("room-complete", {
+	//detail: {
+	//id: roomData.id,
+	//score: finalScore,
+	//artifactCollected: true,
+	//},
+	//}),
+	//)
 }
