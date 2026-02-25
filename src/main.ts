@@ -1,3 +1,4 @@
+import "modern-normalize/modern-normalize.css"
 import "./style.css"
 
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
