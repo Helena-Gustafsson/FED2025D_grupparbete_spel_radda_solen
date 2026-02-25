@@ -1,2 +1,243 @@
-.mercury {
+/* ===== MERKURIUS FÄRGSCHEMA ===== */
+:root {
+	--mercury-gray: #7c7c7c;
+	--mercury-light: #b0b0b0;
+	--mercury-dark: #3a3a3a;
+	--mercury-accent: #e6e6e6;
+	--mercury-blue: #4a90e2;
+}
+
+/* ===== MERCURY ROOM ===== */
+#mercury-room {
+	background: linear-gradient(135deg, var(--mercury-gray), var(--mercury-dark));
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+	color: white;
+}
+
+/* ===== INTRO ===== */
+.room-intro {
+	max-width: 600px;
+	text-align: center;
+	padding: 40px;
+	background: rgba(0, 0, 0, 0.5);
+	border-radius: 12px;
+}
+
+.room-intro h1 {
+	font-size: 3rem;
+	margin-bottom: 20px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.room-intro p {
+	font-size: 1.2rem;
+	line-height: 1.8;
+	margin-bottom: 30px;
+}
+
+/* ===== MERCURY GAME CONTAINER ===== */
+.mercury-game-container {
+	width: 65vmin;
+	min-height: 70vmin;
+	display: flex;
+	flex-direction: column;
+	border-radius: 12px;
+	background: #a9a9a9;
+	overflow: hidden;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ===== GAME DETAILS (Timer + Score) ===== */
+.game-details {
+	color: #b8c6dc;
+	font-weight: 500;
+	font-size: 1.2rem;
+	padding: 20px 27px;
+	display: flex;
+	justify-content: space-between;
+	background: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== PLAY BOARD (Pussel-området) ===== */
+.play-board {
+	width: 100%;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background: #888888;
+	padding: 40px 20px;
+	text-align: center;
+}
+
+.play-board h2 {
+	font-size: 2rem;
+	margin-bottom: 20px;
+	color: var(--mercury-accent);
+}
+
+.puzzle-instruction {
+	font-size: 1.1rem;
+	line-height: 1.8;
+	margin-bottom: 30px;
+	color: #fff;
+}
+
+/* ===== CODE INPUT ===== */
+.code-input {
+	margin: 30px 0;
+	width: 100%;
+	max-width: 300px;
+}
+
+.code-input label {
+	display: block;
+	margin-bottom: 10px;
+	font-size: 1.1rem;
+	color: #fff;
+}
+
+.code-input input {
+	width: 100%;
+	padding: 15px;
+	font-size: 1.5rem;
+	text-align: center;
+	border: 3px solid var(--mercury-blue);
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.9);
+}
+
+.code-input input:focus {
+	outline: none;
+	border-color: var(--mercury-light);
+	box-shadow: 0 0 10px var(--mercury-light);
+}
+
+/* ===== FEEDBACK ===== */
+.feedback {
+	margin-top: 20px;
+	padding: 15px;
+	border-radius: 8px;
+	font-weight: bold;
+	font-size: 1.1rem;
+	width: 100%;
+	max-width: 400px;
+}
+
+.feedback.success {
+	background: #4caf50;
+	color: white;
+}
+
+.feedback.error {
+	background: #f44336;
+	color: white;
+}
+
+.hint {
+	margin-top: 20px;
+	padding: 15px;
+	background: rgba(255, 193, 7, 0.2);
+	border: 2px solid #ffc107;
+	border-radius: 8px;
+	font-style: italic;
+	width: 100%;
+	max-width: 400px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+	padding: 15px 40px;
+	font-size: 1.1rem;
+	font-weight: bold;
+	border: none;
+	border-radius: 8px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	margin-top: 15px;
+}
+
+.btn-primary {
+	background: var(--mercury-blue);
+	color: white;
+}
+
+.btn-primary:hover {
+	background: var(--mercury-light);
+	color: var(--mercury-dark);
+	transform: translateY(-2px);
+}
+
+.btn-secondary {
+	background: rgba(255, 255, 255, 0.2);
+	color: white;
+}
+
+.btn-secondary:hover {
+	background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+	display: flex;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(0, 0, 0, 0.4);
+}
+
+/* ===== RESULT ===== */
+.room-result {
+	max-width: 600px;
+	text-align: center;
+	padding: 40px;
+	background: rgba(0, 0, 0, 0.7);
+	border-radius: 12px;
+}
+
+.room-result h2 {
+	font-size: 2.5rem;
+	margin-bottom: 20px;
+}
+
+.result-stats {
+	margin: 30px 0;
+	padding: 20px;
+	background: rgba(255, 255, 255, 0.1);
+	border-radius: 8px;
+}
+
+.result-stats p {
+	font-size: 1.3rem;
+	margin: 10px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 800px) {
+	.mercury-game-container {
+		width: 90vmin;
+		min-height: 115vmin;
+	}
+
+	.game-details {
+		font-size: 1rem;
+		padding: 15px 27px;
+	}
+
+	.play-board h2 {
+		font-size: 1.5rem;
+	}
+
+	.puzzle-instruction {
+		font-size: 1rem;
+	}
+
+	.btn {
+		padding: 15px 30px;
+		font-size: 1rem;
+	}
 }
