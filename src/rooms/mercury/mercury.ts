@@ -1,7 +1,6 @@
 // mercury.ts
 
-// ===== KONSTANTER (rätt svar hårdkodat) =====
-// MERKURIUS = M(13) + E(5) + R(18) + K(11) + U(21) + R(18) + I(9) + U(21) + S(19) = 135
+// ===== KONSTANTER =====
 const CORRECT_ANSWER = "135"
 const HINT_TEXT = "M=13, E=5, R=18, K=11, U=21, R=18, I=9, U=21, S=19. Addera!"
 const MAX_ATTEMPTS_BEFORE_HINT = 3
@@ -36,8 +35,8 @@ const mercuryAnswer = document.querySelector(
 const mercurySubmitBtn = document.querySelector(
 	"#mercury-submit-btn",
 ) as HTMLButtonElement
-const mercurySkipBtn = document.querySelector(
-	"#mercury-skip-btn",
+const mercuryRestartBtn = document.querySelector(
+	"#mercury-restart-btn",
 ) as HTMLButtonElement
 const mercuryFeedback = document.querySelector(
 	"#mercury-feedback",
@@ -64,7 +63,7 @@ const mercuryContinueBtn = document.querySelector(
 // ===== EVENT LISTENERS =====
 mercuryStartBtn?.addEventListener("click", startMercuryRoom)
 mercurySubmitBtn?.addEventListener("click", checkAnswer)
-mercurySkipBtn?.addEventListener("click", skipRoom)
+mercuryRestartBtn?.addEventListener("click", restartRoom) // NYTT: Restart istället för skip
 mercuryContinueBtn?.addEventListener("click", goToNextRoom)
 
 // Enter-tangent
@@ -76,17 +75,14 @@ mercuryAnswer?.addEventListener("keypress", (e) => {
 export function initMercuryRoom(roomData: any): void {
 	mercuryData = roomData
 
-	// Fyll intro från JSON
 	mercuryTitle.textContent = roomData.name
 	mercuryDescription.textContent = roomData.description
 
-	// Visa intro
 	mercuryRoom.style.display = "block"
 	mercuryIntro.style.display = "block"
 	mercuryGame.style.display = "none"
 	mercuryResult.style.display = "none"
 
-	// Återställ
 	resetRoomState()
 }
 
@@ -155,7 +151,7 @@ function handleCorrectAnswer(): void {
 	showFeedback("🎉 Rätt! Dörren öppnas...", "success")
 
 	setTimeout(() => {
-		showResult(true, finalScore)
+		showResult(finalScore)
 	}, 2000)
 }
 
@@ -171,47 +167,61 @@ function handleWrongAnswer(): void {
 	mercuryAnswer.focus()
 }
 
-// ===== GE UPP =====
-function skipRoom(): void {
-	if (confirm("Är du säker? Du går vidare utan artefakt.")) {
-		stopTimer()
-		showResult(false, 0)
+// ===== STARTA OM RUMMET (NYTT!) =====
+function restartRoom(): void {
+	if (
+		confirm(
+			"Är du säker på att du vill starta om rummet? Tiden fortsätter ticka.",
+		)
+	) {
+		// Starta INTE om timer - den fortsätter!
+		// Återställ bara input och försök
+		attempts = 0
+		mercuryAnswer.value = ""
+		mercuryFeedback.style.display = "none"
+		mercuryHint.style.display = "none"
+		mercuryAnswer.focus()
+
+		showFeedback("Rummet återställt. Försök igen!", "error")
 	}
 }
 
-// ===== VISA RESULTAT =====
-function showResult(success: boolean, score: number): void {
+// ===== VISA RESULTAT (ENDAST VID RÄTT SVAR) =====
+function showResult(score: number): void {
 	mercuryGame.style.display = "none"
 	mercuryResult.style.display = "block"
 
-	if (success) {
-		mercuryResultTitle.textContent = "✅ Rummet klarat!"
-		mercuryResultText.textContent = `Du hittade artefakten: ${CORRECT_ANSWER}`
-	} else {
-		mercuryResultTitle.textContent = "⚠️ Rummet hoppat över"
-		mercuryResultText.textContent =
-			"Du gick vidare utan artefakt. Du kan spela om senare."
-	}
+	mercuryResultTitle.textContent = "✅ Rummet klarat!"
+	mercuryResultText.textContent = `Du hittade artefakten: ${CORRECT_ANSWER}`
 
 	mercuryFinalTime.textContent = roomTimer.toString()
 	mercuryFinalScore.textContent = score.toString()
 
-	// Skicka resultat till main.ts
+	// Spara resultat (ALLTID correct: true här)
 	const result = {
 		roomId: mercuryData.id,
-		artifact: success ? CORRECT_ANSWER : null,
-		correct: success,
+		artifact: CORRECT_ANSWER,
+		correct: true,
 		score: score,
 		time: roomTimer,
 	}
 
-	window.dispatchEvent(new CustomEvent("save-room-result", { detail: result }))
-}
 
 // ===== GÅ VIDARE =====
 function goToNextRoom(): void {
 	mercuryRoom.style.display = "none"
-	window.dispatchEvent(new CustomEvent("mercury-complete"))
+
+	const finalScore = calculateScore()
+
+	window.dispatchEvent(
+		new CustomEvent("room-complete", {
+			detail: {
+				id: mercuryData.id,
+				score: finalScore,
+				artifactCollected: true,
+			},
+		}),
+	)
 }
 
 // ===== HJÄLPFUNKTIONER =====
