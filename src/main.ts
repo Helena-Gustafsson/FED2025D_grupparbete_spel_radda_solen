@@ -1,4 +1,4 @@
-import "./style.css"
+/*import "./style.css"
 
 import { initUranusRoom } from "./rooms/uranus/uranus.ts"
 
@@ -6,14 +6,15 @@ initUranusRoom() // Startar rummet Uranus när sidan laddas
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 `
-
+*/
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
 initJupiterRoom()
 
-import { initVenus } from "./rooms/venus/venus.ts"
+/*import { initVenus } from "./rooms/venus/venus.ts"
 
 import { initSaturn } from "./rooms/saturn/saturn"
 
 initSaturn()
 
 initVenus({ container: document.getElementById("venus")!, gridSize: 4 })
+*/

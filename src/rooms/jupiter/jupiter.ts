@@ -219,6 +219,16 @@ export function initJupiterRoom(roomData?: any) {
 		// Visa artifact-val
 		const artifactsScreen = document.getElementById("jupiter-artifacts")!
 		artifactsScreen.classList.remove("hidden")
+
+		window.dispatchEvent(
+			new CustomEvent("room-complete", {
+				detail: {
+					id: roomData?.id || "jupiter",
+					score: gameTime,
+					artifactCollected: true,
+				},
+			}),
+		)
 	}
 
 	function startGame() {
