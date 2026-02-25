@@ -1,25 +1,26 @@
 import "./style.css"
 
 import "./style.css"
-import { initNeptuneRoom } from "./rooms/neptune/neptune"
+//import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
 import { initMarsRoom } from "./rooms/mars/mars"
+//import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 const roomMap: Record<string, Function> = {
-	Neptune: initNeptuneRoom,
+//	Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
 	Saturnus: initSaturnRoom,
 	Jupiter: initJupiterRoom,
 	Mars: initMarsRoom,
-	Earth: initEarthRoom,
+//	Earth: initEarthRoom,
 	Venus: initVenusRoom,
-}
+	Mercury: initMercuryRoom,
 
-const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
+//const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
 const roomsData = await fetch(roomsUrl).then((r) => r.json())
 
 let currentRoomIndex = 0
