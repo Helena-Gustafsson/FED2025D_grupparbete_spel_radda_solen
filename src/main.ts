@@ -1,12 +1,12 @@
 import "./style.css"
 
-import { initNeptuneRoom } from "./rooms/neptune/neptune"
+//import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
-import { initSaturnRoom } from "./rooms/saturn/saturn"
-import { initJupiterRoom } from "./rooms/jupiter/jupiter"
-import { initMarsRoom } from "./rooms/mars/mars"
-import { initEarthRoom } from "./rooms/earth/earth"
-import { initVenusRoom } from "./rooms/venus/venus"
+import { initSaturn } from "./rooms/saturn/saturn"
+import { showJupiterRoom } from "./rooms/jupiter/jupiter"
+//import {  } from "./rooms/mars/mars"
+//import { initEarthRoom } from "./rooms/earth/earth"
+import { initVenus } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 type InitRoomFunction = (roomData: any) => void
@@ -14,9 +14,9 @@ type InitRoomFunction = (roomData: any) => void
 const roomMap: Record<string, InitRoomFunction> = {
 	Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
-	Saturn: initSaturnRoom,
-	Venus: initVenusRoom,
-	Jupiter: initJupiterRoom,
+	Saturn: initSaturn,
+	Venus: initVenus,
+	Jupiter: showJupiterRoom,
 	Mars: initMarsRoom,
 	Earth: initEarthRoom,
 	Mercury: initMercuryRoom,
