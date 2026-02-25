@@ -116,7 +116,59 @@
 			<!-- ========================= -->
 			<!--      RUM 4 – MARS         -->
 			<!-- ========================= -->
+			<section id="mars-room" class="room" style="display: none">
+				<!-- Intro -->
+				<div id="mars-intro" class="room-intro">
+					<h1 id="mars-title"></h1>
+					<p id="mars-description"></p>
+					<button id="mars-start-btn" class="btn btn-primary">
+						Starta spelet
+					</button>
+				</div>
 
+				<!-- Snake Game -->
+				<div id="mars-game" class="mars-game-container" style="display: none">
+					<!-- Game Details (Score + Timer) -->
+					<div class="game-details">
+						<span id="mars-timer">Tid: 0s</span>
+						<span class="score">Poäng: <span id="mars-score">0</span></span>
+					</div>
+
+					<!-- Play Board (Snake-spelet) -->
+					<div class="play-board" id="mars-play-board">
+						<!-- Snake och mat genereras här av JavaScript -->
+					</div>
+
+					<!-- Controls (Pilar för mobil) -->
+					<div class="controls">
+						<i
+							data-key="ArrowLeft"
+							class="fa-solid fa-chevron-left control-icon"></i>
+						<i
+							data-key="ArrowUp"
+							class="fa-solid fa-chevron-up control-icon"></i>
+						<i
+							data-key="ArrowRight"
+							class="fa-solid fa-chevron-right control-icon"></i>
+						<i
+							data-key="ArrowDown"
+							class="fa-solid fa-chevron-down control-icon"></i>
+					</div>
+				</div>
+
+				<!-- Result -->
+				<div id="mars-result" class="room-result" style="display: none">
+					<h2 id="mars-result-title"></h2>
+					<p id="mars-result-text"></p>
+					<div class="result-stats">
+						<p>Tid: <span id="mars-final-time">0</span>s</p>
+						<p>Poäng: <span id="mars-final-score">0</span></p>
+					</div>
+					<button id="mars-continue-btn" class="btn btn-primary">
+						Fortsätt till nästa planet
+					</button>
+				</div>
+			</section>
 			<!-- ========================= -->
 			<!--      FAKTASIDA – JORDEN   -->
 			<!-- ========================= -->
