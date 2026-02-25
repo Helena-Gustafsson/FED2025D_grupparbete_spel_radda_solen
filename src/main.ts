@@ -3,7 +3,7 @@ import "./style.css"
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
-import { showJupiterRoom } from "./rooms/jupiter/jupiter"
+import { initJupiterRoom } from "./rooms/jupiter/jupiter"
 //import {  } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
@@ -17,7 +17,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Uranus: initUranusRoom,
 	Saturnus: initSaturnRoom,
 	Venus: initVenusRoom,
-	Jupiter: showJupiterRoom,
+	Jupiter: initJupiterRoom,
 	//Mars: initMarsRoom,
 	//Earth: initEarthRoom,
 	Merkurius: initMercuryRoom,
