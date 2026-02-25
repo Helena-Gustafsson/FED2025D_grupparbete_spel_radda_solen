@@ -32,9 +32,15 @@ const gameState = {
 	artifacts: [],
 }
 
+function hideAllRooms() {
+	const sections = document.querySelectorAll("main section")
+	sections.forEach((section) => {
+		;(section as HTMLElement).style.display = "none"
+	})
+}
+
 function loadRoom(index: number) {
-	const app = document.getElementById("app")
-	if (app) app.innerHTML = ""
+	hideAllRooms()
 
 	const roomData = roomsData.rooms[index]
 	const initFunction = roomMap[roomData.planet]

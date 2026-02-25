@@ -196,16 +196,7 @@ function showResult(score: number): void {
 
 	mercuryFinalTime.textContent = roomTimer.toString()
 	mercuryFinalScore.textContent = score.toString()
-
-	// Spara resultat (ALLTID correct: true här)
-	const result = {
-		roomId: mercuryData.id,
-		artifact: CORRECT_ANSWER,
-		correct: true,
-		score: score,
-		time: roomTimer,
-	}
-
+}
 
 // ===== GÅ VIDARE =====
 function goToNextRoom(): void {
