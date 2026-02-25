@@ -3,20 +3,20 @@ import "./style.css"
 import "./style.css"
 import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
-import { initSaturn } from "./rooms/saturn/saturn"
-import { showJupiterRoom } from "./rooms/jupiter/jupiter"
+import { initSaturnRoom } from "./rooms/saturn/saturn"
+import { initJupiterRoom } from "./rooms/jupiter/jupiter"
 import { initMarsRoom } from "./rooms/mars/mars"
-import { initVenus } from "./rooms/venus/venus"
-import { showMercuryRoom } from "./rooms/mercury/mercury"
+import { initVenusRoom } from "./rooms/venus/venus"
+import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 const roomMap: Record<string, Function> = {
 	Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
 	Saturnus: initSaturnRoom,
-	Jupiter: showJupiterRoom,
+	Jupiter: initJupiterRoom,
 	Mars: initMarsRoom,
 	Earth: initEarthRoom,
-	Venus: showVenusRoom,
+	Venus: initVenusRoom,
 }
 
 const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
