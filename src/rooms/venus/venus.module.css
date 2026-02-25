@@ -5,75 +5,83 @@
 	gap: 1rem;
 }
 
-.puzzle {
+.viewport {
 	position: relative;
 	width: 90vw;
 	max-width: 30rem;
 	aspect-ratio: 1 / 1;
-	background: #222;
+	background: oklch(0% 0 0);
 	margin: 2rem auto;
 	border-radius: 0.75rem;
 	padding: 0.5rem;
 	box-sizing: border-box;
-	overflow: hidden;
+}
 
-	&::after {
-		content: "";
-		position: absolute;
-		inset: 0.5rem;
-		background-image: url("./venus.webp");
-		background-size: cover;
-		background-position: center;
-		background-clip: content-box;
-		opacity: 0.25;
-		pointer-events: none;
-	}
+.puzzle {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	outline: none;
+	overflow: hidden;
+	touch-action: none;
+}
+
+.puzzle::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("./venus.webp") center/cover;
+	opacity: 0.25;
+	pointer-events: none;
+	z-index: 0;
 }
 
 .puzzle:focus-visible {
-	outline: 2px solid -webkit-focus-ring-color;
+	outline: 2px solid oklch(80% 0.15 80);
 	outline-offset: 4px;
 }
 
 .tile {
-	border: 2px solid transparent;
-	border-radius: 0.5rem;
-
 	position: absolute;
-
-	top: 0.5rem;
-	left: 0.5rem;
-
+	top: 0;
+	left: 0;
 	width: var(--tile-size);
 	height: var(--tile-size);
-
 	padding: 0.25rem;
-	background-clip: content-box;
+	box-sizing: border-box;
 
 	background-image: url("./venus.webp");
 	background-size: calc(var(--grid-size) * 100%);
 	background-position: var(--tile-x) var(--tile-y);
+	background-clip: content-box;
+
+	border: none;
+	background-color: transparent;
+	z-index: 2;
 
 	transform: translate(var(--offset-x), var(--offset-y));
 	transition:
-		transform 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-		border-color 0.12s ease-in-out;
+		transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+		filter 0.2s ease,
+		box-shadow 0.2s ease;
+	will-change: transform;
 
+	box-shadow: inset 0 0 0 1px transparent;
+}
+
+.tile {
 	cursor: pointer;
-	box-sizing: border-box;
+}
 
-	z-index: 1;
+.tile:hover {
+	filter: brightness(1.2);
+	z-index: 3;
+	box-shadow: inset 0 0 0 2px oklch(80% 0.15 80);
+}
 
-	filter: drop-shadow(0 0.25rem 0.25rem rgba(0, 0, 0, 0.5));
-
-	&:hover {
-		border-color: #fff;
-	}
-
-	&:focus,
-	&:focus-visible {
-		outline: none;
-	}
+.tile:active {
+	filter: brightness(0.8);
+	transition-duration: 0.05s;
 }
 
 .empty {
@@ -82,5 +90,8 @@
 }
 
 .timer {
+	font-family: ui-monospace, monospace;
 	font-variant-numeric: tabular-nums;
+	font-size: 1.5rem;
+	color: oklch(85% 0.18 90);
 }
