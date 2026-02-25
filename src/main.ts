@@ -6,7 +6,7 @@ import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { showJupiterRoom } from "./rooms/jupiter/jupiter"
 //import {  } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
-import { initVenus } from "./rooms/venus/venus"
+import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
@@ -16,7 +16,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 	//Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
 	Saturnus: initSaturnRoom,
-	Venus: initVenus,
+	Venus: initVenusRoom,
 	Jupiter: showJupiterRoom,
 	//Mars: initMarsRoom,
 	//Earth: initEarthRoom,
