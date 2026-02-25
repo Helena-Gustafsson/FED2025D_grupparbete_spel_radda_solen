@@ -6,7 +6,7 @@ import "./uranus.css"
 import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
 export function initUranusRoom() {
-	// export för att starta rummet från main.js
+	// export för att starta rummet från main.ts
 
 	// ========================= //
 	// GET HTML DIV FOR GAME //
@@ -38,7 +38,64 @@ export function initUranusRoom() {
 	// Blandar ordningen
 	duplicatedCards.sort(randomSortCards) // Sort använder randomSortCards för att slumpa ordningen på korten
 
-	// Loopar igenom alla 16 kort
+	// ===================================================== //
+	//                MEMORY GAME – CORE LOGIC               //
+	// ===================================================== //
+
+	// 1 sekund i millisekunder (används för fördröjning innan kort vänds tillbaka)
+	const ONE_SECOND = 1000
+
+	// Lagrar de kort som är vända just nu (max två åt gången)
+	let flippedCards: HTMLDivElement[] = []
+
+	// Låser spelet så att man inte kan vända fler kort under jämförelsen
+	let lockCards = false
+
+	// Hanterar när ett kort vänds
+	function handleCardFlip(card: HTMLDivElement) {
+		if (lockCards) return // spelet är låst → gör inget
+		if (flippedCards.includes(card)) return // kortet är redan vänt → gör inget
+
+		card.classList.add("flipped") // vänd kortet visuellt
+		flippedCards.push(card) // lägg till kortet i arrayen
+
+		if (flippedCards.length === 2) {
+			checkMatch() // två kort vända → jämför dem
+		}
+	}
+
+	// Jämför de två vända korten
+	function checkMatch() {
+		lockCards = true // lås spelet under jämförelsen
+
+		const [card1, card2] = flippedCards // hämtar de två vända korten (index 0 och 1)
+
+		const isMatch = card1.dataset.planet === card2.dataset.planet // true om båda korten tillhör samma planet
+
+		if (isMatch) {
+			resetFlippedCards() // match → behåll korten uppvända
+		} else {
+			setTimeout(noMatch, ONE_SECOND, card1, card2) // ingen match → vänd tillbaka efter 1 sekund
+		}
+	}
+
+	// Körs när korten inte matchar
+	function noMatch(card1: HTMLDivElement, card2: HTMLDivElement) {
+		card1.classList.remove("flipped") // vänd tillbaka kort 1
+		card2.classList.remove("flipped") // vänd tillbaka kort 2
+		resetFlippedCards() // töm arrayen och lås upp spelet
+	}
+
+	// Tömmer arrayen och låser upp spelet
+	function resetFlippedCards() {
+		flippedCards = [] // redo för nästa två kort
+		lockCards = false // spelet öppet igen
+	}
+
+	// =============================== //
+	// CREATE ALL 16 CARDS WITH LOOP   //
+	//  ============================== //
+
 	for (let i = 0; i < duplicatedCards.length; i++) {
 		// Loopar 16 gånger - hela längden av arrayen duplicatedCards
 
@@ -51,6 +108,8 @@ export function initUranusRoom() {
 		const card = document.createElement("div") // Skapar kortets ytter-container för korten som ska innehålla både framsidan och baksidan
 		card.classList.add("card") // Lägger till klassen "card"
 		card.tabIndex = 0 // gör kortet tabb-bart
+
+		card.dataset.planet = planet.name // sparar planetens namn på kortet för att kunna jämföra två kort i memory-logiken
 
 		const cardRotate = document.createElement("div") // Skapar containern som ska rotera vid flip
 		cardRotate.classList.add("card-rotate") // Lägger till klassen "card-rotate"
@@ -80,7 +139,14 @@ export function initUranusRoom() {
 			card.classList.toggle("flipped")
 			// Lägger till eller tar bort klassen "flipped" på kortet, nvänds av CSS för att rotera kortet
 		}
-		card.addEventListener("click", flipCard) // Eventlistener för att vända kortet med musklick
+		// ========================= //
+		//      ADD CLICK EVENTS     //
+		// ========================= //
+
+		card.addEventListener("click", function () {
+			flipCard() // vänder kortet visuellt
+			handleCardFlip(card) // skickar kortet till memory-logiken
+		})
 
 		// ============================= //
 		//   ADD KEYBOARD FUNCTIONALITY  //
@@ -88,12 +154,10 @@ export function initUranusRoom() {
 
 		// Tangentbord: Enter och Space vänder kortet
 		card.addEventListener("keydown", function (event) {
-			// lyssnar på tangenttryck när kortet har fokus
-
 			if (event.key === "Enter" || event.key === " ") {
-				// om användaren trycker Enter eller Space
-				event.preventDefault() // hindrar att Space scrollar sidan
-				flipCard() // vänder kortet med samma funktion som klick
+				event.preventDefault() // hindrar scroll
+				flipCard() // visuellt flip
+				handleCardFlip(card) // logik för memory-spelet
 			}
 		})
 
