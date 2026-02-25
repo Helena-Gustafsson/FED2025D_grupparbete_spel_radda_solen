@@ -1,13 +1,12 @@
-.hidden {
+.saturn {
 	display: none;
-}
 
-body {
-	font-family: "Courier New", Courier, monospace;
-	text-align: center;
-	background-color: beige;
-}
+	.body {
+		font-family: "Courier New", Courier, monospace;
+		text-align: center;
+	}
 
-.board {
-	background-color: transparent;
+	.board {
+		background-color: transparent;
+	}
 }
