@@ -9,38 +9,41 @@ import { showJupiterRoom } from "./rooms/jupiter/jupiter"
 import { initVenus } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 
-type InitRoomFunction = (roomData: any) => void
+type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
 const roomMap: Record<string, InitRoomFunction> = {
-	Neptune: initNeptuneRoom,
+	// typ som hjärtat i det hela, när json säger att vi ska köra mercury, då vet main att dens ka köra initMercuryRoom
+	//Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
 	Saturn: initSaturn,
 	Venus: initVenus,
 	Jupiter: showJupiterRoom,
-	Mars: initMarsRoom,
-	Earth: initEarthRoom,
+	//Mars: initMarsRoom,
+	//Earth: initEarthRoom,
 	Mercury: initMercuryRoom,
 }
 
-const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
-const roomsData = await fetch(roomsUrl).then((r) => r.json())
+//const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
+//const roomsData = await fetch(roomsUrl).then((r) => r.json())
 
-let currentRoomIndex = 0
+import roomsData from "./rooms.json"
+
+let currentRoomIndex = 0 // visa neptune, else if current room index = 1, visa uranus, etc
 
 const gameState = {
 	totalScore: 0,
 	artifacts: [],
 }
 
-function hideAllRooms() {
+/*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
 	const sections = document.querySelectorAll("main section")
 	sections.forEach((section) => {
 		;(section as HTMLElement).style.display = "none"
 	})
-}
+}*/
 
 function loadRoom(index: number) {
-	hideAllRooms()
+	//	hideAllRooms()
 
 	const roomData = roomsData.rooms[index]
 	const initFunction = roomMap[roomData.planet]
@@ -54,6 +57,7 @@ function loadRoom(index: number) {
 }
 
 window.addEventListener("room-complete", (e: any) => {
+	//behåll
 	const result = e.detail
 
 	gameState.totalScore += result.score
