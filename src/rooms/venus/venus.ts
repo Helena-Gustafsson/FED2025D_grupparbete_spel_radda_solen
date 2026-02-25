@@ -1,13 +1,16 @@
 import styles from "./venus.module.css"
 
-interface PuzzleOptions {
-	container: HTMLElement
-	gridSize: number
-}
+// interface PuzzleOptions {
+// 	container: HTMLElement
+// 	gridSize: number
+// }
 
 const EMPTY_TILE = -1
 
-export function initVenus({ container, gridSize }: PuzzleOptions) {
+export function initVenus() {
+	const container = document.querySelector("#venus") as HTMLElement
+	const gridSize = 4
+
 	const tileIndices: number[] = [
 		...Array(gridSize * gridSize - 1).keys(),
 		EMPTY_TILE,

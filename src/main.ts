@@ -15,12 +15,12 @@ const roomMap: Record<string, InitRoomFunction> = {
 	// typ som hjärtat i det hela, när json säger att vi ska köra mercury, då vet main att dens ka köra initMercuryRoom
 	//Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
-	Saturn: initSaturn,
+	Saturnus: initSaturn,
 	Venus: initVenus,
 	Jupiter: showJupiterRoom,
 	//Mars: initMarsRoom,
 	//Earth: initEarthRoom,
-	Mercury: initMercuryRoom,
+	Merkurius: initMercuryRoom,
 }
 
 //const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
@@ -28,7 +28,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 
 import roomsData from "./rooms.json"
 
-let currentRoomIndex = 0 // visa neptune, else if current room index = 1, visa uranus, etc
+let currentRoomIndex = 1 // visa neptune, else if current room index = 1, visa uranus, etc
 
 const gameState = {
 	totalScore: 0,
@@ -42,37 +42,92 @@ const gameState = {
 	})
 }*/
 
-function loadRoom(index: number) {
-	//	hideAllRooms()
+function initAllRooms() {
+	console.log(roomsData)
 
-	const roomData = roomsData.rooms[index]
-	const initFunction = roomMap[roomData.planet]
-
-	if (!initFunction) {
-		console.error("Saknar init-funktion för", roomData.planet)
-		return
-	}
-
-	initFunction(roomData)
+	roomsData.rooms.forEach((room: any) => {
+		const initFunction = roomMap[room.planet]
+		if (!initFunction) {
+			console.error("Saknar init-funktion för", room.planet)
+			return
+		}
+		initFunction(room)
+	})
 }
 
-window.addEventListener("room-complete", (e: any) => {
-	//behåll
-	const result = e.detail
+initAllRooms()
 
-	gameState.totalScore += result.score
+// function loadRoom(index: number) {
+// 	//	hideAllRooms()
 
-	if (result.artifactCollected) {
-		gameState.artifacts.push(result.id)
-	}
+// 	const roomData = roomsData.rooms[index]
+// 	const initFunction = roomMap[roomData.planet]
 
-	currentRoomIndex++
+// 	if (!initFunction) {
+// 		console.error("Saknar init-funktion för", roomData.planet)
+// 		return
+// 	}
 
-	if (currentRoomIndex < roomsData.rooms.length) {
-		loadRoom(currentRoomIndex)
-	} else {
-		console.log("Spelet är klart!")
-	}
+// 	initFunction(roomData)
+// }
+
+// window.addEventListener("room-complete", (e: any) => {
+// 	//behåll
+// 	const result = e.detail
+
+// 	gameState.totalScore += result.score
+
+// 	if (result.artifactCollected) {
+// 		gameState.artifacts.push(result.id)
+// 	}
+
+// 	currentRoomIndex++
+
+// 	if (currentRoomIndex < roomsData.rooms.length) {
+// 		loadRoom(currentRoomIndex)
+// 	} else {
+// 		console.log("Spelet är klart!")
+// 	}
+// })
+
+// loadRoom(currentRoomIndex)
+
+const debugBar = document.createElement("div")
+
+debugBar.classList.add("debug-bar")
+
+document.body.appendChild(debugBar)
+
+const debugButtons: { label: string; onClick: () => void }[] = []
+
+document.querySelectorAll("main section").forEach((section) => {
+	console.log(section.id)
+
+	debugButtons.push({
+		label: `Visa ${section.id}`,
+		onClick: () => {
+			document.querySelectorAll("main section").forEach((s) => {
+				;(s as HTMLElement).style.display = "none"
+			})
+			;(section as HTMLElement).style.display = "block"
+		},
+	})
 })
 
-loadRoom(currentRoomIndex)
+debugButtons.forEach((btn) => {
+	const button = document.createElement("button")
+	button.textContent = btn.label
+	button.addEventListener("click", btn.onClick)
+	debugBar.appendChild(button)
+})
+
+const planets = [
+	"Neptune",
+	"Uranus",
+	"Saturnus",
+	"Venus",
+	"Jupiter",
+	"Mars",
+	"Earth",
+	"Merkurius",
+]
