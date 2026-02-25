@@ -2,7 +2,7 @@ import "./style.css"
 
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
-import { initSaturn } from "./rooms/saturn/saturn"
+import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { showJupiterRoom } from "./rooms/jupiter/jupiter"
 //import {  } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
@@ -15,7 +15,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 	// typ som hjärtat i det hela, när json säger att vi ska köra mercury, då vet main att dens ka köra initMercuryRoom
 	//Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
-	Saturnus: initSaturn,
+	Saturnus: initSaturnRoom,
 	Venus: initVenus,
 	Jupiter: showJupiterRoom,
 	//Mars: initMarsRoom,

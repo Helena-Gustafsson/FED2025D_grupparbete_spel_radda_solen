@@ -1,6 +1,10 @@
 import "./saturn.css"
 import shipUrl from "./ship.svg"
 import rockurl from "./rock.svg"
+import backgroundUrl from "./space.jpg"
+
+let backgroundImg = new Image()
+backgroundImg.src = backgroundUrl
 
 //board
 const tileSize = 32
@@ -43,14 +47,14 @@ interface Rock {
 
 // rocks
 const rockArray: Rock[] = []
-const rockWidth = tileSize * 2
+const rockWidth = tileSize
 const rockHeight = tileSize
 const rockX = tileSize
 const rockY = tileSize
 let rockImg: HTMLImageElement
 
 const rockRows = 2
-const rockColumns = 3
+const rockColumns = 13
 let rockCount = 0 // Antal stenar att skjuta ner
 const rockVelocityY = 1
 let rockVelocityX = 1
@@ -67,7 +71,9 @@ interface Bullet {
 let bulletArray: Bullet[] = []
 let bulletVelocityY = -10 // Hastighet på kulorna
 
-export function initSaturn() {
+let gameOver = false
+
+export function initSaturnRoom(roomData) {
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
 
 	if (!canvas) {
@@ -109,15 +115,28 @@ export function initSaturn() {
 	requestAnimationFrame(update)
 	document.addEventListener("keydown", moveShip)
 	document.addEventListener("keyup", shoot)
+	document.addEventListener("keydown", function (e) {
+		if (gameOver && e.code === "Enter") {
+			resetGame()
+		}
+	})
 }
 
 function update() {
 	requestAnimationFrame(update)
 
+	if (gameOver) {
+		drawGameOver()
+		return
+	}
+
 	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
 
-	context.fillStyle = "black"
-	context.fillRect(0, 0, board.width, board.height) // Målar upp bakgrunden igen
+	// skojigare bakgrund ist för svart
+	context.drawImage(backgroundImg, 0, 0, board.width, board.height)
+
+	/* context.fillStyle = "black"
+	context.fillRect(0, 0, board.width, board.height) */
 
 	// Ritar skeppet igen på den nya positionen
 	if (shipImg) {
@@ -147,18 +166,67 @@ function update() {
 				rock.width,
 				rock.height,
 			)
+
+			if (rock.y_pos >= ship.y_pos) {
+				gameOver = true
+			}
 		}
 	}
 	// bullets
 	for (let i = 0; i < bulletArray.length; i++) {
 		let bullet = bulletArray[i]
 		bullet.y += bulletVelocityY
-		context.fillStyle = "white"
+		context.fillStyle = "yellow"
 		context.fillRect(bullet.x, bullet.y, bullet.width, bullet.height)
+
+		//bullet collision med stenarna
+		for (let j = 0; j < rockArray.length; j++) {
+			let rock = rockArray[j]
+			if (!bullet.used && rock.alive && detectCollision(bullet, rock)) {
+				bullet.used = true
+				rock.alive = false
+				rockCount--
+			}
+		}
 	}
+
+	// clear bullets
+	while (
+		bulletArray.length > 0 &&
+		(bulletArray[0].used || bulletArray[0].y < 0)
+	) {
+		bulletArray.shift() // removes the first element of te array
+	}
+
+	// Vill jag ha olika nivåer? Börjar med x-antal stenar, skjutern man ner kommer dubbelt så många?
+	// next level lägger jag isf till här
+
+	if (gameOver) {
+		context.fillStyle = "yellow"
+		context.font = "32px courier"
+		context.textAlign = "center"
+		context.fillText("Tiden tog slut!", board.width / 2, 60)
+
+		context.font = "20px courier"
+		context.fillText("Tryck enter för att försöka igen", board.width / 2, 90)
+	}
+
+	window.dispatchEvent(
+		new CustomEvent("room-complete", {
+			detail: {
+				id: roomData.id,
+				score: finalScore,
+				artifactCollected: true,
+			},
+		}),
+	)
 }
 
 function moveShip(e: KeyboardEvent) {
+	if (gameOver) {
+		return
+	}
+
 	if (e.code == "ArrowLeft" && ship.x_pos - shipVelocityX >= 0) {
 		ship.x_pos -= shipVelocityX // Movel left one tile, men inte längre än utanför bilden
 	} else if (
@@ -187,8 +255,12 @@ function createRocks() {
 }
 
 function shoot(e: KeyboardEvent) {
+	if (gameOver) {
+		return
+	}
+
 	if (e.code == "Space") {
-		//dhoot
+		//dhoot (får se om jag ändrar tillbaka till att skjua med space ist för pilupp)
 		let bullet = {
 			x: ship.x_pos + (ship.width * 15) / 32,
 			y: ship.y_pos,
@@ -198,4 +270,25 @@ function shoot(e: KeyboardEvent) {
 		}
 		bulletArray.push(bullet)
 	}
+}
+
+function detectCollision(a, b) {
+	return (
+		a.x < b.x_pos + b.width && // a's top left corner dosen't reach b's top right corner
+		a.x + a.width > b.x_pos && // a's top right corner passes b's top left corner
+		a.y < b.y_pos + b.height && // a's top left corner dosen't reach b's bottom left corner
+		a.y + a.height > b.y_pos
+	) // a's bottom left corner passes b's top left corner
+}
+
+function resetGame() {
+	gameOver = false
+
+	rockArray.length = 0
+	bulletArray.length = 0
+
+	ship.x_pos = board.width / 2 - tileSize
+	rockVelocityX = 1
+
+	createRocks()
 }

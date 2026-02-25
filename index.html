@@ -3,7 +3,12 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>The Galactic Council</title>
+		<title>Rädda Solen</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fira+Code:wght@300..700&family=Lilita+One&family=Oi&family=Orbitron:wght@400..900&display=swap"
+			rel="stylesheet" />
 	</head>
 	<body>
 		<!-- ========================================== -->
@@ -35,15 +40,29 @@
 
 		<main>
 			<!-- ============================= -->
-			<!--    STARTSIDA FÖR HUVUDSIDAN   -->
+			<!--          START + LOGIN        -->
 			<!-- ============================= -->
-			<section id="start"></section>
+			<section id="start">
+				<p>
+					Det galaktiska rådet har upptäckt ett hot mot solen och behöver nu din
+					hjälp för att rädda solsystemet. Du kommer att få resa till olika
+					planeter och lösa utmaningar för att till sist nå Merkurius där
+					slutspelet äger rum. Klicka på Logga in här nedanför för att börja
+					ditt äventyr och rädda solen!
+				</p>
+				<button id="login-btn">Logga in</button>
 
-			<!-- ============================= -->
-			<!--         LOGG IN DELEN         -->
-			<!-- ============================= -->
-
-			<section id="login"></section>
+				<h2>Utvecklarläge:</h2>
+				<button data-room="neptune">Neptunus</button>
+				<button data-room="uranus-room">Uranus</button>
+				<button data-room="saturn">Saturnus</button>
+				<button data-room="jupiter-room">Jupiter</button>
+				<button data-room="mars">Mars</button>
+				<button data-room="earth">Jorden</button>
+				<button data-room="venus">Venus</button>
+				<button data-room="mercury">Merkurius</button>
+				<button data-room="sun">Solen</button>
+			</section>
 
 			<!-- ============================= -->
 			<!--   OM SPELET (EFTER LOGG IN)    -->
@@ -101,6 +120,7 @@
 			<!-- ========================= -->
 			<!--      FAKTASIDA – JORDEN   -->
 			<!-- ========================= -->
+			<section id="earth"></section>
 
 			<!-- ========================= -->
 			<!--      RUM 5 – VENUS        -->
@@ -184,6 +204,7 @@
 			<!-- ========================= -->
 			<!--      AVSLUT - SOLEN       -->
 			<!-- ========================= -->
+			<section id="sun"></section>
 		</main>
 
 		<footer></footer>
