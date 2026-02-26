@@ -35,7 +35,7 @@
 		},
 		{
 			"id": 4,
-			"planet": "mars-room",
+			"section-id": "mars-room",
 			"name": "Marsbasen",
 			"description": "Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är låst med en krypteringskod. Kan du knäcka den?",
 			"maxScore": 1000,
@@ -51,7 +51,7 @@
 		},
 		{
 			"id": 6,
-			"planet": "Venus",
+			"section-id": "venus-room",
 			"name": "Venusbasen",
 			"description": "",
 			"maxScore": 1000,

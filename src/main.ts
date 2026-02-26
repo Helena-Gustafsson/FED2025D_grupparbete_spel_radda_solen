@@ -1,4 +1,4 @@
-// @ts-nocheck
+// @ts-ignore
 import "./style.css"
 
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
