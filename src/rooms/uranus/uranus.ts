@@ -18,6 +18,90 @@ export function initUranusRoom() {
 	} // Om elementet inte hittas, avbryt funktionen för att undvika fel
 
 	// ========================= //
+	//   TIMER + CONTROL BUTTONS //
+	// ========================= //
+
+	// Skapar en container för timer och knappar
+	const controlsContainer = document.createElement("div")
+	controlsContainer.classList.add("uranus-controls")
+
+	// Timer-element som visar minuter och sekunder (startvärde 0:00)
+	const uranusTimer = document.createElement("span")
+	uranusTimer.id = "uranusTimer"
+	uranusTimer.textContent = " Tid: 0:00"
+
+	// Start-knapp som sätter igång spelet och timern
+	const uranusStartButton = document.createElement("button")
+	uranusStartButton.id = "uranusStartButton"
+	uranusStartButton.textContent = "Starta spel"
+
+	// Knapp som visas när spelet är klart (gömd från början)
+	const nextRoomButton = document.createElement("button")
+	nextRoomButton.id = "nextRoomButton"
+	nextRoomButton.textContent = "Gå vidare till nästa spel"
+	nextRoomButton.style.display = "none" // visas först när completedRoom() körs
+
+	// Lägger in timer och knappar i containern
+	controlsContainer.appendChild(uranusTimer)
+	controlsContainer.appendChild(uranusStartButton)
+	controlsContainer.appendChild(nextRoomButton)
+
+	// Placerar kontrollraden ovanför spelplanen
+	gameBoard.before(controlsContainer)
+
+	// ========================= //
+	//          TIMER LOGIC      //
+	// ========================= //
+
+	// Variabler för att hålla koll på tiden
+	let timerInterval: number | null = null // id för setInterval (null = ingen timer igång)
+	let totalSeconds = 0 // räknar totala sekunder sedan spelet startade
+
+	// Funktion som uppdaterar timern varje sekund
+	function updateTimer() {
+		totalSeconds++ // öka tiden med 1 sekund
+
+		const minutes = Math.floor(totalSeconds / 60) // räkna ut minuter
+		const seconds = totalSeconds % 60 // räkna ut sekunder (0–59)
+
+		// Uppdatera texten i timern, t.ex. 1:07
+		uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
+	}
+
+	// ========================= //
+	//        START TIMER        //
+	// ========================= //
+
+	// Start-knappen startar timern
+	uranusStartButton.addEventListener("click", () => {
+		// Starta bara timern om den inte redan är igång
+		if (timerInterval !== null) return
+
+		// Starta timern (kör updateTimer varje sekund)
+		timerInterval = setInterval(updateTimer, ONE_SECOND)
+
+		// Göm startknappen när spelet har börjat
+		uranusStartButton.style.display = "none"
+	})
+
+	// Starta spelet även med Enter-tangenten
+	uranusStartButton.addEventListener("keydown", (event) => {
+		// Kontrollera att det är Enter som trycks
+		const enterPressed = event.key === "Enter"
+		if (!enterPressed) return
+
+		// Kontrollera att timern inte redan är igång
+		const timerIsRunning = timerInterval !== null
+		if (timerIsRunning) return
+
+		// Starta timern
+		timerInterval = setInterval(updateTimer, ONE_SECOND)
+
+		// Göm startknappen när spelet har börjat
+		uranusStartButton.style.display = "none"
+	})
+
+	// ========================= //
 	//        CREATE CARDS       //
 	// ========================= //
 
@@ -230,12 +314,20 @@ export function initUranusRoom() {
 	// ========================= //
 
 	function completedRoom() {
+		// Stoppa timern när spelet är klart
+		if (timerInterval !== null) {
+			clearInterval(timerInterval)
+		}
+
+		// Visa knappen för att gå vidare
+		nextRoomButton.style.display = "inline-block"
+
 		// Skickar event när spelet är avklarat
 		window.dispatchEvent(
 			new CustomEvent("room-complete", {
 				detail: {
 					id: "1", // unikt id för rummet
-					//score: 100, // eller vad du vill skicka
+					//score: xxx, // vad ska score vara??
 					//artifactCollected: true, // spelet klart → artefakt hämtad
 				},
 			}),
