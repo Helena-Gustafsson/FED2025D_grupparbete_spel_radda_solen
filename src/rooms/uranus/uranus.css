@@ -21,8 +21,8 @@
 
 	/* Korten */
 	.card {
-		min-width: 8rem;
-		min-height: 8rem;
+		min-width: 10rem;
+		min-height: 10rem;
 		position: relative; /* behövs för att framsidan/baksidan av korten ska kunna ligga ovanpå varandra */
 	}
 
