@@ -5,7 +5,7 @@ import "./style.css"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
-//import { initMarsRoom } from "./rooms/mars/mars"
+import { initMarsRoom } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
@@ -19,7 +19,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Saturnus: initSaturnRoom,
 	Venus: initVenusRoom,
 	Jupiter: initJupiterRoom,
-	//Mars: initMarsRoom,
+	Mars: initMarsRoom,
 	//Earth: initEarthRoom,
 	//Merkurius: initMercuryRoom,
 }
@@ -31,26 +31,26 @@ import roomsData from "./rooms.json"
 
 let currentRoomIndex = 1 // visa neptune, else if current room index = 1, visa uranus, etc
 
-const gameState = { totalScore: 0, artifacts: [] }
-
-/*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
+const gameState =
+	{ totalScore: 0, artifacts: [] } /
+	/*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
 	const sections = document.querySelectorAll("main section")
 	sections.forEach((section) => {
 		;(section as HTMLElement).style.display = "none"
 	})
 }*/
 
-function initAllRooms() {
-	console.log(roomsData)
+	function initAllRooms() {
+		console.log(roomsData)
 
-	roomsData.rooms.forEach((room: any) => {
-		const initFunction = roomMap[room.planet]
-		if (!initFunction) {
-			return
-		}
-		initFunction(room)
-	})
-}
+		roomsData.rooms.forEach((room: any) => {
+			const initFunction = roomMap[room.planet]
+			if (!initFunction) {
+				return
+			}
+			initFunction(room)
+		})
+	}
 
 initAllRooms()
 
