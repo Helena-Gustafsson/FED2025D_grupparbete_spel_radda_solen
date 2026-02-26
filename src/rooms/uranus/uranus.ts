@@ -92,6 +92,14 @@ export function initUranusRoom() {
 	function resetFlippedCards() {
 		flippedCards = [] // redo för nästa två kort
 		lockCards = false // spelet öppet igen
+
+		// Kontrollera om alla kort är matchade
+		if (
+			document.querySelectorAll(".card.matched").length ===
+			duplicatedCards.length
+		) {
+			completedRoom() // spelet är avklarat → skicka eventet
+		}
 	}
 
 	// =============================== //
@@ -217,15 +225,20 @@ export function initUranusRoom() {
 		gameBoard.appendChild(card) // Lägger kortet i game-board (griden)
 	}
 
-	//    ATT JOBBA PÅ //
+	// ========================= //
+	//     ROOM COMPLETE EVENT   //
+	// ========================= //
 
-	//window.dispatchEvent(
-	//new CustomEvent("room-complete", {
-	//detail: {
-	//id: roomData.id,
-	//score: finalScore,
-	//artifactCollected: true,
-	//},
-	//}),
-	//)
+	function completedRoom() {
+		// Skickar event när spelet är avklarat
+		window.dispatchEvent(
+			new CustomEvent("room-complete", {
+				detail: {
+					id: "1", // unikt id för rummet
+					//score: 100, // eller vad du vill skicka
+					//artifactCollected: true, // spelet klart → artefakt hämtad
+				},
+			}),
+		)
+	}
 }
