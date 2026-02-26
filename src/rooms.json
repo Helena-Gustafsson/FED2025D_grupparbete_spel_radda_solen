@@ -2,7 +2,7 @@
 	"rooms": [
 		{
 			"id": 0,
-			"planet": "Neptunus",
+			"section-id": "neptune-room",
 			"name": "Neptunusbasen",
 			"description": "",
 			"maxScore": 1000,
@@ -10,7 +10,7 @@
 		},
 		{
 			"id": 1,
-			"planet": "Uranus",
+			"section-id": "uranus-room",
 			"name": "Uranusbasen",
 			"description": "",
 			"maxScore": 1000,
@@ -19,7 +19,7 @@
 		},
 		{
 			"id": 2,
-			"planet": "Saturnus",
+			"section-id": "saturn-room",
 			"name": "Saturnusbasen",
 			"description": "",
 			"maxScore": 1000,
@@ -27,7 +27,7 @@
 		},
 		{
 			"id": 3,
-			"planet": "Jupiter",
+			"section-id": "jupiter-room",
 			"name": "Jupiterbasen",
 			"description": "",
 			"maxScore": 1000,
@@ -35,7 +35,7 @@
 		},
 		{
 			"id": 4,
-			"planet": "Mars",
+			"planet": "mars-room",
 			"name": "Marsbasen",
 			"description": "Du har landat på Mars och hittar en övergiven forskningsstation. Dörren är låst med en krypteringskod. Kan du knäcka den?",
 			"maxScore": 1000,
@@ -43,14 +43,14 @@
 		},
 		{
 			"id": 5,
-			"planet": "Jorden",
+			"section-id": "earth-room",
 			"name": "Jordbasen",
 			"description": " någonting om jorden ",
 			"maxScore": 1000,
 			"artifact": " XX "
 		},
 		{
-			"id": 5,
+			"id": 6,
 			"planet": "Venus",
 			"name": "Venusbasen",
 			"description": "",
@@ -58,8 +58,8 @@
 			"artifact": " XX "
 		},
 		{
-			"id": 6,
-			"planet": "Merkurius",
+			"id": 7,
+			"section-id": "mercury-room",
 			"name": "Merkuriusbasen",
 			"description": "Nu är det upp till bevis, har du klarat av att samla de artefakter som behövs för att rädda solen från att sprängas? Lycka til.",
 			"maxScore": 1000,

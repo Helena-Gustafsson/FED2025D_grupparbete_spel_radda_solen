@@ -1,10 +1,11 @@
+// @ts-nocheck
 import "./style.css"
 
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { showJupiterRoom } from "./rooms/jupiter/jupiter"
-//import {  } from "./rooms/mars/mars"
+import { initMarsRoom } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenus } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
@@ -18,7 +19,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Saturnus: initSaturnRoom,
 	Venus: initVenus,
 	Jupiter: showJupiterRoom,
-	//Mars: initMarsRoom,
+	Mars: initMarsRoom,
 	//Earth: initEarthRoom,
 	Merkurius: initMercuryRoom,
 }

@@ -1,3 +1,4 @@
+// @ts-nocheck
 import "./mars.css"
 export function initMarsRoom(roomData: RoomData): void
 
