@@ -60,14 +60,13 @@ export function initUranusRoom() {
 		flippedCards.push(card) // lägg till kortet i arrayen
 
 		if (flippedCards.length === 2) {
+			lockCards = true //LÅS DIREKT när två kort är vända
 			checkMatch() // två kort vända → jämför dem
 		}
 	}
 
 	// Jämför de två vända korten
 	function checkMatch() {
-		lockCards = true // lås spelet under jämförelsen
-
 		const [card1, card2] = flippedCards // hämtar de två vända korten (index 0 och 1)
 
 		const isMatch = card1.dataset.planet === card2.dataset.planet // true om båda korten tillhör samma planet
@@ -139,6 +138,7 @@ export function initUranusRoom() {
 
 		function flipCard() {
 			// Funktion som vänder kortet
+			if (lockCards) return // stoppa visuell flip när spelet är låst
 
 			if (flippedCard === false) {
 				flippedCard = true // Om kortet är ovänt → gör det vänt
