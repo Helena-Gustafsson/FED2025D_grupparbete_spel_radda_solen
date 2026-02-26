@@ -3,40 +3,40 @@ import shipUrl from "./ship.svg"
 import rockurl from "./rock.svg"
 import backgroundUrl from "./space.jpg"
 
-let backgroundImg = new Image()
+const backgroundImg = new Image()
 backgroundImg.src = backgroundUrl
 
 //board
-const tileSize = 32
-const rows = 16
-const columns = 16
+const TILE_SIZE = 32
+const ROWS = 16
+const COLUMNS = 16
 
 const board = document.getElementById("board") as HTMLCanvasElement
-const context = board.getContext("2d")
+const context = board.getContext("2d") as CanvasRenderingContext2D | null
 if (!context) throw new Error("No 2D context")
 
-board.width = tileSize * columns
-board.height = tileSize * rows
+board.width = TILE_SIZE * COLUMNS
+board.height = TILE_SIZE * ROWS
 
 // ship
-interface Ship {
+interface IShip {
 	width: number
 	height: number
 	x_pos: number
 	y_pos: number
 }
 
-const ship: Ship = {
-	width: tileSize * 2,
-	height: tileSize,
-	x_pos: board.width / 2 - tileSize,
-	y_pos: board.height - tileSize * 2,
+const ship: IShip = {
+	width: TILE_SIZE * 2,
+	height: TILE_SIZE,
+	x_pos: board.width / 2 - TILE_SIZE,
+	y_pos: board.height - TILE_SIZE * 2,
 }
 
 let shipImg: HTMLImageElement
-let shipVelocityX = tileSize // Ship moving speed
+const shipVelocityX = TILE_SIZE // Ship moving speed
 
-interface Rock {
+interface IRock {
 	image: HTMLImageElement
 	width: number
 	height: number
@@ -46,21 +46,19 @@ interface Rock {
 }
 
 // rocks
-const rockArray: Rock[] = []
-const rockWidth = tileSize
-const rockHeight = tileSize
-const rockX = tileSize
-const rockY = tileSize
+const rockArray: IRock[] = []
+const rockWidth = TILE_SIZE
+const rockHeight = TILE_SIZE
+const rockX = TILE_SIZE
+const rockY = TILE_SIZE
 let rockImg: HTMLImageElement
 
 const rockRows = 2
 const rockColumns = 13
-let rockCount = 0 // Antal stenar att skjuta ner
-const rockVelocityY = 1
 let rockVelocityX = 1
 
 // bullets
-interface Bullet {
+interface IBullet {
 	x: number
 	y: number
 	width: number
@@ -68,12 +66,12 @@ interface Bullet {
 	used: boolean
 }
 
-let bulletArray: Bullet[] = []
-let bulletVelocityY = -10 // Hastighet på kulorna
+const bulletArray: IBullet[] = []
+const bulletVelocityY = -10 // Hastighet på kulorna
 
 let gameOver = false
 
-export function initSaturnRoom(roomData) {
+export function initSaturnRoom() {
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
 
 	if (!canvas) {
@@ -126,10 +124,11 @@ function update() {
 	requestAnimationFrame(update)
 
 	if (gameOver) {
-		drawGameOver()
+		// drawGameOver()
 		return
 	}
 
+	if (!context) return
 	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
 
 	// skojigare bakgrund ist för svart
@@ -145,7 +144,7 @@ function update() {
 
 	// Ritar stenarana
 	for (let i = 0; i < rockArray.length; i++) {
-		let rock = rockArray[i]
+		const rock = rockArray[i]
 
 		if (rock.alive) {
 			rock.x_pos += rockVelocityX
@@ -174,18 +173,17 @@ function update() {
 	}
 	// bullets
 	for (let i = 0; i < bulletArray.length; i++) {
-		let bullet = bulletArray[i]
+		const bullet = bulletArray[i]
 		bullet.y += bulletVelocityY
 		context.fillStyle = "yellow"
 		context.fillRect(bullet.x, bullet.y, bullet.width, bullet.height)
 
 		//bullet collision med stenarna
 		for (let j = 0; j < rockArray.length; j++) {
-			let rock = rockArray[j]
+			const rock = rockArray[j]
 			if (!bullet.used && rock.alive && detectCollision(bullet, rock)) {
 				bullet.used = true
 				rock.alive = false
-				rockCount--
 			}
 		}
 	}
@@ -211,20 +209,20 @@ function update() {
 		context.fillText("Tryck enter för att försöka igen", board.width / 2, 90)
 	}
 
-	window.dispatchEvent(
-		new CustomEvent("room-complete", {
-			detail: {
-				id: roomData.id,
-				score: finalScore,
-				artifactCollected: true,
-			},
-		}),
-	)
+	// window.dispatchEvent(
+	// 	new CustomEvent("room-complete", {
+	// 		detail: { id: roomData.id, score: finalScore, artifactCollected: true },
+	// 	}),
+	// )
 }
 
 function moveShip(e: KeyboardEvent) {
 	if (gameOver) {
 		return
+	}
+
+	if (e.code === "ArrowLeft" || e.code === "ArrowRight") {
+		e.preventDefault() // Hindrar sidan från att scrolla
 	}
 
 	if (e.code == "ArrowLeft" && ship.x_pos - shipVelocityX >= 0) {
@@ -240,7 +238,7 @@ function moveShip(e: KeyboardEvent) {
 function createRocks() {
 	for (let c = 0; c < rockColumns; c++) {
 		for (let r = 0; r < rockRows; r++) {
-			let rock: Rock = {
+			const rock: IRock = {
 				image: rockImg,
 				x_pos: rockX + c * rockWidth,
 				y_pos: rockY + r * rockHeight,
@@ -251,7 +249,6 @@ function createRocks() {
 			rockArray.push(rock)
 		}
 	}
-	rockCount = rockArray.length
 }
 
 function shoot(e: KeyboardEvent) {
@@ -259,25 +256,26 @@ function shoot(e: KeyboardEvent) {
 		return
 	}
 
-	if (e.code == "Space") {
+	if (e.code === "Space") {
+		e.preventDefault() // Hindrar space från att scrolla sidan
 		//dhoot (får se om jag ändrar tillbaka till att skjua med space ist för pilupp)
-		let bullet = {
+		const bullet = {
 			x: ship.x_pos + (ship.width * 15) / 32,
 			y: ship.y_pos,
-			width: tileSize / 8,
-			height: tileSize / 2,
+			width: TILE_SIZE / 8,
+			height: TILE_SIZE / 2,
 			used: false,
 		}
 		bulletArray.push(bullet)
 	}
 }
 
-function detectCollision(a, b) {
+function detectCollision(bullet: IBullet, rock: IRock) {
 	return (
-		a.x < b.x_pos + b.width && // a's top left corner dosen't reach b's top right corner
-		a.x + a.width > b.x_pos && // a's top right corner passes b's top left corner
-		a.y < b.y_pos + b.height && // a's top left corner dosen't reach b's bottom left corner
-		a.y + a.height > b.y_pos
+		bullet.x < rock.x_pos + rock.width && // a's top left corner dosen't reach b's top right corner
+		bullet.x + bullet.width > rock.x_pos && // a's top right corner passes b's top left corner
+		bullet.y < rock.y_pos + rock.height && // a's top left corner dosen't reach b's bottom left corner
+		bullet.y + bullet.height > rock.y_pos
 	) // a's bottom left corner passes b's top left corner
 }
 
@@ -287,7 +285,7 @@ function resetGame() {
 	rockArray.length = 0
 	bulletArray.length = 0
 
-	ship.x_pos = board.width / 2 - tileSize
+	ship.x_pos = board.width / 2 - TILE_SIZE
 	rockVelocityX = 1
 
 	createRocks()

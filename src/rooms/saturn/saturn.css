@@ -1,5 +1,18 @@
 #saturn {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 1rem;
+
 	#board {
-		background-color: transparent;
+		display: block;
+		aspect-ratio: 1 / 1;
+		max-width: 512px;
+		max-height: 512px;
+		width: 100%;
+		height: auto;
+		border: 2px solid black;
+		border-radius: 10px;
+		box-shadow: 0 0 25px black;
 	}
 }
