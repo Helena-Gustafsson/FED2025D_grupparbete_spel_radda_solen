@@ -73,7 +73,7 @@ let bulletVelocityY = -10 // Hastighet på kulorna
 
 let gameOver = false
 
-export function initSaturnRoom(roomData) {
+export function initSaturnRoom() {
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
 
 	if (!canvas) {
@@ -126,7 +126,7 @@ function update() {
 	requestAnimationFrame(update)
 
 	if (gameOver) {
-		drawGameOver()
+		//drawGameOver()
 		return
 	}
 
@@ -210,16 +210,6 @@ function update() {
 		context.font = "20px courier"
 		context.fillText("Tryck enter för att försöka igen", board.width / 2, 90)
 	}
-
-	window.dispatchEvent(
-		new CustomEvent("room-complete", {
-			detail: {
-				id: roomData.id,
-				score: finalScore,
-				artifactCollected: true,
-			},
-		}),
-	)
 }
 
 function moveShip(e: KeyboardEvent) {

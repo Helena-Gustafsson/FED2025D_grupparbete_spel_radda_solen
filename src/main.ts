@@ -5,7 +5,7 @@ import "./style.css"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
-import { initMarsRoom } from "./rooms/mars/mars"
+//import { initMarsRoom } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
@@ -19,9 +19,9 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Saturnus: initSaturnRoom,
 	Venus: initVenusRoom,
 	Jupiter: initJupiterRoom,
-	Mars: initMarsRoom,
+	//Mars: initMarsRoom,
 	//Earth: initEarthRoom,
-	Merkurius: initMercuryRoom,
+	//Merkurius: initMercuryRoom,
 }
 
 //const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
@@ -46,7 +46,6 @@ function initAllRooms() {
 	roomsData.rooms.forEach((room: any) => {
 		const initFunction = roomMap[room.planet]
 		if (!initFunction) {
-			console.error("Saknar init-funktion för", room.planet)
 			return
 		}
 		initFunction(room)
