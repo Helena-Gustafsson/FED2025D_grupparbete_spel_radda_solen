@@ -73,6 +73,8 @@ export function initUranusRoom() {
 		const isMatch = card1.dataset.planet === card2.dataset.planet // true om båda korten tillhör samma planet
 
 		if (isMatch) {
+			card1.classList.add("matched") // låser kort 1 så det inte kan vändas igen
+			card2.classList.add("matched") // låser kort 2 så det inte kan vändas igen
 			resetFlippedCards() // match → behåll korten uppvända
 		} else {
 			setTimeout(noMatch, ONE_SECOND, card1, card2) // ingen match → vänd tillbaka efter 1 sekund

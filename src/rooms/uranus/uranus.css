@@ -76,6 +76,10 @@
 		/* Framsidan syns genom att vänds upp 180 grader och baksidan göms genom att vändas ner 180 grader */
 	}
 
+	.card.matched {
+		pointer-events: none; /* gör kortet oklickbart efter match */
+	}
+
 	.card:focus {
 		outline: 3px solid rgb(223, 173, 229); /* Visuell indikation för fokus */
 		box-shadow: 0 0 14px 6px rgba(180, 80, 255, 0.9);
