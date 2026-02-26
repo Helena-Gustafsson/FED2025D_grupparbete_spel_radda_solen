@@ -21,7 +21,7 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Jupiter: initJupiterRoom,
 	//Mars: initMarsRoom,
 	//Earth: initEarthRoom,
-	Merkurius: initMercuryRoom,
+	//Merkurius: initMercuryRoom,
 }
 
 //const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
@@ -46,7 +46,6 @@ function initAllRooms() {
 	roomsData.rooms.forEach((room: any) => {
 		const initFunction = roomMap[room.planet]
 		if (!initFunction) {
-			console.error("Saknar init-funktion för", room.planet)
 			return
 		}
 		initFunction(room)
