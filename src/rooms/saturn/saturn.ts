@@ -6,7 +6,7 @@ import backgroundUrl from "./space.jpg"
 const backgroundImg = new Image()
 backgroundImg.src = backgroundUrl
 
-//board
+// board
 const TILE_SIZE = 32
 const ROWS = 16
 const COLUMNS = 16
@@ -124,7 +124,6 @@ function update() {
 	requestAnimationFrame(update)
 
 	if (gameOver) {
-		// drawGameOver()
 		return
 	}
 
@@ -133,9 +132,6 @@ function update() {
 
 	// skojigare bakgrund ist för svart
 	context.drawImage(backgroundImg, 0, 0, board.width, board.height)
-
-	/* context.fillStyle = "black"
-	context.fillRect(0, 0, board.width, board.height) */
 
 	// Ritar skeppet igen på den nya positionen
 	if (shipImg) {
@@ -178,7 +174,7 @@ function update() {
 		context.fillStyle = "yellow"
 		context.fillRect(bullet.x, bullet.y, bullet.width, bullet.height)
 
-		//bullet collision med stenarna
+		// bullet collision med stenarna
 		for (let j = 0; j < rockArray.length; j++) {
 			const rock = rockArray[j]
 			if (!bullet.used && rock.alive && detectCollision(bullet, rock)) {
@@ -195,9 +191,6 @@ function update() {
 	) {
 		bulletArray.shift() // removes the first element of te array
 	}
-
-	// Vill jag ha olika nivåer? Börjar med x-antal stenar, skjutern man ner kommer dubbelt så många?
-	// next level lägger jag isf till här
 
 	if (gameOver) {
 		context.fillStyle = "yellow"
@@ -222,11 +215,11 @@ function moveShip(e: KeyboardEvent) {
 	}
 
 	if (e.code === "ArrowLeft" || e.code === "ArrowRight") {
-		e.preventDefault() // Hindrar sidan från att scrolla
+		e.preventDefault() // Hindrar sidan från att flyttas höger/vänster
 	}
 
 	if (e.code == "ArrowLeft" && ship.x_pos - shipVelocityX >= 0) {
-		ship.x_pos -= shipVelocityX // Movel left one tile, men inte längre än utanför bilden
+		ship.x_pos -= shipVelocityX // Move left one tile, men inte längre än utanför bilden
 	} else if (
 		e.code == "ArrowRight" &&
 		ship.x_pos + shipVelocityX + ship.width <= board.width
@@ -258,7 +251,8 @@ function shoot(e: KeyboardEvent) {
 
 	if (e.code === "Space") {
 		e.preventDefault() // Hindrar space från att scrolla sidan
-		//dhoot (får se om jag ändrar tillbaka till att skjua med space ist för pilupp)
+
+		//shoot
 		const bullet = {
 			x: ship.x_pos + (ship.width * 15) / 32,
 			y: ship.y_pos,
@@ -275,8 +269,8 @@ function detectCollision(bullet: IBullet, rock: IRock) {
 		bullet.x < rock.x_pos + rock.width && // a's top left corner dosen't reach b's top right corner
 		bullet.x + bullet.width > rock.x_pos && // a's top right corner passes b's top left corner
 		bullet.y < rock.y_pos + rock.height && // a's top left corner dosen't reach b's bottom left corner
-		bullet.y + bullet.height > rock.y_pos
-	) // a's bottom left corner passes b's top left corner
+		bullet.y + bullet.height > rock.y_pos // a's bottom left corner passes b's top left corner
+	)
 }
 
 function resetGame() {
