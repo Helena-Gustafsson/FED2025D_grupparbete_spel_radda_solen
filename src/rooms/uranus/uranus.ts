@@ -1,56 +1,34 @@
 // ========================= //
-//          IMPORT           //
+//       IMPORT/EXPORT       //
 // ========================= //
 
 import "./uranus.css"
 import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
+
+//Init Fuction
 export function initUranusRoom() {
 	// export för att starta rummet från main.ts
 
 	// ========================= //
-	// GET HTML DIV FOR GAME //
+	// INITIERA URANUS-RUMMET //
 	// ========================= //
 
-	const gameBoard = document.getElementById("game-board") // Hämtar elementet med id "game-board" där korten ska läggas
+	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
 		return
 	} // Om elementet inte hittas, avbryt funktionen för att undvika fel
 
-	// ========================= //
-	//   TIMER + CONTROL BUTTONS //
-	// ========================= //
-
-	// Skapar en container för timer och knappar
-	const controlsContainer = document.createElement("div")
-	controlsContainer.classList.add("uranus-controls")
-
-	// Timer-element som visar minuter och sekunder (startvärde 0:00)
-	const uranusTimer = document.createElement("span")
-	uranusTimer.id = "uranusTimer"
-	uranusTimer.textContent = " Tid: 0:00"
-
-	// Start-knapp som sätter igång spelet och timern
-	const uranusStartButton = document.createElement("button")
-	uranusStartButton.id = "uranusStartButton"
-	uranusStartButton.textContent = "Starta spel"
-
-	// Knapp som visas när spelet är klart (gömd från början)
-	const nextRoomButton = document.createElement("button")
-	nextRoomButton.id = "nextRoomButton"
-	nextRoomButton.textContent = "Gå vidare till nästa spel"
-	nextRoomButton.style.display = "none" // visas först när completedRoom() körs
-
-	// Lägger in timer och knappar i containern
-	controlsContainer.appendChild(uranusTimer)
-	controlsContainer.appendChild(uranusStartButton)
-	controlsContainer.appendChild(nextRoomButton)
-
-	// Placerar kontrollraden ovanför spelplanen
-	gameBoard.before(controlsContainer)
+	const uranusTimer = document.getElementById("uranusTimer") as HTMLSpanElement
+	const uranusStartButton = document.getElementById(
+		"uranusStartButton",
+	) as HTMLButtonElement
+	const nextRoomButton = document.getElementById(
+		"nextRoomButton",
+	) as HTMLButtonElement
 
 	// ========================= //
-	//          TIMER LOGIC      //
+	//         ROOM TIMER        //
 	// ========================= //
 
 	// Variabler för att hålla koll på tiden
@@ -67,10 +45,6 @@ export function initUranusRoom() {
 		// Uppdatera texten i timern, t.ex. 1:07
 		uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
 	}
-
-	// ========================= //
-	//        START TIMER        //
-	// ========================= //
 
 	// Start-knappen startar timern
 	uranusStartButton.addEventListener("click", () => {
@@ -185,18 +159,14 @@ export function initUranusRoom() {
 		}
 	}
 
-	// =============================== //
-	// CREATE ALL 16 CARDS WITH LOOP   //
-	//  ============================== //
+	// =================================== //
+	//   CREATE CARD LOOP AND ELEMENTS  //
+	// =================================== //
 
 	for (let i = 0; i < duplicatedCards.length; i++) {
 		// Loopar 16 gånger - hela längden av arrayen duplicatedCards
 
 		const planet = duplicatedCards[i] // Hämtar planet-objektet för detta kort genom indexet i arrayen
-
-		// ========================= //
-		//       CREATE ELEMENTS     //
-		// ========================= //
 
 		const card = document.createElement("div") // Skapar kortets ytter-container för korten som ska innehålla både framsidan och baksidan
 		card.classList.add("card") // Lägger till klassen "card"
@@ -213,9 +183,9 @@ export function initUranusRoom() {
 		const cardBack = document.createElement("div") // Skapar en container för baksidan av kortet
 		cardBack.classList.add("card-back") // Lägger till klassen "card-back"
 
-		// ========================= //
-		//   ADD FLIP FUNCTIONALITY  //
-		// ========================= //
+		// ================================ //
+		//   ADD FUNCTIONALITY CLICK & KEY  //
+		// ================================ //
 
 		let flippedCard = false // Variabel för att hålla koll på om kortet är vänt upp eller ner
 		// false = baksidan syns (grundläge)
@@ -233,18 +203,11 @@ export function initUranusRoom() {
 			card.classList.toggle("flipped")
 			// Lägger till eller tar bort klassen "flipped" på kortet, nvänds av CSS för att rotera kortet
 		}
-		// ========================= //
-		//      ADD CLICK EVENTS     //
-		// ========================= //
 
 		card.addEventListener("click", function () {
 			flipCard() // vänder kortet visuellt
 			handleCardFlip(card) // skickar kortet till memory-logiken
 		})
-
-		// ============================= //
-		//   ADD KEYBOARD FUNCTIONALITY  //
-		// ============================= //
 
 		// Tangentbord: Enter och Space vänder kortet
 		card.addEventListener("keydown", function (event) {
@@ -285,9 +248,9 @@ export function initUranusRoom() {
 			}
 		})
 
-		// ============================= //
-		//         ADD SVG IMAGES        //
-		// ============================= //
+		// ================================//
+		//    ADD SVG IMAGES - (CARDS)     //
+		// =============================== //
 
 		const frontImg = document.createElement("img") // Skapar img-element för framsidan
 		frontImg.src = planet.svg // Sätter SVG-bilden från importen
@@ -298,10 +261,6 @@ export function initUranusRoom() {
 		backImg.src = memoryBack.svg // Sätter baksidans SVG-bild
 		backImg.alt = memoryBack.alt // Sätter alt-texten för baksidan
 		cardBack.appendChild(backImg) // Lägger bilden i baksidan
-
-		// ============================= //
-		// BUILD STRUCTURE _ APPENDCHILD //
-		// ============================= //
 
 		cardRotate.appendChild(cardFront) // Lägger framsidan i rotate-containern
 		cardRotate.appendChild(cardBack) // Lägger baksidan i rotate-containern
