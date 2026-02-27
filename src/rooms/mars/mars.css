@@ -11,7 +11,7 @@
 /* ===== MARS ROOM ===== */
 #mars-room {
 	background: linear-gradient(135deg, var(--mars-red), var(--mars-dark));
-	min-height: 100vh;
+	max-height: 64rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -178,26 +178,4 @@
 .result-stats p {
 	font-size: 1.3rem;
 	margin: 10px 0;
-}
-
-/* ===== RESPONSIVE ===== */
-@media screen and (max-width: 800px) {
-	.mars-game-container {
-		width: 90vmin;
-		height: 115vmin;
-	}
-
-	.game-details {
-		font-size: 1rem;
-		padding: 15px 27px;
-	}
-
-	.controls {
-		display: flex;
-	}
-
-	.controls i {
-		padding: 15px 0;
-		font-size: 1rem;
-	}
 }

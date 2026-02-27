@@ -1,27 +1,27 @@
-// @ts-ignore
+import "modern-normalize/modern-normalize.css"
 import "./style.css"
 
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
-import { initUranusRoom } from "./rooms/uranus/uranus"
-import { initSaturnRoom } from "./rooms/saturn/saturn"
-import { showJupiterRoom } from "./rooms/jupiter/jupiter"
+//import { initUranusRoom } from "./rooms/uranus/uranus"
+//import { initSaturnRoom } from "./rooms/saturn/saturn"
+//import { initJupiterRoom } from "./rooms/jupiter/jupiter"
 import { initMarsRoom } from "./rooms/mars/mars"
 //import { initEarthRoom } from "./rooms/earth/earth"
-import { initVenus } from "./rooms/venus/venus"
-import { initMercuryRoom } from "./rooms/mercury/mercury"
+//import { initVenusRoom } from "./rooms/venus/venus"
+//import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
 const roomMap: Record<string, InitRoomFunction> = {
 	// typ som hjärtat i det hela, när json säger att vi ska köra mercury, då vet main att dens ka köra initMercuryRoom
 	//Neptune: initNeptuneRoom,
-	Uranus: initUranusRoom,
-	Saturnus: initSaturnRoom,
-	Venus: initVenus,
-	Jupiter: showJupiterRoom,
+	//Uranus: initUranusRoom,
+	//Saturnus: initSaturnRoom,
+	//Venus: initVenusRoom,
+	//Jupiter: initJupiterRoom,
 	Mars: initMarsRoom,
 	//Earth: initEarthRoom,
-	Merkurius: initMercuryRoom,
+	//Merkurius: initMercuryRoom,
 }
 
 //const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
@@ -40,20 +40,20 @@ const gameState = { totalScore: 0, artifacts: [] }
 	})
 }*/
 
-function initAllRooms() {
-	console.log(roomsData)
+//function initAllRooms() {
+//	console.log(roomsData)
 
-	roomsData.rooms.forEach((room: any) => {
+/*roomsData.rooms.forEach((room: any) => {
 		const initFunction = roomMap[room.planet]
 		if (!initFunction) {
-			console.error("Saknar init-funktion för", room.planet)
 			return
 		}
 		initFunction(room)
 	})
 }
 
-initAllRooms()
+initAllRooms()*/
+initMarsRoom(roomsData.rooms.find((r) => r.planet === "Mars"))
 
 // function loadRoom(index: number) {
 // 	//	hideAllRooms()
