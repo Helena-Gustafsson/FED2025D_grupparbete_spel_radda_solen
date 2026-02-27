@@ -1,2 +1,12 @@
-.earth {
+.earth-timer-display {
+	font-family: monospace;
+	font-size: 1.5rem;
+	color: #4caf50;
+	margin-bottom: 1rem;
+	text-align: center;
+}
+
+/* Säkra att overlays täcker allt inkl timern om du vill */
+.earth-overlay {
+	z-index: 20;
 }
