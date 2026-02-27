@@ -29,39 +29,9 @@ export function initMarsRoom(roomData: RoomData): void {
 
 	const controls = document.querySelectorAll(".controls i")
 
-	// Visa rätt sektion
-	document.querySelectorAll("main section").forEach((s) => {
-		;(s as HTMLElement).style.display = "none"
-	})
-	section.style.display = "flex"
-
-	// Sätt titel & beskrivning från JSON
-	title.textContent = roomData.title || "Mars"
-	description.textContent =
-		roomData.description || "Klara spelet för att samla artefakten."
-
-	// Dölj spel & resultat initialt
-	gameContainer.style.display = "none"
-	result.style.display = "none"
-
-	startBtn.addEventListener("click", () => {
-		intro.style.display = "none"
-		gameContainer.style.display = "flex"
-		startGame()
-	})
-
-	continueBtn.addEventListener("click", () => {
-		window.dispatchEvent(
-			new CustomEvent("room-complete", {
-				detail: { id: roomData.id, score: score, artifactCollected: true },
-			}),
-		)
-	})
-
 	// ======================
-	// SNAKE LOGIK
+	// VARIABLER (SNAKE LOGIK)
 	// ======================
-
 	let snakeX = 5,
 		snakeY = 5
 	let velocityX = 0,
@@ -75,6 +45,23 @@ export function initMarsRoom(roomData: RoomData): void {
 	let time = 0
 	let timerId: number
 
+	// Visa rätt sektion
+	document.querySelectorAll("main section").forEach((s) => {
+		;(s as HTMLElement).style.display = "none"
+	})
+	section.style.display = "flex"
+
+	title.textContent = roomData.title || "Mars"
+	description.textContent =
+		roomData.description || "Klara spelet för att samla artefakten."
+
+	gameContainer.style.display = "none"
+	result.style.display = "none"
+
+	// ======================
+	// FUNKTIONER
+	// ======================
+
 	function updateFoodPosition() {
 		foodX = Math.floor(Math.random() * 30) + 1
 		foodY = Math.floor(Math.random() * 30) + 1
@@ -82,7 +69,6 @@ export function initMarsRoom(roomData: RoomData): void {
 
 	function changeDirection(e: KeyboardEvent | { key?: string }) {
 		const key = "key" in e ? e.key : undefined
-
 		if (key === "ArrowUp" && velocityY !== 1) {
 			velocityX = 0
 			velocityY = -1
@@ -98,23 +84,90 @@ export function initMarsRoom(roomData: RoomData): void {
 		}
 	}
 
-	controls.forEach((btn) => {
-		btn.addEventListener("click", () =>
-			changeDirection({ key: btn.getAttribute("data-key") || "" }),
-		)
-	})
-
-	document.addEventListener("keydown", changeDirection)
+	function resetGameState() {
+		snakeX = 5
+		snakeY = 5
+		velocityX = 0
+		velocityY = 0
+		snakeBody = [[snakeX, snakeY]]
+		score = 0
+		time = 0
+		gameOver = false
+		scoreElement.textContent = "0"
+		timerElement.textContent = "Tid: 0s"
+		updateFoodPosition()
+	}
 
 	function endGame() {
 		clearInterval(intervalId)
 		clearInterval(timerId)
 
-		gameContainer.style.display = "none"
-		result.style.display = "block"
+		let overlay = document.getElementById("mars-retry-overlay")
+		if (!overlay) {
+			overlay = document.createElement("div")
+			overlay.id = "mars-retry-overlay"
+			gameContainer.appendChild(overlay)
+		}
+		overlay.style.display = "flex"
 
-		finalScore.textContent = score.toString()
-		finalTime.textContent = time.toString()
+		let countdown = 3
+		overlay.innerHTML = `<div class="retry-content">
+            <p>Attans, du väggade!</p>
+            <p>Testa igen om: <strong>${countdown}</strong> sekunder</p>
+        </div>`
+
+		const retryInterval = setInterval(() => {
+			countdown--
+			if (countdown > 0) {
+				overlay!.innerHTML = `<div class="retry-content">
+                    <p>Attans, du väggade!</p>
+                    <p>Testa igen om: <strong>${countdown}</strong> sekunder</p>
+                </div>`
+			} else {
+				clearInterval(retryInterval)
+				overlay!.style.display = "none"
+				startGame()
+			}
+		}, 1000)
+	}
+
+	function winGame() {
+		clearInterval(intervalId)
+		clearInterval(timerId)
+
+		let winOverlay = document.getElementById("mars-win-overlay")
+		if (!winOverlay) {
+			winOverlay = document.createElement("div")
+			winOverlay.id = "mars-win-overlay"
+			gameContainer.appendChild(winOverlay)
+		}
+
+		winOverlay.style.display = "flex"
+		winOverlay.innerHTML = `
+        <div class="win-content">
+            <h2>Snyggt jobbat!</h2>
+            <p>Du klarade utmaningen och samlade ihop <strong>${score}</strong> marsbars.</p>
+            <button id="mars-win-next-btn">Gå vidare till nästa spel</button>
+        </div>`
+
+		document
+			.getElementById("mars-win-next-btn")
+			?.addEventListener("click", () => {
+				// Dölj vinst-overlay innan vi går vidare
+				winOverlay!.style.display = "none"
+
+				// Visa resultatskärmen
+				gameContainer.style.display = "none"
+				result.style.display = "block"
+				finalScore.textContent = score.toString()
+				finalTime.textContent = time.toString()
+
+				window.dispatchEvent(
+					new CustomEvent("room-complete", {
+						detail: { id: roomData.id, score: score, artifactCollected: true },
+					}),
+				)
+			})
 	}
 
 	function initGame() {
@@ -127,13 +180,18 @@ export function initMarsRoom(roomData: RoomData): void {
 			snakeBody.push([foodX, foodY])
 			score++
 			scoreElement.textContent = score.toString()
+
+			if (score >= 20) {
+				winGame()
+				return
+			}
 		}
 
 		snakeX += velocityX
 		snakeY += velocityY
 
 		for (let i = snakeBody.length - 1; i > 0; i--) {
-			snakeBody[i] = snakeBody[i - 1]
+			snakeBody[i] = [...snakeBody[i - 1]]
 		}
 		snakeBody[0] = [snakeX, snakeY]
 
@@ -142,29 +200,54 @@ export function initMarsRoom(roomData: RoomData): void {
 		}
 
 		for (let i = 0; i < snakeBody.length; i++) {
-			html += `<div class="${
-				i === 0 ? "head" : "body"
-			}" style="grid-area:${snakeBody[i][1]}/${snakeBody[i][0]}"></div>`
+			if (
+				i !== 0 &&
+				snakeBody[0][1] === snakeBody[i][1] &&
+				snakeBody[0][0] === snakeBody[i][0]
+			) {
+				gameOver = true
+			}
+			html += `<div class="${i === 0 ? "head" : "body"}" style="grid-area:${snakeBody[i][1]}/${snakeBody[i][0]}"></div>`
 		}
-
 		playBoard.innerHTML = html
 	}
 
 	function startGame() {
-		updateFoodPosition()
-		snakeBody = [[snakeX, snakeY]]
-		score = 0
-		time = 0
-		gameOver = false
-
-		scoreElement.textContent = "0"
-		timerElement.textContent = "Tid: 0s"
-
+		resetGameState()
 		intervalId = window.setInterval(initGame, 150)
-
 		timerId = window.setInterval(() => {
 			time++
 			timerElement.textContent = `Tid: ${time}s`
 		}, 1000)
 	}
+
+	// ======================
+	// EVENT LISTENERS (Dessa måste ligga utanför funktionerna ovan)
+	// ======================
+	startBtn.onclick = () => {
+		intro.style.display = "none"
+		gameContainer.style.display = "flex"
+		startGame()
+	}
+
+	continueBtn.onclick = () => {
+		if (score >= 20) {
+			gameContainer.style.display = "none"
+			result.style.display = "block"
+			finalScore.textContent = score.toString()
+			finalTime.textContent = time.toString()
+		} else {
+			alert(
+				`Du behöver äta minst 20 marbars för att gå vidare! (Du har: ${score})`,
+			)
+		}
+	}
+
+	controls.forEach((btn) => {
+		btn.addEventListener("click", () =>
+			changeDirection({ key: btn.getAttribute("data-key") || "" }),
+		)
+	})
+
+	document.addEventListener("keydown", changeDirection)
 }
