@@ -1,143 +1,171 @@
 import "./earth.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
-const SIZE = 5
-const STORAGE_KEY = "earth-puzzle-state"
+interface EarthState {
+	gridState: boolean[]
+	elapsedTime: number
+}
 
-export function initEarthRoom(): void {
-	const container = document.getElementById("earth-room")
+const STORAGE_KEY = "earth-puzzle-state"
+const GRID_SIZE = 4
+const TOTAL_CELLS = GRID_SIZE * GRID_SIZE
+
+let gridState: boolean[] = []
+let timer: Timer
+let timerDisplay: TimerDisplay
+const container = document.getElementById("earth-room")
+
+export function initEarthRoom() {
 	if (!container) return
 
-	// Hämta element med specifika klasser
-	const board = container.querySelector(".earth-board") as HTMLElement
-	const startLayer = container.querySelector(
-		".earth-start-layer",
-	) as HTMLElement
-	const winLayer = container.querySelector(".earth-win-layer") as HTMLElement
-	const timeDisplayElement = container.querySelector(
-		".earth-timer-display",
-	) as HTMLElement
-	const finalTimeSpan = container.querySelector(
-		".earth-final-time",
-	) as HTMLElement
+	timer = new Timer()
 
-	// Initiera Timer-modulerna
-	const timer = new Timer()
-	const display = new TimerDisplay(timer, timeDisplayElement)
-
-	// --- HJÄLPFUNKTIONER ---
-
-	function saveState(): void {
-		const cells = board.querySelectorAll(".earth-cell")
-		const gridState = Array.from(cells).map(
-			(cell) => cell.getAttribute("data-on") === "true",
-		)
-
-		localStorage.setItem(
-			STORAGE_KEY,
-			JSON.stringify({ gridState, elapsedTime: timer.getTime() }),
-		)
-	}
-
-	function toggleCell(row: number, col: number): void {
-		const cell = board.querySelector<HTMLButtonElement>(
-			`.earth-cell[data-row="${row}"][data-col="${col}"]`,
-		)
-		if (cell) {
-			const isOn = cell.getAttribute("data-on") === "true"
-			cell.setAttribute("data-on", (!isOn).toString())
-		}
-	}
-
-	function applyPattern(row: number, col: number): void {
-		const coords = [
-			{ r: row, c: col },
-			{ r: row - 1, c: col },
-			{ r: row + 1, c: col },
-			{ r: row, c: col - 1 },
-			{ r: row, c: col + 1 },
-		]
-		coords.forEach((pos) => toggleCell(pos.r, pos.c))
-	}
-
-	function checkWin(): void {
-		const active = board.querySelectorAll('.earth-cell[data-on="true"]')
-		if (active.length === 0 && timer.getTime() > 0) {
-			timer.stop()
-			display.stop()
-
-			const totalMs = timer.getTime()
-			const sec = (totalMs / 1000).toFixed(1)
-			finalTimeSpan.textContent = sec
-
-			winLayer.classList.remove("hidden")
-			localStorage.removeItem(STORAGE_KEY)
-		}
-	}
-
-	// --- INITIERING ---
-
-	// Skapa brädet
-	for (let r = 0; r < SIZE; r++) {
-		for (let c = 0; c < SIZE; c++) {
-			const btn = document.createElement("button")
-			btn.className = "earth-cell"
-			btn.dataset.row = r.toString()
-			btn.dataset.col = c.toString()
-			board.appendChild(btn)
-		}
-	}
-
-	// Ladda sparat läge
-	const saved = localStorage.getItem(STORAGE_KEY)
+	const saved = loadState()
 	if (saved) {
-		const { gridState, elapsedTime } = JSON.parse(saved)
-		const cells = board.querySelectorAll(".earth-cell")
-		gridState.forEach((on: boolean, i: number) =>
-			cells[i].setAttribute("data-on", on.toString()),
-		)
-
-		timer.load(elapsedTime)
-		timer.start()
-		display.start()
-		startLayer.classList.add("hidden")
+		gridState = saved.gridState
+		timer.load(saved.elapsedTime)
+	} else {
+		gridState = Array(TOTAL_CELLS).fill(false)
 	}
 
-	// --- EVENTS ---
+	initDom()
 
+	if (saved) {
+		resumeGame()
+	}
+}
+
+function initDom() {
+	if (!container) return
+
+	container.style.setProperty("--grid-size", GRID_SIZE.toString())
+
+	const boardEl = container.querySelector(".earth-board") as HTMLElement
+	const timerEl = container.querySelector(".earth-timer-display") as HTMLElement
+	timerDisplay = new TimerDisplay(timer, timerEl)
+
+	gridState.forEach((_, i) => {
+		const btn = document.createElement("button")
+		btn.className = "earth-cell"
+		btn.addEventListener("click", () => handleCellClick(i))
+		boardEl.appendChild(btn)
+	})
+
+	console.log(container)
+
+	// Lägg till event listeners
 	container
 		.querySelector(".earth-start-trigger")
-		?.addEventListener("click", () => {
-			startLayer.classList.add("hidden")
+		?.addEventListener("click", startNewGame)
+	container
+		.querySelector(".earth-next-planet")
+		?.addEventListener("click", markEarthRoomCompleted)
 
-			// Shuffle (slumpa fram ett pussel)
-			for (let i = 0; i < 15; i++) {
-				applyPattern(
-					Math.floor(Math.random() * SIZE),
-					Math.floor(Math.random() * SIZE),
-				)
-			}
+	updateBoardDom()
+}
 
-			// Säkra att det inte är tomt
-			if (board.querySelectorAll('.earth-cell[data-on="true"]').length === 0)
-				applyPattern(0, 0)
+function startNewGame() {
+	console.log("Starting new game")
 
-			timer.reset()
-			timer.start()
-			display.start()
-			saveState()
-		})
+	container?.querySelector(".earth-start-layer")?.classList.add("hidden")
+	shufflePuzzle()
+	timer.reset()
+	timer.start()
+	timerDisplay.start()
+	saveState()
+}
 
-	board.addEventListener("click", (e) => {
-		const target = e.target as HTMLElement
-		if (
-			!target.classList.contains("earth-cell") ||
-			winLayer.classList.contains("hidden") === false
-		)
-			return
+function resumeGame() {
+	container?.querySelector(".earth-start-layer")?.classList.add("hidden")
+	timer.start()
+	timerDisplay.start()
+	updateBoardDom()
+}
 
-		applyPattern(parseInt(target.dataset.row!), parseInt(target.dataset.col!))
-		saveState()
-		checkWin()
+function handleCellClick(index: number) {
+	if (timer.getTime() === 0) return
+
+	applyPattern(index)
+	updateBoardDom()
+	saveState()
+
+	if (isSolved()) {
+		handleWin()
+	}
+}
+
+function applyPattern(index: number) {
+	const row = Math.floor(index / GRID_SIZE)
+	const col = index % GRID_SIZE
+
+	const coords = [
+		{ r: row, c: col },
+		{ r: row - 1, c: col },
+		{ r: row + 1, c: col },
+		{ r: row, c: col - 1 },
+		{ r: row, c: col + 1 },
+	]
+
+	coords.forEach(({ r, c }) => {
+		if (r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE) {
+			const i = r * GRID_SIZE + c
+			gridState[i] = !gridState[i]
+		}
 	})
+}
+
+function updateBoardDom() {
+	const cells = container?.querySelectorAll(".earth-cell")
+	cells?.forEach((cell, i) => {
+		cell.setAttribute("data-on", gridState[i].toString())
+	})
+}
+
+function handleWin() {
+	timer.stop()
+	timerDisplay.stop()
+
+	const winLayer = container?.querySelector(".earth-win-layer")
+	const finalTime = container?.querySelector(".earth-final-time")
+
+	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	winLayer?.classList.remove("hidden")
+
+	localStorage.removeItem(STORAGE_KEY)
+}
+
+function shufflePuzzle() {
+	for (let i = 0; i < 15; i++) {
+		applyPattern(Math.floor(Math.random() * TOTAL_CELLS))
+	}
+	if (isSolved()) shufflePuzzle()
+	updateBoardDom()
+}
+
+function isSolved() {
+	return gridState.every((on) => !on)
+}
+
+function saveState() {
+	localStorage.setItem(
+		STORAGE_KEY,
+		JSON.stringify({ gridState, elapsedTime: timer.getTime() }),
+	)
+}
+
+function loadState(): EarthState | null {
+	try {
+		const raw = localStorage.getItem(STORAGE_KEY)
+		if (!raw) return null
+		const state = JSON.parse(raw)
+		// Om spelet redan är löst i sparat tillstånd, starta om från början
+		return state.gridState.every((on: boolean) => !on) ? null : state
+	} catch {
+		return null
+	}
+}
+
+function markEarthRoomCompleted() {
+	dispatchEvent(new Event("EARTH_ROOM_COMPLETED"))
+	container?.classList.add("hidden")
 }

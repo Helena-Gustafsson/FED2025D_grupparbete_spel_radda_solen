@@ -1,12 +1,62 @@
-.earth-timer-display {
-	font-family: monospace;
-	font-size: 1.5rem;
-	color: #4caf50;
-	margin-bottom: 1rem;
-	text-align: center;
+#earth-room {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
-/* Säkra att overlays täcker allt inkl timern om du vill */
+.earth-container {
+	color: oklch(100% 0 0);
+	position: relative;
+	background: oklch(20% 0 0);
+	padding: 2rem;
+	border-radius: 1rem;
+	text-align: center;
+	overflow: hidden;
+}
+
+.earth-timer-display {
+	font-family: monospace;
+	font-size: 2rem;
+	margin-bottom: 1rem;
+}
+
+.earth-viewport {
+	position: relative;
+}
+
+.earth-board {
+	display: grid;
+	grid-template-columns: repeat(var(--grid-size), 1fr);
+	gap: 0.5rem;
+}
+
+.earth-cell {
+	width: 4rem;
+	aspect-ratio: 1 / 1;
+	background: oklch(30% 0 0);
+	border: none;
+	border-radius: 0.25rem;
+	cursor: pointer;
+}
+
+.earth-cell[data-on="true"] {
+	background: oklch(100% 0 0);
+	box-shadow: 0 0 1rem oklch(100% 0 0);
+}
+
 .earth-overlay {
-	z-index: 20;
+	position: absolute;
+	inset: 0;
+	background: oklch(0% 0 0 / 0.85);
+	backdrop-filter: blur(0.25rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	z-index: 10;
+}
+
+.hidden {
+	display: none !important;
 }

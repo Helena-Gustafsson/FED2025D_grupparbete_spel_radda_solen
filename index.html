@@ -179,20 +179,25 @@
 			<!--      FAKTASIDA – JORDEN   -->
 			<!-- ========================= -->
 			<section id="earth-room">
-				<div class="earth-timer-display">0:00</div>
+				<div class="earth-container">
+					<div class="earth-overlay earth-start-layer">
+						<h2>Jorden</h2>
+						<p>Släck alla rutor</p>
+						<button class="earth-btn earth-start-trigger">Starta</button>
+					</div>
 
-				<div class="earth-overlay earth-start-layer">
-					<h2>Earth Mission</h2>
-					<button class="earth-btn earth-start-trigger">Starta</button>
+					<div class="earth-overlay earth-win-layer hidden">
+						<h2>Jorden klar</h2>
+						<p>Tid: <span class="earth-final-time">0</span>s</p>
+						<button class="earth-btn earth-next-planet">Nästa planet</button>
+					</div>
+
+					<div class="earth-timer-display">0:00</div>
+
+					<div class="earth-viewport">
+						<div class="earth-board"></div>
+					</div>
 				</div>
-
-				<div class="earth-overlay earth-win-layer hidden">
-					<h2>Vinst!</h2>
-					<p>Tid: <span class="earth-final-time">0</span>s</p>
-					<button class="earth-btn earth-next-planet">Nästa planet</button>
-				</div>
-
-				<div class="earth-board"></div>
 			</section>
 
 			<!-- ========================= -->
