@@ -11,18 +11,24 @@
 	background: oklch(20% 0 0);
 	padding: 2rem;
 	border-radius: 1rem;
-	text-align: center;
 	overflow: hidden;
 }
 
 .earth-timer-display {
-	font-family: monospace;
+	font-family: ui-monospace, monospace;
+	font-variant-numeric: tabular-nums;
 	font-size: 2rem;
 	margin-bottom: 1rem;
 }
 
 .earth-viewport {
 	position: relative;
+	/* width: 90vw; */
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background: oklch(0% 0 0);
+	border-radius: 0.75rem;
+	padding: 0.5rem;
 }
 
 .earth-board {
@@ -32,7 +38,7 @@
 }
 
 .earth-cell {
-	width: 4rem;
+	min-width: 4rem;
 	aspect-ratio: 1 / 1;
 	background: oklch(30% 0 0);
 	border: none;
@@ -48,7 +54,7 @@
 .earth-overlay {
 	position: absolute;
 	inset: 0;
-	background: oklch(0% 0 0 / 0.85);
+	background: oklch(0% 0 0 / 0.5);
 	backdrop-filter: blur(0.25rem);
 	display: flex;
 	flex-direction: column;
@@ -57,6 +63,7 @@
 	z-index: 10;
 }
 
+/* Lägg i style.css */
 .hidden {
 	display: none !important;
 }

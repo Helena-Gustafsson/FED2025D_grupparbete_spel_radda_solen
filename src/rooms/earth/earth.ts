@@ -7,7 +7,7 @@ interface EarthState {
 }
 
 const STORAGE_KEY = "earth-puzzle-state"
-const GRID_SIZE = 4
+const GRID_SIZE = 5
 const TOTAL_CELLS = GRID_SIZE * GRID_SIZE
 
 let gridState: boolean[] = []
