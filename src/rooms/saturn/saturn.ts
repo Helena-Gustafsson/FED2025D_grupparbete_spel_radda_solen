@@ -34,7 +34,7 @@ const ship: IShip = {
 }
 
 let shipImg: HTMLImageElement
-const shipVelocityX = TILE_SIZE // Ship moving speed
+const shipVelocityX = TILE_SIZE // skeppets moving speed
 
 interface IRock {
 	image: HTMLImageElement
@@ -55,7 +55,7 @@ let rockImg: HTMLImageElement
 
 const rockRows = 2
 const rockColumns = 13
-let rockVelocityX = 1
+let rockVelocityX = 60 // pixlar per sekund
 
 // bullets
 interface IBullet {
@@ -67,9 +67,37 @@ interface IBullet {
 }
 
 const bulletArray: IBullet[] = []
-const bulletVelocityY = -10 // Hastighet på kulorna
+const bulletVelocityY = -300 // Hastighet på kulorna, negativt för att gå uppåt
 
 let gameOver = false
+let started = false
+let victory = false
+
+let timerInterval: number | null = null
+let seconds = 0
+
+function updateTimerDisplay() {
+	const min = Math.floor(seconds / 60)
+	const sec = seconds % 60
+	const el = document.getElementById("saturn-timer")
+	if (el) el.textContent = `Tid: ${min}:${sec.toString().padStart(2, "0")}`
+}
+
+function startClock() {
+	seconds = 0
+	updateTimerDisplay()
+	timerInterval = window.setInterval(() => {
+		seconds++
+		updateTimerDisplay()
+	}, 1000)
+}
+
+function stopClock() {
+	if (timerInterval !== null) {
+		clearInterval(timerInterval)
+		timerInterval = null
+	}
+}
 
 export function initSaturnRoom() {
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
@@ -106,73 +134,107 @@ export function initSaturnRoom() {
 		shipImg.src = shipUrl
 	}
 
-	rockImg = new Image()
-	rockImg.src = rockurl
-	createRocks()
-
-	requestAnimationFrame(update)
-	document.addEventListener("keydown", moveShip)
-	document.addEventListener("keyup", shoot)
-	document.addEventListener("keydown", function (e) {
-		if (gameOver && e.code === "Enter") {
-			resetGame()
+	// förbereder spelet, men startar det inte förrän klickas
+	const startBtn = document.getElementById("saturn-start-btn")
+	startBtn?.addEventListener("click", () => {
+		if (!started) {
+			started = true
+			startBtn.setAttribute("disabled", "")
+			startGame()
 		}
 	})
+
+	function startGame() {
+		// skapar nya stenar och bullets varje gång spelet startas
+		rockImg = new Image()
+		rockImg.src = rockurl
+		rockArray.length = 0
+		bulletArray.length = 0
+		ship.x_pos = board.width / 2 - TILE_SIZE
+		rockVelocityX = 60
+
+		// resetGame()
+		createRocks()
+
+		lastTime = 0
+		startClock()
+
+		requestAnimationFrame(update)
+		document.addEventListener("keydown", moveShip)
+		document.addEventListener("keyup", shoot)
+		document.addEventListener("keydown", (e) => {
+			if (gameOver && e.code === "Enter" && !victory) {
+				resetGame()
+			}
+		})
+	}
+
+	function resetGame() {
+		gameOver = false
+		started = false
+		victory = false
+
+		const startBtn = document.getElementById("saturn-start-btn")
+		if (startBtn) startBtn.removeAttribute("disabled")
+
+		rockArray.length = 0
+		bulletArray.length = 0
+		ship.x_pos = board.width / 2 - TILE_SIZE
+		rockVelocityX = 60
+
+		stopClock()
+		seconds = 0
+		updateTimerDisplay()
+
+		createRocks()
+	}
 }
 
-function update() {
-	requestAnimationFrame(update)
+let lastTime = 0
 
-	if (gameOver) {
-		return
-	}
+function update(time: number) {
+	const deltaTime = lastTime ? (time - lastTime) / 1000 : 0
+	lastTime = time
 
 	if (!context) return
-	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
 
-	// skojigare bakgrund ist för svart
-	context.drawImage(backgroundImg, 0, 0, board.width, board.height)
+	let hitEdge = false
+	const moveAmount = rockVelocityX * deltaTime
 
-	// Ritar skeppet igen på den nya positionen
-	if (shipImg) {
-		context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+	let minX = Infinity
+	let maxX = -Infinity
+	for (const rock of rockArray) {
+		if (!rock.alive) continue
+		minX = Math.min(minX, rock.x_pos)
+		maxX = Math.max(maxX, rock.x_pos)
+	}
+	if (minX !== Infinity) {
+		if (minX + moveAmount < 0 || maxX + moveAmount + rockWidth > board.width) {
+			hitEdge = true
+		}
 	}
 
-	// Ritar stenarana
-	for (let i = 0; i < rockArray.length; i++) {
-		const rock = rockArray[i]
+	if (hitEdge) {
+		rockVelocityX *= -1
+		for (let j = 0; j < rockArray.length; j++) {
+			rockArray[j].y_pos += rockHeight // Flytta ner alla stenar när dom når kanten
+		}
+	} else {
+		for (const rock of rockArray) {
+			if (!rock.alive) continue
+			rock.x_pos += moveAmount
+		}
+	}
 
-		if (rock.alive) {
-			rock.x_pos += rockVelocityX
-
-			if (rock.x_pos + rock.width >= board.width || rock.x_pos <= 0) {
-				rockVelocityX *= -1
-				rock.x_pos += rockVelocityX * 2 // Byt riktning om stenen når kanterna
-
-				for (let j = 0; j < rockArray.length; j++) {
-					rockArray[j].y_pos += rockHeight // Flytta ner alla stenar när dom når kanten
-				}
-			}
-
-			context.drawImage(
-				rock.image,
-				rock.x_pos,
-				rock.y_pos,
-				rock.width,
-				rock.height,
-			)
-
-			if (rock.y_pos >= ship.y_pos) {
-				gameOver = true
-			}
+	for (const rock of rockArray) {
+		if (rock.alive && rock.y_pos >= ship.y_pos) {
+			gameOver = true
 		}
 	}
 	// bullets
 	for (let i = 0; i < bulletArray.length; i++) {
 		const bullet = bulletArray[i]
-		bullet.y += bulletVelocityY
-		context.fillStyle = "yellow"
-		context.fillRect(bullet.x, bullet.y, bullet.width, bullet.height)
+		bullet.y += bulletVelocityY * deltaTime
 
 		// bullet collision med stenarna
 		for (let j = 0; j < rockArray.length; j++) {
@@ -184,22 +246,85 @@ function update() {
 		}
 	}
 
+	// check for victory immediately after collisions so we don't draw the last bullet
+	const anyAliveAfter = rockArray.some((r) => r.alive)
+	if (!anyAliveAfter && rockArray.length > 0) {
+		victory = true
+		gameOver = true
+		// remove remaining bullets so the last shot doesn't stay on the final frame
+		bulletArray.length = 0
+	}
+
+	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
+
+	// skojigare bakgrund ist för svart
+	context.drawImage(backgroundImg, 0, 0, board.width, board.height)
+
+	// Ritar skeppet igen på den nya positionen
+	if (shipImg) {
+		context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+	}
+
+	for (let i = 0; i < rockArray.length; i++) {
+		const rock = rockArray[i]
+		if (!rock.alive) {
+			continue
+		}
+
+		context.drawImage(
+			rock.image,
+			rock.x_pos,
+			rock.y_pos,
+			rock.width,
+			rock.height,
+		)
+	}
+
+	for (let i = 0; i < bulletArray.length; i++) {
+		const bullet = bulletArray[i]
+		if (!bullet.used) {
+			context.fillStyle = "yellow"
+			context.fillRect(bullet.x, bullet.y, bullet.width, bullet.height)
+		}
+	}
+
 	// clear bullets
 	while (
 		bulletArray.length > 0 &&
 		(bulletArray[0].used || bulletArray[0].y < 0)
 	) {
-		bulletArray.shift() // removes the first element of te array
+		bulletArray.shift()
 	}
 
 	if (gameOver) {
 		context.fillStyle = "yellow"
 		context.font = "32px courier"
 		context.textAlign = "center"
-		context.fillText("Tiden tog slut!", board.width / 2, 60)
+		const msg =
+			victory ?
+				"Snyggt! Du träffade alla stenar och kan nu gå vidare till nästa planet!"
+			:	"Tiden tog slut!"
+		context.fillText(msg, board.width / 2, 60)
 
-		context.font = "20px courier"
-		context.fillText("Tryck enter för att försöka igen", board.width / 2, 90)
+		if (!victory) {
+			context.font = "15px courier"
+			context.fillText(
+				'Tryck på knappen "Starta spelet" för att försöka igen',
+				board.width / 2,
+				90,
+			)
+		}
+
+		stopClock()
+
+		// förlorar man så
+		if (!victory) {
+			started = false
+			const startBtnEl = document.getElementById("saturn-start-btn")
+			if (startBtnEl) startBtnEl.removeAttribute("disabled")
+		}
+	} else {
+		requestAnimationFrame(update)
 	}
 
 	// window.dispatchEvent(
@@ -273,14 +398,20 @@ function detectCollision(bullet: IBullet, rock: IRock) {
 	)
 }
 
-function resetGame() {
-	gameOver = false
+// function resetGame() {
+// 	gameOver = false
+// 	victory = false
 
-	rockArray.length = 0
-	bulletArray.length = 0
+// 	rockArray.length = 0
+// 	bulletArray.length = 0
 
-	ship.x_pos = board.width / 2 - TILE_SIZE
-	rockVelocityX = 1
+// 	ship.x_pos = board.width / 2 - TILE_SIZE
+// 	// reset velocity to the original per‑second value
+// 	rockVelocityX = 60
 
-	createRocks()
-}
+// 	stopClock()
+// 	seconds = 0
+// 	updateTimerDisplay()
+
+// 	createRocks()
+// }
