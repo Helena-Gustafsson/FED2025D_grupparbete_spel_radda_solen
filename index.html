@@ -71,26 +71,6 @@
 						</form>
 					</div>
 				</div>
-
-				<!-- <p>
-					Det galaktiska rådet har upptäckt ett hot mot solen och behöver nu din
-					hjälp för att rädda solsystemet. Du kommer att få resa till olika
-					planeter och lösa utmaningar för att till sist nå Merkurius där
-					slutspelet äger rum. Klicka på Logga in här nedanför för att börja
-					ditt äventyr och rädda solen!
-				</p>
-				<button id="login-btn">Logga in</button>
-
-				<h2>Utvecklarläge:</h2>
-				<button data-room="neptune">Neptunus</button>
-				<button data-room="uranus-room">Uranus</button>
-				<button data-room="saturn">Saturnus</button>
-				<button data-room="jupiter-room">Jupiter</button>
-				<button data-room="mars">Mars</button>
-				<button data-room="earth">Jorden</button>
-				<button data-room="venus">Venus</button>
-				<button data-room="mercury">Merkurius</button>
-				<button data-room="sun">Solen</button>  -->
 			</section>
 
 			<!-- ============================= -->
@@ -148,8 +128,13 @@
 			<!-- ========================= -->
 			<!--      RUM 2 – SATURNUS     -->
 			<!-- ========================= -->
-			<section id="saturn">
+			<section id="saturn-room" class="saturn-room">
+				<div id="saturn-controls">
+					<span id="saturn-timer">Tid: 00:00</span>
+					<button id="saturn-start-btn">Starta spelet</button>
+				</div>
 				<canvas id="board"></canvas>
+				<p>Flytta rymdraket åt sidan med piltangenterna, skjut med space-knappen</och></p>
 			</section>
 
 			<!-- ========================= -->
