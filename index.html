@@ -3,12 +3,28 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>The Galactic Council</title>
+		<title>Rädda Solen</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fira+Code:wght@300..700&family=Lilita+One&family=Oi&family=Orbitron:wght@400..900&display=swap"
+			rel="stylesheet" />
+		<style>
+			body {
+				visibility: hidden;
+			}
+		</style>
 	</head>
 	<body>
 		<!-- ========================================== -->
 		<!--            BAKGRUNDSVIDEO                  -->
 		<!-- ========================================== -->
+
+		<video class="video-background" autoplay muted loop playsinline>
+			<source
+				src="/assets/videos_backgrounds/galaxy_space.mov"
+				type="video/mp4" />
+		</video>
 
 		<!-- ========================================== -->
 		<!--    HEADER & RUBRIK (Kort beskrivning??)    -->
@@ -35,15 +51,27 @@
 
 		<main>
 			<!-- ============================= -->
-			<!--    STARTSIDA FÖR HUVUDSIDAN   -->
+			<!--          START + LOGIN        -->
 			<!-- ============================= -->
-			<section id="start"></section>
-
-			<!-- ============================= -->
-			<!--         LOGG IN DELEN         -->
-			<!-- ============================= -->
-
-			<section id="login"></section>
+			<section id="start">
+				<div id="login-overlay">
+					<div class="login-card">
+						<h2>Rädda Solen</h2>
+						<p class="login-subtitle">Ange ditt namn för att börja</p>
+						<form id="login-form" novalidate>
+							<label for="player-name">Ditt namn</label>
+							<input
+								type="text"
+								id="player-name"
+								placeholder="Skriv ditt namn..."
+								autocomplete="off"
+								maxlength="30" />
+							<p class="error-msg" id="name-error"></p>
+							<button type="submit">Börja äventyret →</button>
+						</form>
+					</div>
+				</div>
+			</section>
 
 			<!-- ============================= -->
 			<!--   OM SPELET (EFTER LOGG IN)    -->
@@ -73,21 +101,40 @@
 			<!--     SPELINFO URANUS     -->
 			<!-- ======================= -->
 
-			<section id="info-uranus"></section>
+			<section id="info-uranus">
+				<img
+					src="public/assets/images/Uranus-img.png"
+					alt="Background picture of the planet Uranus"
+					width="515"
+					height="515"
+					loading="lazy" />
+			</section>
 
 			<!-- ========================= -->
 			<!--      RUM 1 – URANUS       -->
 			<!-- ========================= -->
 
 			<section id="uranus-room" class="uranus">
+				<div class="uranus-controls">
+					<span id="uranusTimer">0:00</span>
+					<button id="uranusStartButton">Starta spel</button>
+				</div>
 				<div id="game-board"></div>
+				<div>
+					<button id="nextRoomButton" style="display: none">Gå vidare</button>
+				</div>
 			</section>
 
 			<!-- ========================= -->
 			<!--      RUM 2 – SATURNUS     -->
 			<!-- ========================= -->
-			<section id="saturn">
+			<section id="saturn-room" class="saturn-room">
+				<div id="saturn-controls">
+					<span id="saturn-timer">Tid: 00:00</span>
+					<button id="saturn-start-btn">Starta spelet</button>
+				</div>
 				<canvas id="board"></canvas>
+				<p>Flytta rymdraket åt sidan med piltangenterna, skjut med space-knappen</och></p>
 			</section>
 
 			<!-- ========================= -->
@@ -97,93 +144,117 @@
 			<!-- ========================= -->
 			<!--      RUM 4 – MARS         -->
 			<!-- ========================= -->
-
-			<!-- ========================= -->
-			<!--      FAKTASIDA – JORDEN   -->
-			<!-- ========================= -->
-
-			<!-- ========================= -->
-			<!--      RUM 5 – VENUS        -->
-			<!-- ========================= -->
-			<section id="venus"></section>
-
-			<!-- ========================= -->
-			<!--   SLUTPUSSEL – MERKURIUS  -->
-			<!-- ========================= -->
-			<!-- MERKURIUS/MERCURY ROOM -->
-			<!-- MERKURIUS/MERCURY ROOM -->
-			<section id="mercury-room" class="room" style="display: none">
+			<section id="mars-room" class="room">
 				<!-- Intro -->
-				<div id="mercury-intro" class="room-intro">
-					<h1 id="mercury-title"></h1>
-					<p id="mercury-description"></p>
-					<button id="mercury-start-btn" class="btn btn-primary">
-						Starta rummet
+				<div id="mars-intro" class="room-intro">
+					<h1 id="mars-title"></h1>
+					<p id="mars-description"></p>
+					<button id="mars-start-btn" class="btn btn-primary">
+						Starta spelet
 					</button>
 				</div>
 
-				<!-- Game -->
-				<div
-					id="mercury-game"
-					class="mercury-game-container"
-					style="display: none">
-					<!-- Game Details (Timer + Score) -->
+				<!-- Snake Game -->
+				<div id="mars-game" class="mars-game-container">
+					<!-- Game Details (Score + Timer) -->
 					<div class="game-details">
-						<span id="mercury-timer">Tid: 0s</span>
-						<span id="mercury-score">Poäng: 1000</span>
+						<span id="mars-timer">Tid: 0s</span>
+						<span class="score">Poäng: <span id="mars-score">0</span></span>
 					</div>
 
-					<!-- Play Board (Pusslet) -->
-					<div class="play-board">
-						<h2>Knäck krypteringskoden</h2>
-						<p class="puzzle-instruction">
-							Varje bokstav har ett nummer.<br />
-							A=1, B=2, C=3, och så vidare...<br /><br />
-							Vad blir <strong>MERKURIUS</strong>?
-						</p>
-
-						<div class="code-input">
-							<label for="mercury-answer">Ange koden:</label>
-							<input
-								type="number"
-								id="mercury-answer"
-								placeholder="?"
-								min="0" />
-						</div>
-
-						<button id="mercury-submit-btn" class="btn btn-primary">
-							Lås upp dörren
-						</button>
-
-						<p id="mercury-feedback" class="feedback" style="display: none"></p>
-						<p id="mercury-hint" class="hint" style="display: none"></p>
+					<!-- Play Board (Snake-spelet) -->
+					<div class="play-board" id="mars-play-board">
+						<!-- Snake och mat genereras här av JavaScript -->
 					</div>
 
-					<!-- Controls (bara restart, INGEN skip) -->
+					<!-- Controls (Pilar för mobil) -->
 					<div class="controls">
-						<button id="mercury-restart-btn" class="btn btn-secondary">
-							Starta om rummet
-						</button>
+						<i
+							data-key="ArrowLeft"
+							class="fa-solid fa-chevron-left control-icon"></i>
+						<i
+							data-key="ArrowUp"
+							class="fa-solid fa-chevron-up control-icon"></i>
+						<i
+							data-key="ArrowRight"
+							class="fa-solid fa-chevron-right control-icon"></i>
+						<i
+							data-key="ArrowDown"
+							class="fa-solid fa-chevron-down control-icon"></i>
 					</div>
 				</div>
 
 				<!-- Result -->
-				<div id="mercury-result" class="room-result" style="display: none">
-					<h2 id="mercury-result-title"></h2>
-					<p id="mercury-result-text"></p>
+				<div id="mars-result" class="room-result">
+					<h2 id="mars-result-title"></h2>
+					<p id="mars-result-text"></p>
 					<div class="result-stats">
-						<p>Tid: <span id="mercury-final-time">0</span>s</p>
-						<p>Poäng: <span id="mercury-final-score">0</span></p>
+						<p>Tid: <span id="mars-final-time">0</span>s</p>
+						<p>Poäng: <span id="mars-final-score">0</span></p>
 					</div>
-					<button id="mercury-continue-btn" class="btn btn-primary">
+					<button id="mars-continue-btn" class="btn btn-primary">
 						Fortsätt till nästa planet
 					</button>
 				</div>
 			</section>
+			<!-- ========================= -->
+			<!--      FAKTASIDA – JORDEN   -->
+			<!-- ========================= -->
+			<section id="earth-room">
+				<div class="earth-container">
+					<div class="earth-overlay earth-start-layer">
+						<h2>Jorden</h2>
+						<p>Släck alla rutor</p>
+						<button class="earth-btn earth-start-trigger">Starta</button>
+					</div>
+
+					<div class="earth-overlay earth-win-layer hidden">
+						<h2>Jorden klar</h2>
+						<p>Tid: <span class="earth-final-time">0</span>s</p>
+						<button class="earth-btn earth-next-planet">Nästa planet</button>
+					</div>
+
+					<div class="earth-timer-display">0:00</div>
+
+					<div class="earth-viewport">
+						<div class="earth-board"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================= -->
+			<!--      RUM 5 – VENUS        -->
+			<!-- ========================= -->
+			<section id="venus-room">
+				<div class="venus-container">
+					<div class="venus-overlay venus-start-layer">
+						<h2>Venus</h2>
+						<p>Ordna brickorna i rätt ordning</p>
+						<button class="venus-btn venus-start-trigger">Starta</button>
+					</div>
+
+					<div class="venus-overlay venus-win-layer hidden">
+						<h2>Venus klar</h2>
+						<p>Tid: <span class="venus-final-time">0</span>s</p>
+						<button class="venus-btn venus-next-planet">Nästa planet</button>
+					</div>
+
+					<div class="venus-timer-display">0:00</div>
+
+					<div class="venus-viewport">
+						<div class="venus-puzzle" tabindex="0"></div>
+					</div>
+				</div>
+			</section>
+
+			<!-- ========================= -->
+			<!--   SLUTPUSSEL – MERKURIUS  -->
+			<!-- ========================= -->
 
 			<!-- ========================= -->
 			<!--      AVSLUT - SOLEN       -->
 			<!-- ========================= -->
+			<section id="sun"></section>
 		</main>
 
 		<footer></footer>
