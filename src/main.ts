@@ -70,10 +70,10 @@ const gameState = { totalScore: 0, artifacts: [] }
 	})
 }*/
 
-function initAllRooms() {
-	console.log(roomsData)
+//function initAllRooms() {
+//	console.log(roomsData)
 
-	roomsData.rooms.forEach((room: any) => {
+/*roomsData.rooms.forEach((room: any) => {
 		const initFunction = roomMap[room.planet]
 		if (!initFunction) {
 			return
@@ -82,7 +82,8 @@ function initAllRooms() {
 	})
 }
 
-initAllRooms()
+initAllRooms()*/
+initMarsRoom(roomsData.rooms.find((r) => r.planet === "Mars"))
 
 // function loadRoom(index: number) {
 // 	//	hideAllRooms()
