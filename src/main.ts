@@ -1,14 +1,16 @@
 import "modern-normalize/modern-normalize.css"
 import "./style.css"
 
-//import { initNeptuneRoom } from "./rooms/neptune/neptune"
+// import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
-// import { initMarsRoom } from "./rooms/mars/mars"
+import { initMarsRoom } from "./rooms/mars/mars"
 import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
-// import { initMercuryRoom } from "./rooms/mercury/mercury"
+import { initMercuryRoom } from "./rooms/mercury/mercury"
+
+import roomsData from "./rooms.json"
 
 document.body.style.visibility = "visible"
 
@@ -50,75 +52,22 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Saturnus: initSaturnRoom,
 	Venus: initVenusRoom,
 	Jupiter: initJupiterRoom,
-	// Mars: initMarsRoom,
+	Mars: initMarsRoom,
 	Jorden: initEarthRoom,
-	//Merkurius: initMercuryRoom,
+	Merkurius: initMercuryRoom,
 }
 
-//const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
-//const roomsData = await fetch(roomsUrl).then((r) => r.json())
-
-import roomsData from "./rooms.json"
-
-let currentRoomIndex = 1 // visa neptune, else if current room index = 1, visa uranus, etc
-
-const gameState = { totalScore: 0, artifacts: [] }
-/*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
-	const sections = document.querySelectorAll("main section")
-	sections.forEach((section) => {
-		;(section as HTMLElement).style.display = "none"
-	})
-}*/
-
-//function initAllRooms() {
-//	console.log(roomsData)
-
-/*roomsData.rooms.forEach((room: any) => {
-		const initFunction = roomMap[room.planet]
-		if (!initFunction) {
-			return
-		}
-		initFunction(room)
-	})
+function initAll() {
+	initUranusRoom()
+	initSaturnRoom()
+	initJupiterRoom()
+	initMarsRoom(roomsData.rooms.find((r) => r.planet === "Mars")!)
+	initEarthRoom()
+	initVenusRoom()
+	initMercuryRoom(roomsData.rooms.find((r) => r.planet === "Merkurius")!)
 }
 
-initAllRooms()*/
-initMarsRoom(roomsData.rooms.find((r) => r.planet === "Mars"))
-
-// function loadRoom(index: number) {
-// 	//	hideAllRooms()
-
-// 	const roomData = roomsData.rooms[index]
-// 	const initFunction = roomMap[roomData.planet]
-
-// 	if (!initFunction) {
-// 		console.error("Saknar init-funktion för", roomData.planet)
-// 		return
-// 	}
-
-// 	initFunction(roomData)
-// }
-
-// window.addEventListener("room-complete", (e: any) => {
-// 	//behåll
-// 	const result = e.detail
-
-// 	gameState.totalScore += result.score
-
-// 	if (result.artifactCollected) {
-// 		gameState.artifacts.push(result.id)
-// 	}
-
-// 	currentRoomIndex++
-
-// 	if (currentRoomIndex < roomsData.rooms.length) {
-// 		loadRoom(currentRoomIndex)
-// 	} else {
-// 		console.log("Spelet är klart!")
-// 	}
-// })
-
-// loadRoom(currentRoomIndex)
+initAll()
 
 const debugBar = document.createElement("div")
 
@@ -156,14 +105,3 @@ debugButtons.forEach((btn) => {
 	button.addEventListener("click", btn.onClick)
 	debugBar.appendChild(button)
 })
-
-const planets = [
-	"Neptune",
-	"Uranus",
-	"Saturnus",
-	"Venus",
-	"Jupiter",
-	"Mars",
-	"Earth",
-	"Merkurius",
-]

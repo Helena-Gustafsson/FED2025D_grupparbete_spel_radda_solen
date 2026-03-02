@@ -47,7 +47,7 @@ export function initMarsRoom(roomData: RoomData): void {
 
 	// Visa rätt sektion
 	document.querySelectorAll("main section").forEach((s) => {
-		;(s as HTMLElement).style.display = "none"
+		// ;(s as HTMLElement).style.display = "none"
 	})
 	section.style.display = "flex"
 
