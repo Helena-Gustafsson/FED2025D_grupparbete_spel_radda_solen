@@ -7,7 +7,7 @@ interface VenusState {
 }
 
 const STORAGE_KEY = "venus-puzzle-state"
-const GRID_SIZE = 4
+const GRID_SIZE = 2
 const EMPTY_TILE = -1
 const TOTAL_TILES = GRID_SIZE * GRID_SIZE
 
@@ -22,6 +22,7 @@ export function initVenusRoom() {
 	if (!container) return
 
 	timer = new Timer()
+
 	const saved = loadState()
 
 	if (saved) {
@@ -33,12 +34,15 @@ export function initVenusRoom() {
 	}
 
 	emptyTileIndex = tileIndices.indexOf(EMPTY_TILE)
+
 	initDom()
 
 	if (saved) resumeGame()
 }
 
 function initDom() {
+	if (!container) return
+
 	const puzzleElement = container!.querySelector(".venus-puzzle") as HTMLElement
 	const timerElement = container!.querySelector(
 		".venus-timer-display",
@@ -54,7 +58,8 @@ function initDom() {
 	for (let value = 0; value < TOTAL_TILES; value++) {
 		const isEmpty = value === TOTAL_TILES - 1
 		const el = document.createElement("button")
-		el.className = isEmpty ? "venus-tile venus-empty" : "venus-tile"
+		el.className = isEmpty ? "venus-tile venus-tile-empty" : "venus-tile"
+		el.setAttribute("tabindex", "-1") // Hantera fokus manuellt
 
 		if (!isEmpty) {
 			const row = Math.floor(value / GRID_SIZE)
@@ -100,9 +105,11 @@ function resumeGame() {
 
 function handleTileClick(tileValue: number) {
 	if (timer.getTime() === 0) return
-	const clickedIdx = tileIndices.indexOf(tileValue)
-	if (areAdjacent(clickedIdx, emptyTileIndex)) {
-		performMove(clickedIdx)
+
+	const clickedIndex = tileIndices.indexOf(tileValue)
+
+	if (areAdjacent(clickedIndex, emptyTileIndex)) {
+		performMove(clickedIndex)
 	}
 }
 
@@ -120,8 +127,8 @@ function handleKeyDown(ev: KeyboardEvent) {
 		target = emptyTileIndex + 1
 	else if (ev.key === "ArrowRight" && col > 0) target = emptyTileIndex - 1
 
+	ev.preventDefault()
 	if (target !== -1) {
-		ev.preventDefault()
 		performMove(target)
 	}
 }
@@ -159,20 +166,25 @@ function renderAllPositions() {
 }
 
 function areAdjacent(a: number, b: number) {
-	const rowA = Math.floor(a / GRID_SIZE),
-		colA = a % GRID_SIZE
-	const rowB = Math.floor(b / GRID_SIZE),
-		colB = b % GRID_SIZE
+	const rowA = Math.floor(a / GRID_SIZE)
+	const colA = a % GRID_SIZE
+
+	const rowB = Math.floor(b / GRID_SIZE)
+	const colB = b % GRID_SIZE
+
 	return Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1
 }
 
 function shufflePuzzle() {
 	let lastIdx = -1
-	for (let i = 0; i < 100; i++) {
+
+	for (let i = 0; i < GRID_SIZE * 100; i++) {
 		const moves = tileIndices
 			.map((_, idx) => idx)
 			.filter((idx) => areAdjacent(idx, emptyTileIndex) && idx !== lastIdx)
+
 		const move = moves[Math.floor(Math.random() * moves.length)]
+
 		lastIdx = emptyTileIndex
 		;[tileIndices[emptyTileIndex], tileIndices[move]] = [
 			tileIndices[move],
@@ -180,21 +192,27 @@ function shufflePuzzle() {
 		]
 		emptyTileIndex = move
 	}
+
 	renderAllPositions()
 }
 
 function isSolved() {
 	return tileIndices.every(
-		(v, i) => v === (i === TOTAL_TILES - 1 ? EMPTY_TILE : i),
+		(tileValue, tileIndex) =>
+			tileValue === (tileIndex === TOTAL_TILES - 1 ? EMPTY_TILE : tileIndex),
 	)
 }
 
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
+
 	const finalTime = container?.querySelector(".venus-final-time")
+	const winLayer = container?.querySelector(".venus-win-layer")
+
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-	container?.querySelector(".venus-win-layer")?.classList.remove("hidden")
+	winLayer?.classList.remove("hidden")
+
 	localStorage.removeItem(STORAGE_KEY)
 }
 

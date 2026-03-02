@@ -1,60 +1,29 @@
-#earth-room {
-	position: relative;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+.hidden {
+	/* Lägg i style.css */
+	display: none !important;
 }
 
 .earth-container {
+	position: relative;
 	color: oklch(100% 0 0);
-	position: relative;
-	background: oklch(20% 0 0);
 	padding: 2rem;
-	border-radius: 1rem;
 	overflow: hidden;
-}
 
-.earth-timer-display {
-	font-family: ui-monospace, monospace;
-	font-variant-numeric: tabular-nums;
-	font-size: 2rem;
-	margin-bottom: 1rem;
-}
+	display: flex;
+	flex-direction: column;
+	align-items: center;
 
-.earth-viewport {
-	position: relative;
-	/* width: 90vw; */
-	max-width: 30rem;
-	aspect-ratio: 1 / 1;
-	background: oklch(0% 0 0);
-	border-radius: 0.75rem;
-	padding: 0.5rem;
-}
-
-.earth-board {
-	display: grid;
-	grid-template-columns: repeat(var(--grid-size), 1fr);
-	gap: 0.5rem;
-}
-
-.earth-cell {
-	min-width: 4rem;
-	aspect-ratio: 1 / 1;
-	background: oklch(30% 0 0);
-	border: none;
-	border-radius: 0.25rem;
-	cursor: pointer;
-}
-
-.earth-cell[data-on="true"] {
-	background: oklch(100% 0 0);
-	box-shadow: 0 0 1rem oklch(100% 0 0);
+	background-color: oklch(20% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	padding-block: 2rem;
+	margin-block: 2rem;
+	border-radius: 1rem;
 }
 
 .earth-overlay {
 	position: absolute;
 	inset: 0;
-	background: oklch(0% 0 0 / 0.5);
+	background-color: oklch(0% 0 0 / 0.5);
 	backdrop-filter: blur(0.25rem);
 	display: flex;
 	flex-direction: column;
@@ -63,7 +32,54 @@
 	z-index: 10;
 }
 
-/* Lägg i style.css */
-.hidden {
-	display: none !important;
+.earth-timer-display {
+	font-family: monospace;
+	font-variant-numeric: tabular-nums;
+	font-size: 2rem;
+	margin-bottom: 1rem;
+	width: fit-content;
+	background-color: oklch(0% 0 0 / 0.5);
+	padding-inline: 1rem;
+	border-radius: 0.5rem;
+}
+
+.earth-viewport {
+	position: relative;
+	width: 90vw;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background-color: oklch(0% 0 0);
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+}
+
+.earth-board {
+	display: grid;
+	grid-template-columns: repeat(var(--grid-size), 1fr);
+	gap: 0.5rem;
+	touch-action: none;
+}
+
+.earth-cell {
+	aspect-ratio: 1 / 1;
+	background-color: oklch(30% 0 0);
+	border: none;
+	border-radius: 0.25rem;
+	cursor: pointer;
+
+	transition:
+		background-color 0.25s ease,
+		box-shadow 0.25s ease;
+	will-change: background-color, box-shadow;
+}
+
+.earth-cell:hover,
+.earth-cell:focus-visible {
+	outline: 0.125rem solid oklch(85% 0.18 90);
+	outline-offset: 0.25rem;
+}
+
+.earth-cell[data-on="true"] {
+	background-color: oklch(100% 0 0);
+	box-shadow: 0 0 1rem oklch(100% 0 0);
 }

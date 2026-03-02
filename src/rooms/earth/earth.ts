@@ -7,7 +7,7 @@ interface EarthState {
 }
 
 const STORAGE_KEY = "earth-puzzle-state"
-const GRID_SIZE = 5
+const GRID_SIZE = 2
 const TOTAL_CELLS = GRID_SIZE * GRID_SIZE
 
 let gridState: boolean[] = []
@@ -21,6 +21,7 @@ export function initEarthRoom() {
 	timer = new Timer()
 
 	const saved = loadState()
+
 	if (saved) {
 		gridState = saved.gridState
 		timer.load(saved.elapsedTime)
@@ -30,28 +31,26 @@ export function initEarthRoom() {
 
 	initDom()
 
-	if (saved) {
-		resumeGame()
-	}
+	if (saved) resumeGame()
 }
 
 function initDom() {
 	if (!container) return
 
-	container.style.setProperty("--grid-size", GRID_SIZE.toString())
+	const boardElement = container.querySelector(".earth-board") as HTMLElement
+	boardElement.style.setProperty("--grid-size", GRID_SIZE.toString())
 
-	const boardEl = container.querySelector(".earth-board") as HTMLElement
-	const timerEl = container.querySelector(".earth-timer-display") as HTMLElement
-	timerDisplay = new TimerDisplay(timer, timerEl)
+	const timerElement = container.querySelector(
+		".earth-timer-display",
+	) as HTMLElement
+	timerDisplay = new TimerDisplay(timer, timerElement)
 
 	gridState.forEach((_, i) => {
-		const btn = document.createElement("button")
-		btn.className = "earth-cell"
-		btn.addEventListener("click", () => handleCellClick(i))
-		boardEl.appendChild(btn)
+		const button = document.createElement("button")
+		button.className = "earth-cell"
+		button.addEventListener("click", () => handleCellClick(i))
+		boardElement.appendChild(button)
 	})
-
-	console.log(container)
 
 	// Lägg till event listeners
 	container
@@ -65,8 +64,6 @@ function initDom() {
 }
 
 function startNewGame() {
-	console.log("Starting new game")
-
 	container?.querySelector(".earth-start-layer")?.classList.add("hidden")
 	shufflePuzzle()
 	timer.reset()
@@ -95,27 +92,29 @@ function handleCellClick(index: number) {
 }
 
 function applyPattern(index: number) {
-	const row = Math.floor(index / GRID_SIZE)
-	const col = index % GRID_SIZE
+	const cellRow = Math.floor(index / GRID_SIZE)
+	const cellCol = index % GRID_SIZE
 
 	const coords = [
-		{ r: row, c: col },
-		{ r: row - 1, c: col },
-		{ r: row + 1, c: col },
-		{ r: row, c: col - 1 },
-		{ r: row, c: col + 1 },
+		{ row: cellRow, col: cellCol },
+		{ row: cellRow - 1, col: cellCol },
+		{ row: cellRow + 1, col: cellCol },
+		{ row: cellRow, col: cellCol - 1 },
+		{ row: cellRow, col: cellCol + 1 },
 	]
 
-	coords.forEach(({ r, c }) => {
-		if (r >= 0 && r < GRID_SIZE && c >= 0 && c < GRID_SIZE) {
-			const i = r * GRID_SIZE + c
-			gridState[i] = !gridState[i]
+	coords.forEach(({ row, col }) => {
+		if (row >= 0 && row < GRID_SIZE && col >= 0 && col < GRID_SIZE) {
+			const positionIndex = row * GRID_SIZE + col
+
+			gridState[positionIndex] = !gridState[positionIndex]
 		}
 	})
 }
 
 function updateBoardDom() {
 	const cells = container?.querySelectorAll(".earth-cell")
+
 	cells?.forEach((cell, i) => {
 		cell.setAttribute("data-on", gridState[i].toString())
 	})
