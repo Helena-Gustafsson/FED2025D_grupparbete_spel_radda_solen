@@ -1,4 +1,4 @@
-// mercury.ts
+import "./mercury.css"
 
 // ===== KONSTANTER =====
 const CORRECT_ANSWER = "135"

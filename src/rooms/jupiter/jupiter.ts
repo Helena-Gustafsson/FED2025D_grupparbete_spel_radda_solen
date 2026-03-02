@@ -129,11 +129,11 @@ export function initJupiterRoom(roomData?: any) {
 		ctx.fillRect(0, 380, 800, 20)
 
 		ctx.font = "40px Arial"
-		ctx.fillText("🧑‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
+		ctx.fillText("👩‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
 
-		ctx.fillStyle = "yellow"
-		ctx.font = "bold 24px Arial"
-		ctx.fillText(`⏱️ Tid: ${gameTime}s`, 20, 30)
+		// ctx.fillStyle = "yellow"
+		// ctx.font = "bold 24px Arial"
+		// ctx.fillText(`⏱️ Tid: ${gameTime}s`, 20, 30)
 	}
 
 	function updateTimerDisplay() {
@@ -220,15 +220,17 @@ export function initJupiterRoom(roomData?: any) {
 		const artifactsScreen = document.getElementById("jupiter-artifacts")!
 		artifactsScreen.classList.remove("hidden")
 
-		window.dispatchEvent(
-			new CustomEvent("room-complete", {
-				detail: {
-					id: roomData?.id || "jupiter",
-					score: gameTime,
-					artifactCollected: true,
-				},
-			}),
-		)
+		markJupiterRoomCompleted()
+
+		// window.dispatchEvent(
+		// 	new CustomEvent("room-complete", {
+		// 		detail: {
+		// 			id: roomData?.id || "jupiter",
+		// 			score: gameTime,
+		// 			artifactCollected: true,
+		// 		},
+		// 	}),
+		// )
 	}
 
 	function startGame() {
@@ -267,4 +269,9 @@ export function initJupiterRoom(roomData?: any) {
 			}
 		})
 	}
+}
+
+function markJupiterRoomCompleted() {
+	dispatchEvent(new Event("JUPITER_ROOM_COMPLETED"))
+	document.getElementById("jupiter-room")?.classList.add("hidden")
 }

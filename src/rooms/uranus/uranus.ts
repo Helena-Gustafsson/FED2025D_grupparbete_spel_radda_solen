@@ -281,15 +281,16 @@ export function initUranusRoom() {
 		// Visa knappen för att gå vidare
 		nextRoomButton.style.display = "inline-block"
 
+		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
+
 		// Skickar event när spelet är avklarat
-		window.dispatchEvent(
-			new CustomEvent("room-complete", {
-				detail: {
-					id: "1", // unikt id för rummet
-					//score: xxx, // vad ska score vara??
-					//artifactCollected: true, // spelet klart → artefakt hämtad
-				},
-			}),
-		)
+		console.log("Uranus room completed in", totalSeconds, "seconds")
+
+		// window.dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))
 	}
+}
+
+function markUranusRoomCompleted() {
+	dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))
+	document.getElementById("uranus-room")?.classList.add("hidden")
 }

@@ -161,7 +161,7 @@ export function initSaturnRoom() {
 
 		requestAnimationFrame(update)
 		document.addEventListener("keydown", moveShip)
-		document.addEventListener("keyup", shoot)
+		document.addEventListener("keydown", shoot)
 		document.addEventListener("keydown", (e) => {
 			if (gameOver && e.code === "Enter" && !victory) {
 				resetGame()
@@ -304,14 +304,15 @@ function update(time: number) {
 			victory ?
 				"Snyggt! Du träffade alla stenar och kan nu gå vidare till nästa planet!"
 			:	"Tiden tog slut!"
-		context.fillText(msg, board.width / 2, 60)
+		context.fillText(msg, board.width / 2, 60, board.width - 20)
 
 		if (!victory) {
 			context.font = "15px courier"
 			context.fillText(
 				'Tryck på knappen "Starta spelet" för att försöka igen',
 				board.width / 2,
-				90,
+				60,
+				board.width - 20,
 			)
 		}
 
@@ -322,6 +323,10 @@ function update(time: number) {
 			started = false
 			const startBtnEl = document.getElementById("saturn-start-btn")
 			if (startBtnEl) startBtnEl.removeAttribute("disabled")
+		}
+
+		if (victory) {
+			markSaturnRoomCompleted()
 		}
 	} else {
 		requestAnimationFrame(update)
@@ -415,3 +420,8 @@ function detectCollision(bullet: IBullet, rock: IRock) {
 
 // 	createRocks()
 // }
+
+function markSaturnRoomCompleted() {
+	dispatchEvent(new Event("SATURN_ROOM_COMPLETED"))
+	document.getElementById("saturn-room")?.classList.add("hidden")
+}

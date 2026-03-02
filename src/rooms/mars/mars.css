@@ -71,7 +71,7 @@
 }
 
 /* ===== PLAY BOARD (Snake-spelet) ===== */
-.play-board {
+.mars-play-board {
 	width: 100%;
 	height: 100%;
 	display: grid;
@@ -83,7 +83,7 @@
 }
 
 /* Mat-behållaren (Mars-loggan) */
-.play-board .food {
+.mars-play-board .food {
 	background-image: url("marslogo.svg"); /* Se till att namnet är exakt rätt nu! */
 	background-size: contain;
 	background-repeat: no-repeat;
@@ -99,7 +99,7 @@
 }
 
 /* Ormens huvud */
-.play-board .head {
+.mars-play-board .head {
 	background: var(--mars-green);
 	border-radius: 4px 4px 2px 2px;
 	outline: 1px solid #085f08(0, 0, 0, 0.5);
@@ -109,7 +109,7 @@
 }
 
 /* Ormens kropp */
-.play-board .body {
+.mars-play-board .body {
 	background: repeating-linear-gradient(
 		90deg,
 		var(--mars-green),

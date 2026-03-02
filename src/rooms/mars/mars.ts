@@ -162,11 +162,12 @@ export function initMarsRoom(roomData: RoomData): void {
 				finalScore.textContent = score.toString()
 				finalTime.textContent = time.toString()
 
-				window.dispatchEvent(
-					new CustomEvent("room-complete", {
-						detail: { id: roomData.id, score: score, artifactCollected: true },
-					}),
-				)
+				markMarsRoomCompleted()
+				// window.dispatchEvent(
+				// 	new CustomEvent("room-complete", {
+				// 		detail: { id: roomData.id, score: score, artifactCollected: true },
+				// 	}),
+				// )
 			})
 	}
 
@@ -183,7 +184,7 @@ export function initMarsRoom(roomData: RoomData): void {
 			score++
 			scoreElement.textContent = score.toString()
 
-			if (score >= 20) {
+			if (score >= 2) {
 				winGame()
 				return
 			}
@@ -277,3 +278,8 @@ export function initMarsRoom(roomData: RoomData): void {
 }
 
 //function initDom():void {'
+
+function markMarsRoomCompleted() {
+	dispatchEvent(new Event("MARS_ROOM_COMPLETED"))
+	document.getElementById("mars-room")?.classList.add("hidden")
+}
