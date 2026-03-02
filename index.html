@@ -9,6 +9,11 @@
 		<link
 			href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fira+Code:wght@300..700&family=Lilita+One&family=Oi&family=Orbitron:wght@400..900&display=swap"
 			rel="stylesheet" />
+		<style>
+			body {
+				visibility: hidden;
+			}
+		</style>
 	</head>
 	<body>
 		<!-- ========================================== -->
@@ -49,6 +54,24 @@
 			<!--          START + LOGIN        -->
 			<!-- ============================= -->
 			<section id="start">
+				<div id="login-overlay">
+					<div class="login-card">
+						<h2>Rädda Solen</h2>
+						<p class="login-subtitle">Ange ditt namn för att börja</p>
+						<form id="login-form" novalidate>
+							<label for="player-name">Ditt namn</label>
+							<input
+								type="text"
+								id="player-name"
+								placeholder="Skriv ditt namn..."
+								autocomplete="off"
+								maxlength="30" />
+							<p class="error-msg" id="name-error"></p>
+							<button type="submit">Börja äventyret →</button>
+						</form>
+					</div>
+				</div>
+
 				<!-- <p>
 					Det galaktiska rådet har upptäckt ett hot mot solen och behöver nu din
 					hjälp för att rädda solsystemet. Du kommer att få resa till olika

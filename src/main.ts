@@ -10,6 +10,37 @@ import { initMarsRoom } from "./rooms/mars/mars"
 import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 
+document.body.style.visibility = "visible"
+
+const overlay = document.getElementById("login-overlay") as HTMLElement
+const form = document.getElementById("login-form") as HTMLFormElement
+const nameInput = document.getElementById("player-name") as HTMLInputElement
+const nameError = document.getElementById("name-error") as HTMLElement
+
+nameInput.focus()
+
+form.addEventListener("submit", (e) => {
+	e.preventDefault()
+	const name = nameInput.value.trim()
+
+	if (!name) {
+		nameInput.classList.add("error")
+		nameError.textContent = "⚠ Du måste ange ett namn."
+		nameInput.addEventListener(
+			"input",
+			() => {
+				nameInput.classList.remove("error")
+				nameError.textContent = ""
+			},
+			{ once: true },
+		)
+		return
+	}
+
+	localStorage.setItem("playerName", name)
+	overlay.classList.add("hidden")
+})
+
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
 const roomMap: Record<string, InitRoomFunction> = {
@@ -31,26 +62,25 @@ import roomsData from "./rooms.json"
 
 let currentRoomIndex = 1 // visa neptune, else if current room index = 1, visa uranus, etc
 
-const gameState =
-	{ totalScore: 0, artifacts: [] } /
-	/*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
+const gameState = { totalScore: 0, artifacts: [] }
+/*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
 	const sections = document.querySelectorAll("main section")
 	sections.forEach((section) => {
 		;(section as HTMLElement).style.display = "none"
 	})
 }*/
 
-	function initAllRooms() {
-		console.log(roomsData)
+function initAllRooms() {
+	console.log(roomsData)
 
-		roomsData.rooms.forEach((room: any) => {
-			const initFunction = roomMap[room.planet]
-			if (!initFunction) {
-				return
-			}
-			initFunction(room)
-		})
-	}
+	roomsData.rooms.forEach((room: any) => {
+		const initFunction = roomMap[room.planet]
+		if (!initFunction) {
+			return
+		}
+		initFunction(room)
+	})
+}
 
 initAllRooms()
 
