@@ -1,21 +1,79 @@
 // ========================= //
-//          IMPORT           //
+//       IMPORT/EXPORT       //
 // ========================= //
 
 import "./uranus.css"
 import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
+
+//Init Fuction
 export function initUranusRoom() {
 	// export för att starta rummet från main.ts
 
 	// ========================= //
-	// GET HTML DIV FOR GAME //
+	// INITIERA URANUS-RUMMET //
 	// ========================= //
 
-	const gameBoard = document.getElementById("game-board") // Hämtar elementet med id "game-board" där korten ska läggas
+	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
 		return
 	} // Om elementet inte hittas, avbryt funktionen för att undvika fel
+
+	const uranusTimer = document.getElementById("uranusTimer") as HTMLSpanElement
+	const uranusStartButton = document.getElementById(
+		"uranusStartButton",
+	) as HTMLButtonElement
+	const nextRoomButton = document.getElementById(
+		"nextRoomButton",
+	) as HTMLButtonElement
+
+	// ========================= //
+	//         ROOM TIMER        //
+	// ========================= //
+
+	// Variabler för att hålla koll på tiden
+	let timerInterval: number | null = null // id för setInterval (null = ingen timer igång)
+	let totalSeconds = 0 // räknar totala sekunder sedan spelet startade
+
+	// Funktion som uppdaterar timern varje sekund
+	function updateTimer() {
+		totalSeconds++ // öka tiden med 1 sekund
+
+		const minutes = Math.floor(totalSeconds / 60) // räkna ut minuter
+		const seconds = totalSeconds % 60 // räkna ut sekunder (0–59)
+
+		// Uppdatera texten i timern, t.ex. 1:07
+		uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
+	}
+
+	// Start-knappen startar timern
+	uranusStartButton.addEventListener("click", () => {
+		// Starta bara timern om den inte redan är igång
+		if (timerInterval !== null) return
+
+		// Starta timern (kör updateTimer varje sekund)
+		timerInterval = setInterval(updateTimer, ONE_SECOND)
+
+		// Göm startknappen när spelet har börjat
+		uranusStartButton.style.display = "none"
+	})
+
+	// Starta spelet även med Enter-tangenten
+	uranusStartButton.addEventListener("keydown", (event) => {
+		// Kontrollera att det är Enter som trycks
+		const enterPressed = event.key === "Enter"
+		if (!enterPressed) return
+
+		// Kontrollera att timern inte redan är igång
+		const timerIsRunning = timerInterval !== null
+		if (timerIsRunning) return
+
+		// Starta timern
+		timerInterval = setInterval(updateTimer, ONE_SECOND)
+
+		// Göm startknappen när spelet har börjat
+		uranusStartButton.style.display = "none"
+	})
 
 	// ========================= //
 	//        CREATE CARDS       //
@@ -60,19 +118,20 @@ export function initUranusRoom() {
 		flippedCards.push(card) // lägg till kortet i arrayen
 
 		if (flippedCards.length === 2) {
+			lockCards = true //LÅS DIREKT när två kort är vända
 			checkMatch() // två kort vända → jämför dem
 		}
 	}
 
 	// Jämför de två vända korten
 	function checkMatch() {
-		lockCards = true // lås spelet under jämförelsen
-
 		const [card1, card2] = flippedCards // hämtar de två vända korten (index 0 och 1)
 
 		const isMatch = card1.dataset.planet === card2.dataset.planet // true om båda korten tillhör samma planet
 
 		if (isMatch) {
+			card1.classList.add("matched") // låser kort 1 så det inte kan vändas igen
+			card2.classList.add("matched") // låser kort 2 så det inte kan vändas igen
 			resetFlippedCards() // match → behåll korten uppvända
 		} else {
 			setTimeout(noMatch, ONE_SECOND, card1, card2) // ingen match → vänd tillbaka efter 1 sekund
@@ -90,20 +149,24 @@ export function initUranusRoom() {
 	function resetFlippedCards() {
 		flippedCards = [] // redo för nästa två kort
 		lockCards = false // spelet öppet igen
+
+		// Kontrollera om alla kort är matchade
+		if (
+			document.querySelectorAll(".card.matched").length ===
+			duplicatedCards.length
+		) {
+			completedRoom() // spelet är avklarat → skicka eventet
+		}
 	}
 
-	// =============================== //
-	// CREATE ALL 16 CARDS WITH LOOP   //
-	//  ============================== //
+	// =================================== //
+	//   CREATE CARD LOOP AND ELEMENTS  //
+	// =================================== //
 
 	for (let i = 0; i < duplicatedCards.length; i++) {
 		// Loopar 16 gånger - hela längden av arrayen duplicatedCards
 
 		const planet = duplicatedCards[i] // Hämtar planet-objektet för detta kort genom indexet i arrayen
-
-		// ========================= //
-		//       CREATE ELEMENTS     //
-		// ========================= //
 
 		const card = document.createElement("div") // Skapar kortets ytter-container för korten som ska innehålla både framsidan och baksidan
 		card.classList.add("card") // Lägger till klassen "card"
@@ -120,15 +183,16 @@ export function initUranusRoom() {
 		const cardBack = document.createElement("div") // Skapar en container för baksidan av kortet
 		cardBack.classList.add("card-back") // Lägger till klassen "card-back"
 
-		// ========================= //
-		//   ADD FLIP FUNCTIONALITY  //
-		// ========================= //
+		// ================================ //
+		//   ADD FUNCTIONALITY CLICK & KEY  //
+		// ================================ //
 
 		let flippedCard = false // Variabel för att hålla koll på om kortet är vänt upp eller ner
 		// false = baksidan syns (grundläge)
 
 		function flipCard() {
 			// Funktion som vänder kortet
+			if (lockCards) return // stoppa visuell flip när spelet är låst
 
 			if (flippedCard === false) {
 				flippedCard = true // Om kortet är ovänt → gör det vänt
@@ -139,18 +203,11 @@ export function initUranusRoom() {
 			card.classList.toggle("flipped")
 			// Lägger till eller tar bort klassen "flipped" på kortet, nvänds av CSS för att rotera kortet
 		}
-		// ========================= //
-		//      ADD CLICK EVENTS     //
-		// ========================= //
 
 		card.addEventListener("click", function () {
 			flipCard() // vänder kortet visuellt
 			handleCardFlip(card) // skickar kortet till memory-logiken
 		})
-
-		// ============================= //
-		//   ADD KEYBOARD FUNCTIONALITY  //
-		// ============================= //
 
 		// Tangentbord: Enter och Space vänder kortet
 		card.addEventListener("keydown", function (event) {
@@ -191,9 +248,9 @@ export function initUranusRoom() {
 			}
 		})
 
-		// ============================= //
-		//         ADD SVG IMAGES        //
-		// ============================= //
+		// ================================//
+		//    ADD SVG IMAGES - (CARDS)     //
+		// =============================== //
 
 		const frontImg = document.createElement("img") // Skapar img-element för framsidan
 		frontImg.src = planet.svg // Sätter SVG-bilden från importen
@@ -205,25 +262,34 @@ export function initUranusRoom() {
 		backImg.alt = memoryBack.alt // Sätter alt-texten för baksidan
 		cardBack.appendChild(backImg) // Lägger bilden i baksidan
 
-		// ============================= //
-		// BUILD STRUCTURE _ APPENDCHILD //
-		// ============================= //
-
 		cardRotate.appendChild(cardFront) // Lägger framsidan i rotate-containern
 		cardRotate.appendChild(cardBack) // Lägger baksidan i rotate-containern
 		card.appendChild(cardRotate) // Lägger rotate-containern i kortet
 		gameBoard.appendChild(card) // Lägger kortet i game-board (griden)
 	}
 
-	//    ATT JOBBA PÅ //
+	// ========================= //
+	//     ROOM COMPLETE EVENT   //
+	// ========================= //
 
-	//window.dispatchEvent(
-	//new CustomEvent("room-complete", {
-	//detail: {
-	//id: roomData.id,
-	//score: finalScore,
-	//artifactCollected: true,
-	//},
-	//}),
-	//)
+	function completedRoom() {
+		// Stoppa timern när spelet är klart
+		if (timerInterval !== null) {
+			clearInterval(timerInterval)
+		}
+
+		// Visa knappen för att gå vidare
+		nextRoomButton.style.display = "inline-block"
+
+		// Skickar event när spelet är avklarat
+		window.dispatchEvent(
+			new CustomEvent("room-complete", {
+				detail: {
+					id: "1", // unikt id för rummet
+					//score: xxx, // vad ska score vara??
+					//artifactCollected: true, // spelet klart → artefakt hämtad
+				},
+			}),
+		)
+	}
 }

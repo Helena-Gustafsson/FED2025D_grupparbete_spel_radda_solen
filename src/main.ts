@@ -1,13 +1,45 @@
+import "modern-normalize/modern-normalize.css"
 import "./style.css"
 
 //import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
-import { showJupiterRoom } from "./rooms/jupiter/jupiter"
-//import {  } from "./rooms/mars/mars"
-//import { initEarthRoom } from "./rooms/earth/earth"
-import { initVenus } from "./rooms/venus/venus"
-import { initMercuryRoom } from "./rooms/mercury/mercury"
+import { initJupiterRoom } from "./rooms/jupiter/jupiter"
+// import { initMarsRoom } from "./rooms/mars/mars"
+import { initEarthRoom } from "./rooms/earth/earth"
+import { initVenusRoom } from "./rooms/venus/venus"
+// import { initMercuryRoom } from "./rooms/mercury/mercury"
+
+document.body.style.visibility = "visible"
+
+const overlay = document.getElementById("login-overlay") as HTMLElement
+const form = document.getElementById("login-form") as HTMLFormElement
+const nameInput = document.getElementById("player-name") as HTMLInputElement
+const nameError = document.getElementById("name-error") as HTMLElement
+
+nameInput.focus()
+
+form.addEventListener("submit", (e) => {
+	e.preventDefault()
+	const name = nameInput.value.trim()
+
+	if (!name) {
+		nameInput.classList.add("error")
+		nameError.textContent = "⚠ Du måste ange ett namn."
+		nameInput.addEventListener(
+			"input",
+			() => {
+				nameInput.classList.remove("error")
+				nameError.textContent = ""
+			},
+			{ once: true },
+		)
+		return
+	}
+
+	localStorage.setItem("playerName", name)
+	overlay.classList.add("hidden")
+})
 
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
@@ -16,11 +48,11 @@ const roomMap: Record<string, InitRoomFunction> = {
 	//Neptune: initNeptuneRoom,
 	Uranus: initUranusRoom,
 	Saturnus: initSaturnRoom,
-	Venus: initVenus,
-	Jupiter: showJupiterRoom,
-	//Mars: initMarsRoom,
-	//Earth: initEarthRoom,
-	Merkurius: initMercuryRoom,
+	Venus: initVenusRoom,
+	Jupiter: initJupiterRoom,
+	// Mars: initMarsRoom,
+	Jorden: initEarthRoom,
+	//Merkurius: initMercuryRoom,
 }
 
 //const roomsUrl = `${import.meta.env.BASE_URL}rooms.json`
@@ -31,7 +63,6 @@ import roomsData from "./rooms.json"
 let currentRoomIndex = 1 // visa neptune, else if current room index = 1, visa uranus, etc
 
 const gameState = { totalScore: 0, artifacts: [] }
-
 /*function hideAllRooms() { // ersätt med css för att gömma alla rum, så slipper vi göra det i js varje gång
 	const sections = document.querySelectorAll("main section")
 	sections.forEach((section) => {
@@ -45,7 +76,6 @@ function initAllRooms() {
 	roomsData.rooms.forEach((room: any) => {
 		const initFunction = roomMap[room.planet]
 		if (!initFunction) {
-			console.error("Saknar init-funktion för", room.planet)
 			return
 		}
 		initFunction(room)
@@ -97,6 +127,14 @@ document.body.appendChild(debugBar)
 
 const debugButtons: { label: string; onClick: () => void }[] = []
 
+debugButtons.push({
+	label: "Töm localStorage",
+	onClick: () => {
+		localStorage.clear()
+		location.reload()
+	},
+})
+
 document.querySelectorAll("main section").forEach((section) => {
 	console.log(section.id)
 
@@ -104,9 +142,9 @@ document.querySelectorAll("main section").forEach((section) => {
 		label: `Visa ${section.id}`,
 		onClick: () => {
 			document.querySelectorAll("main section").forEach((s) => {
-				;(s as HTMLElement).style.display = "none"
+				;(s as HTMLElement).classList.add("hidden")
 			})
-			;(section as HTMLElement).style.display = "block"
+			;(section as HTMLElement).classList.remove("hidden")
 		},
 	})
 })

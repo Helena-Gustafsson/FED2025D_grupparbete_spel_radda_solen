@@ -1,0 +1,116 @@
+.hidden {
+	/* Lägg i style.css */
+	display: none !important;
+}
+
+.venus-container {
+	position: relative;
+	color: oklch(100% 0 0);
+	padding: 2rem;
+	overflow: hidden;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	background: oklch(20% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	padding-block: 2rem;
+	margin-block: 2rem;
+	border-radius: 1rem;
+}
+
+.venus-overlay {
+	position: absolute;
+	inset: 0;
+	background: oklch(0% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	z-index: 10;
+}
+
+.venus-timer-display {
+	font-family: monospace;
+	font-variant-numeric: tabular-nums;
+	font-size: 2rem;
+	margin-bottom: 1rem;
+	width: fit-content;
+	background-color: oklch(0% 0 0 / 0.5);
+	padding-inline: 1rem;
+	border-radius: 0.5rem;
+}
+
+.venus-viewport {
+	position: relative;
+	width: 90vw;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background: oklch(0% 0 0);
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+}
+
+.venus-puzzle {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	touch-action: none;
+}
+
+.venus-puzzle:focus-visible {
+	outline: 0.125rem solid oklch(85% 0.18 90);
+	outline-offset: 0.25rem;
+}
+
+.venus-puzzle::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: url("./venus.webp") center/cover;
+	opacity: 0.25;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.venus-tile {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: var(--tile-size);
+	aspect-ratio: 1 / 1;
+	padding: 0.25rem;
+	box-sizing: border-box;
+
+	background-image: url("./venus.webp");
+	background-size: calc(var(--grid-size) * 100%);
+	background-position: var(--tile-x) var(--tile-y);
+	background-clip: content-box;
+
+	border: none;
+	border-radius: 0.25rem;
+	background-color: transparent;
+	z-index: 2;
+
+	transform: translate(var(--offset-x), var(--offset-y));
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+	will-change: transform;
+	cursor: pointer;
+}
+
+.venus-tile:hover {
+	/* filter: brightness(1.2); */
+	z-index: 3;
+	box-shadow: inset 0 0 0 0.125rem oklch(85% 0.18 90);
+}
+
+.venus-tile:focus-visible {
+	outline: none;
+}
+
+.venus-tile-empty {
+	opacity: 0;
+	pointer-events: none;
+}
