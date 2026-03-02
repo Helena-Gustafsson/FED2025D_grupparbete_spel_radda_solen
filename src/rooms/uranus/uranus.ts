@@ -249,8 +249,16 @@ export function initUranusRoom() {
 			clearInterval(timerInterval)
 		}
 
+		function handleNextRoomKey(event: KeyboardEvent) {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault()
+				markUranusRoomCompleted()
+			}
+		}
 		nextRoomButton.classList.remove("hidden")
+		nextRoomButton.focus()
 		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
+		nextRoomButton.addEventListener("keydown", handleNextRoomKey)
 
 		// Skickar event när spelet är avklarat
 		console.log("Uranus room completed in", totalSeconds, "seconds")
