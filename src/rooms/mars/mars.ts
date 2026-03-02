@@ -275,3 +275,5 @@ export function initMarsRoom(roomData: RoomData): void {
 
 	document.addEventListener("keydown", changeDirection)
 }
+
+//function initDom():void {'

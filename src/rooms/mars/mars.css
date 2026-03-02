@@ -19,6 +19,7 @@
 	align-items: center;
 	padding: 20px;
 	color: white;
+	z-index: 0;
 }
 
 /* ===== INTRO ===== */

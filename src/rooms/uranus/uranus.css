@@ -1,26 +1,40 @@
+#info-uranus {
+	display: flex;
+	width: fit-content;
+	margin-inline: auto;
+}
+
+#info-uranus img {
+	border-radius: 50%;
+	box-shadow: 0 0 50px 25px rgba(120, 200, 255, 0.35);
+	width: 40rem; /* skalar bilden */
+	height: auto; /* behåller proportionerna */
+	display: block;
+}
+
 .uranus {
 	/* Grundläggande styling med flex för Uranus-rummet */
 	display: flex;
 	flex-direction: column;
-	align-items: center; /* Centrerar horisontellt */
-	justify-content: center; /* Centrerar vertikalt */
 	background-color: rgb(15, 166, 204);
 	border: solid 5px rgb(15, 166, 204);
+	width: fit-content;
+	margin-inline: auto;
 
 	/* Grid-container för memoryspelet */
 	#game-board {
 		display: grid;
 		grid-template-columns: repeat(
 			4,
-			200px
+			1fr
 		); /* 4 kolumner, varje kort är 200px brett */
 		gap: 5px;
 	}
 
 	/* Korten */
 	.card {
-		width: 200px;
-		height: 200px;
+		min-width: 10rem;
+		min-height: 10rem;
 		position: relative; /* behövs för att framsidan/baksidan av korten ska kunna ligga ovanpå varandra */
 	}
 
@@ -74,6 +88,10 @@
 	.card.flipped .card-rotate {
 		transform: rotateY(180deg);
 		/* Framsidan syns genom att vänds upp 180 grader och baksidan göms genom att vändas ner 180 grader */
+	}
+
+	.card.matched {
+		pointer-events: none; /* gör kortet oklickbart efter match */
 	}
 
 	.card:focus {
