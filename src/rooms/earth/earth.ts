@@ -120,6 +120,18 @@ function updateBoardDom() {
 	})
 }
 
+function shufflePuzzle() {
+	for (let i = 0; i < 15; i++) {
+		applyPattern(Math.floor(Math.random() * TOTAL_CELLS))
+	}
+	if (isSolved()) shufflePuzzle()
+	updateBoardDom()
+}
+
+function isSolved() {
+	return gridState.every((on) => !on)
+}
+
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
@@ -131,18 +143,6 @@ function handleWin() {
 	winLayer?.classList.remove("hidden")
 
 	localStorage.removeItem(STORAGE_KEY)
-}
-
-function shufflePuzzle() {
-	for (let i = 0; i < 15; i++) {
-		applyPattern(Math.floor(Math.random() * TOTAL_CELLS))
-	}
-	if (isSolved()) shufflePuzzle()
-	updateBoardDom()
-}
-
-function isSolved() {
-	return gridState.every((on) => !on)
 }
 
 function saveState() {

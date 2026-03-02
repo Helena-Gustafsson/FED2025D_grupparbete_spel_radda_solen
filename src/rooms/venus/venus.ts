@@ -148,6 +148,10 @@ function performMove(targetIdx: number) {
 	if (isSolved()) handleWin()
 }
 
+function renderAllPositions() {
+	tileIndices.forEach((_, i) => updateElementPosition(i))
+}
+
 function updateElementPosition(index: number) {
 	const val = tileIndices[index]
 	const el =
@@ -159,10 +163,6 @@ function updateElementPosition(index: number) {
 			`${Math.floor(index / GRID_SIZE) * 100}%`,
 		)
 	}
-}
-
-function renderAllPositions() {
-	tileIndices.forEach((_, i) => updateElementPosition(i))
 }
 
 function areAdjacent(a: number, b: number) {
