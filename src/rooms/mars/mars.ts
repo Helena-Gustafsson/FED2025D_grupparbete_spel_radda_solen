@@ -53,7 +53,7 @@ export function initMarsRoom(roomData: RoomData): void {
 
 	title.textContent = roomData.title || "Mars"
 	description.textContent =
-		roomData.description || "Klara spelet för att samla artefakten."
+		roomData.description || "Klara spelet för att få artefakten."
 
 	gameContainer.style.display = "none"
 	result.style.display = "none"
@@ -112,7 +112,7 @@ export function initMarsRoom(roomData: RoomData): void {
 
 		let countdown = 3
 		overlay.innerHTML = `<div class="retry-content">
-            <p>Attans, du väggade!</p>
+            <p>Attans, du krockade med väggen...</p>
             <p>Testa igen om: <strong>${countdown}</strong> sekunder</p>
         </div>`
 
@@ -120,7 +120,7 @@ export function initMarsRoom(roomData: RoomData): void {
 			countdown--
 			if (countdown > 0) {
 				overlay!.innerHTML = `<div class="retry-content">
-                    <p>Attans, du väggade!</p>
+                    <p>Attans, du krockade med väggen...</p>
                     <p>Testa igen om: <strong>${countdown}</strong> sekunder</p>
                 </div>`
 			} else {
@@ -146,7 +146,7 @@ export function initMarsRoom(roomData: RoomData): void {
 		winOverlay.innerHTML = `
         <div class="win-content">
             <h2>Snyggt jobbat!</h2>
-            <p>Du klarade utmaningen och samlade ihop <strong>${score}</strong> marsbars.</p>
+            <p>Du klarade utmaningen och får nu <strong>${score}</strong> marsbars.</p>
             <button id="mars-win-next-btn">Gå vidare till nästa spel</button>
         </div>`
 
@@ -173,8 +173,10 @@ export function initMarsRoom(roomData: RoomData): void {
 	function initGame() {
 		if (gameOver) return endGame()
 
+		// 1. Ritar maten (Energikapseln)
 		let html = `<div class="food" style="grid-area:${foodY}/${foodX}"></div>`
 
+		// 2. Kontrollera om drönaren samlar energi
 		if (snakeX === foodX && snakeY === foodY) {
 			updateFoodPosition()
 			snakeBody.push([foodX, foodY])
@@ -187,19 +189,24 @@ export function initMarsRoom(roomData: RoomData): void {
 			}
 		}
 
+		// 3. Uppdatera position
 		snakeX += velocityX
 		snakeY += velocityY
 
+		// Flytta drönarens kroppsdelar
 		for (let i = snakeBody.length - 1; i > 0; i--) {
 			snakeBody[i] = [...snakeBody[i - 1]]
 		}
 		snakeBody[0] = [snakeX, snakeY]
 
+		// 4. Kontrollera kollision med stationens väggar
 		if (snakeX <= 0 || snakeX > 30 || snakeY <= 0 || snakeY > 30) {
 			gameOver = true
 		}
 
+		// 5. RENDERA DRÖNAREN OCH SKAPA RYGGLINJEN
 		for (let i = 0; i < snakeBody.length; i++) {
+			// Kolla själv-kollision
 			if (
 				i !== 0 &&
 				snakeBody[0][1] === snakeBody[i][1] &&
@@ -207,11 +214,28 @@ export function initMarsRoom(roomData: RoomData): void {
 			) {
 				gameOver = true
 			}
-			html += `<div class="${i === 0 ? "head" : "body"}" style="grid-area:${snakeBody[i][1]}/${snakeBody[i][0]}"></div>`
+
+			let extraClass = ""
+			// Rygglinje-logik: Titta på segmentet framför (närmare huvudet)
+			if (i > 0) {
+				const current = snakeBody[i]
+				const prev = snakeBody[i - 1]
+
+				if (prev[0] > current[0]) extraClass = "connect-right"
+				else if (prev[0] < current[0]) extraClass = "connect-left"
+				else if (prev[1] > current[1])
+					extraClass = "connect-bottom" //
+				else if (prev[1] < current[1]) extraClass = "connect-top"
+			}
+
+			// Huvud = head, Kropp = body + riktning för ryggraden
+			const typeClass = i === 0 ? "head" : `body ${extraClass}`
+			html += `<div class="${typeClass}" style="grid-area:${snakeBody[i][1]}/${snakeBody[i][0]}"></div>`
 		}
+
+		// 6. Uppdatera spelplanen
 		playBoard.innerHTML = html
 	}
-
 	function startGame() {
 		resetGameState()
 		intervalId = window.setInterval(initGame, 150)
