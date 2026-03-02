@@ -2,15 +2,15 @@
   <defs>
     <!-- Warm golden base -->
     <radialGradient id="venus_base" cx="40%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#ffe7b8"/>
-      <stop offset="55%" stop-color="#e6a85c"/>
-      <stop offset="100%" stop-color="#a86a2f"/>
+      <stop offset="0%" stop-color="#ffe9b8"/>
+      <stop offset="55%" stop-color="#e6aa5c"/>
+      <stop offset="100%" stop-color="#a54c29"/>
     </radialGradient>
 
     <!-- Strong highlight -->
     <radialGradient id="venus_highlight" cx="28%" cy="22%" r="50%">
-      <stop offset="0%" stop-color="rgba(255,255,255,0.75)"/>
-      <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="0%" stop-color="rgba(238, 227, 227, 0.75)"/>
+      <stop offset="100%" stop-color="rgba(39, 1, 1, 0)"/>
     </radialGradient>
 
     <!-- Deep shadow -->
@@ -55,7 +55,7 @@
   <!-- Text (placed near bottom with air) -->
   <text x="300" y="540" text-anchor="middle"
         font-family="Arial, Helvetica, sans-serif"
-        font-size="64" font-weight="700" fill="#111">
+        font-size="90" font-weight="700" fill="#111">
     Venus
   </text>
 </svg>

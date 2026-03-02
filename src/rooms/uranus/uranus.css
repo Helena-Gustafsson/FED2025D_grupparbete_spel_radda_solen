@@ -1,9 +1,21 @@
+#info-uranus {
+	display: flex;
+	width: fit-content;
+	margin-inline: auto;
+}
+
+#info-uranus img {
+	border-radius: 50%;
+	box-shadow: 0 0 50px 25px rgba(120, 200, 255, 0.35);
+	width: 40rem; /* skalar bilden */
+	height: auto; /* behåller proportionerna */
+	display: block;
+}
+
 .uranus {
 	/* Grundläggande styling med flex för Uranus-rummet */
 	display: flex;
 	flex-direction: column;
-	align-items: center; /* Centrerar horisontellt */
-	justify-content: center; /* Centrerar vertikalt */
 	background-color: rgb(15, 166, 204);
 	border: solid 5px rgb(15, 166, 204);
 	width: fit-content;
@@ -21,8 +33,8 @@
 
 	/* Korten */
 	.card {
-		min-width: 8rem;
-		min-height: 8rem;
+		min-width: 10rem;
+		min-height: 10rem;
 		position: relative; /* behövs för att framsidan/baksidan av korten ska kunna ligga ovanpå varandra */
 	}
 

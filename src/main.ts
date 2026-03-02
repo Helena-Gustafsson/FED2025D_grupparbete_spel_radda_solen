@@ -5,10 +5,10 @@ import "./style.css"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
-import { initMarsRoom } from "./rooms/mars/mars"
-//import { initEarthRoom } from "./rooms/earth/earth"
+// import { initMarsRoom } from "./rooms/mars/mars"
+import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
-import { initMercuryRoom } from "./rooms/mercury/mercury"
+// import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 document.body.style.visibility = "visible"
 
@@ -50,8 +50,8 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Saturnus: initSaturnRoom,
 	Venus: initVenusRoom,
 	Jupiter: initJupiterRoom,
-	Mars: initMarsRoom,
-	//Earth: initEarthRoom,
+	// Mars: initMarsRoom,
+	Jorden: initEarthRoom,
 	//Merkurius: initMercuryRoom,
 }
 
@@ -127,6 +127,14 @@ document.body.appendChild(debugBar)
 
 const debugButtons: { label: string; onClick: () => void }[] = []
 
+debugButtons.push({
+	label: "Töm localStorage",
+	onClick: () => {
+		localStorage.clear()
+		location.reload()
+	},
+})
+
 document.querySelectorAll("main section").forEach((section) => {
 	console.log(section.id)
 
@@ -134,9 +142,9 @@ document.querySelectorAll("main section").forEach((section) => {
 		label: `Visa ${section.id}`,
 		onClick: () => {
 			document.querySelectorAll("main section").forEach((s) => {
-				;(s as HTMLElement).style.display = "none"
+				;(s as HTMLElement).classList.add("hidden")
 			})
-			;(section as HTMLElement).style.display = "block"
+			;(section as HTMLElement).classList.remove("hidden")
 		},
 	})
 })

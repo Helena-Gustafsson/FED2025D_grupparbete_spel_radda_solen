@@ -121,14 +121,28 @@
 			<!--     SPELINFO URANUS     -->
 			<!-- ======================= -->
 
-			<section id="info-uranus"></section>
+			<section id="info-uranus">
+				<img
+					src="public/assets/images/Uranus-img.png"
+					alt="Background picture of the planet Uranus"
+					width="515"
+					height="515"
+					loading="lazy" />
+			</section>
 
 			<!-- ========================= -->
 			<!--      RUM 1 – URANUS       -->
 			<!-- ========================= -->
 
 			<section id="uranus-room" class="uranus">
+				<div class="uranus-controls">
+					<span id="uranusTimer">0:00</span>
+					<button id="uranusStartButton">Starta spel</button>
+				</div>
 				<div id="game-board"></div>
+				<div>
+					<button id="nextRoomButton" style="display: none">Gå vidare</button>
+				</div>
 			</section>
 
 			<!-- ========================= -->
@@ -201,12 +215,52 @@
 			<!-- ========================= -->
 			<!--      FAKTASIDA – JORDEN   -->
 			<!-- ========================= -->
-			<section id="earth"></section>
+			<section id="earth-room">
+				<div class="earth-container">
+					<div class="earth-overlay earth-start-layer">
+						<h2>Jorden</h2>
+						<p>Släck alla rutor</p>
+						<button class="earth-btn earth-start-trigger">Starta</button>
+					</div>
+
+					<div class="earth-overlay earth-win-layer hidden">
+						<h2>Jorden klar</h2>
+						<p>Tid: <span class="earth-final-time">0</span>s</p>
+						<button class="earth-btn earth-next-planet">Nästa planet</button>
+					</div>
+
+					<div class="earth-timer-display">0:00</div>
+
+					<div class="earth-viewport">
+						<div class="earth-board"></div>
+					</div>
+				</div>
+			</section>
 
 			<!-- ========================= -->
 			<!--      RUM 5 – VENUS        -->
 			<!-- ========================= -->
-			<section id="venus"></section>
+			<section id="venus-room">
+				<div class="venus-container">
+					<div class="venus-overlay venus-start-layer">
+						<h2>Venus</h2>
+						<p>Ordna brickorna i rätt ordning</p>
+						<button class="venus-btn venus-start-trigger">Starta</button>
+					</div>
+
+					<div class="venus-overlay venus-win-layer hidden">
+						<h2>Venus klar</h2>
+						<p>Tid: <span class="venus-final-time">0</span>s</p>
+						<button class="venus-btn venus-next-planet">Nästa planet</button>
+					</div>
+
+					<div class="venus-timer-display">0:00</div>
+
+					<div class="venus-viewport">
+						<div class="venus-puzzle" tabindex="0"></div>
+					</div>
+				</div>
+			</section>
 
 			<!-- ========================= -->
 			<!--   SLUTPUSSEL – MERKURIUS  -->
