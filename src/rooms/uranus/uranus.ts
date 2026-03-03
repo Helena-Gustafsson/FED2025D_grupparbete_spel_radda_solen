@@ -6,10 +6,8 @@ import "./uranus.css"
 import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
 
-//Init Fuction
+//Init Fuction för att starta rummet från main.ts
 export function initUranusRoom() {
-	// export för att starta rummet från main.ts
-
 	// ========================= //
 	// INITIERA URANUS-RUMMET //
 	// ========================= //
@@ -17,7 +15,7 @@ export function initUranusRoom() {
 	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
 		return
-	} // Om elementet inte hittas, avbryt funktionen för att undvika fel
+	}
 
 	const uranusTimer = document.getElementById("uranusTimer") as HTMLSpanElement
 	const uranusStartButton = document.getElementById(
@@ -31,8 +29,7 @@ export function initUranusRoom() {
 	//         ROOM TIMER        //
 	// ========================= //
 
-	// Variabler för att hålla koll på tiden
-	let timerInterval: number | null = null // id för setInterval (null = ingen timer igång)
+	let timerInterval: number | null = null // (null = ingen timer igång)
 	let totalSeconds = 0 // räknar totala sekunder sedan spelet startade
 
 	// Funktion som uppdaterar timern varje sekund
@@ -42,38 +39,25 @@ export function initUranusRoom() {
 		const minutes = Math.floor(totalSeconds / 60) // räkna ut minuter
 		const seconds = totalSeconds % 60 // räkna ut sekunder (0–59)
 
-		// Uppdatera texten i timern, t.ex. 1:07
+		// Uppdatera texten i timern
 		uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
 	}
 
-	// Start-knappen startar timern
-	uranusStartButton.addEventListener("click", () => {
-		// Starta bara timern om den inte redan är igång
+	function handleStartButtonClick() {
 		if (timerInterval !== null) return
-
-		// Starta timern (kör updateTimer varje sekund)
 		timerInterval = setInterval(updateTimer, ONE_SECOND)
+		uranusStartButton.classList.add("hidden")
+	}
 
-		// Göm startknappen när spelet har börjat
-		uranusStartButton.style.display = "none"
-	})
-
-	// Starta spelet även med Enter-tangenten
-	uranusStartButton.addEventListener("keydown", (event) => {
-		// Kontrollera att det är Enter som trycks
-		const enterPressed = event.key === "Enter"
-		if (!enterPressed) return
-
-		// Kontrollera att timern inte redan är igång
-		const timerIsRunning = timerInterval !== null
-		if (timerIsRunning) return
-
-		// Starta timern
+	function handleStartButtonKeydown(event: KeyboardEvent) {
+		if (event.key !== "Enter") return
+		if (timerInterval !== null) return
 		timerInterval = setInterval(updateTimer, ONE_SECOND)
+		uranusStartButton.classList.add("hidden")
+	}
 
-		// Göm startknappen när spelet har börjat
-		uranusStartButton.style.display = "none"
-	})
+	uranusStartButton.addEventListener("click", handleStartButtonClick)
+	uranusStartButton.addEventListener("keydown", handleStartButtonKeydown)
 
 	// ========================= //
 	//        CREATE CARDS       //
@@ -183,9 +167,9 @@ export function initUranusRoom() {
 		const cardBack = document.createElement("div") // Skapar en container för baksidan av kortet
 		cardBack.classList.add("card-back") // Lägger till klassen "card-back"
 
-		// ================================ //
-		//   ADD FUNCTIONALITY CLICK & KEY  //
-		// ================================ //
+		// ====================================== //
+		//   ADD FUNCTIONALITY FLIP, CLICK & KEY  //
+		// ====================================== //
 
 		let flippedCard = false // Variabel för att hålla koll på om kortet är vänt upp eller ner
 		// false = baksidan syns (grundläge)
@@ -194,6 +178,8 @@ export function initUranusRoom() {
 			// Funktion som vänder kortet
 			if (lockCards) return // stoppa visuell flip när spelet är låst
 
+			if (flippedCards.includes(card)) return //stoppar första kortet från att kunnd vändas igen
+
 			if (flippedCard === false) {
 				flippedCard = true // Om kortet är ovänt → gör det vänt
 			} else {
@@ -201,52 +187,37 @@ export function initUranusRoom() {
 			}
 
 			card.classList.toggle("flipped")
-			// Lägger till eller tar bort klassen "flipped" på kortet, nvänds av CSS för att rotera kortet
+			// Lägger till eller tar bort klassen "flipped" på kortet, används av CSS för att rotera kortet
 		}
 
-		card.addEventListener("click", function () {
-			flipCard() // vänder kortet visuellt
-			handleCardFlip(card) // skickar kortet till memory-logiken
-		})
+		function handleCardClick() {
+			flipCard()
+			handleCardFlip(card)
+		}
 
-		// Tangentbord: Enter och Space vänder kortet
-		card.addEventListener("keydown", function (event) {
+		function handleCardKeyFlip(event: KeyboardEvent) {
 			if (event.key === "Enter" || event.key === " ") {
-				event.preventDefault() // hindrar scroll
-				flipCard() // visuellt flip
-				handleCardFlip(card) // logik för memory-spelet
+				event.preventDefault()
+				flipCard()
+				handleCardFlip(card)
 			}
-		})
+		}
 
-		// Tangentbord: piltangenter flyttar fokus mellan korten
-		card.addEventListener("keydown", function (event) {
-			// lyssnar på piltangenter
-
+		function handleCardKeyNavigation(event: KeyboardEvent) {
 			const cardsArray: HTMLDivElement[] = Array.from(
 				document.querySelectorAll(".card"),
-			) // hämtar alla kort i ordning som HTML DivElement och gör det till en array för att kunna använda indexOf
-			const index = cardsArray.indexOf(card) // tar reda på vilket kort vi står på
+			)
+			const index = cardsArray.indexOf(card)
 
-			if (event.key === "ArrowRight") {
-				// högerpil
-				cardsArray[index + 1]?.focus() // flytta fokus till nästa kort om det finns
-			}
+			if (event.key === "ArrowRight") cardsArray[index + 1]?.focus()
+			if (event.key === "ArrowLeft") cardsArray[index - 1]?.focus()
+			if (event.key === "ArrowUp") cardsArray[index - 4]?.focus()
+			if (event.key === "ArrowDown") cardsArray[index + 4]?.focus()
+		}
 
-			if (event.key === "ArrowLeft") {
-				// vänsterpil
-				cardsArray[index - 1]?.focus() // flytta fokus till föregående kort om det finns
-			}
-
-			if (event.key === "ArrowUp") {
-				// uppåtpil
-				cardsArray[index - 4]?.focus() // flytta fokus till kortet ovanför (4 kolumner)
-			}
-
-			if (event.key === "ArrowDown") {
-				// nedåtpil
-				cardsArray[index + 4]?.focus() // flytta fokus till kortet under (4 kolumner)
-			}
-		})
+		card.addEventListener("click", handleCardClick)
+		card.addEventListener("keydown", handleCardKeyFlip)
+		card.addEventListener("keydown", handleCardKeyNavigation)
 
 		// ================================//
 		//    ADD SVG IMAGES - (CARDS)     //
@@ -278,10 +249,16 @@ export function initUranusRoom() {
 			clearInterval(timerInterval)
 		}
 
-		// Visa knappen för att gå vidare
-		nextRoomButton.style.display = "inline-block"
-
+		function handleNextRoomKey(event: KeyboardEvent) {
+			if (event.key === "Enter" || event.key === " ") {
+				event.preventDefault()
+				markUranusRoomCompleted()
+			}
+		}
+		nextRoomButton.classList.remove("hidden")
+		nextRoomButton.focus()
 		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
+		nextRoomButton.addEventListener("keydown", handleNextRoomKey)
 
 		// Skickar event när spelet är avklarat
 		console.log("Uranus room completed in", totalSeconds, "seconds")

@@ -1,3 +1,7 @@
+.hidden {
+	display: none;
+}
+
 #info-uranus {
 	display: flex;
 	width: fit-content;
