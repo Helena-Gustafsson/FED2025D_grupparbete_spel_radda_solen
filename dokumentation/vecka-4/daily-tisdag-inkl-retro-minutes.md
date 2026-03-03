@@ -69,7 +69,9 @@ Skippa artefakterna
 
 - Vi beslöt att påbörja startsidan gemensamt och koppla vidare med logg in sidan. 
 
-- Vi fortsätter efter lunch med overlay mellan varje rum, vi kommer antagligen ha detta istället för planet-info-sidorna, dessa görs endast vid tid och ligger lågt på prio listan (endast nice-to-have) . 
+- Vi fortsätter efter lunch med overlay mellan varje rum, vi kommer antagligen ha detta istället för planet-info-sidorna, dessa görs endast vid tid och ligger lågt på prio listan (endast nice-to-have) .
+
+- Helena meddelade att hon fått tid till en till lungundersökning (pga av hostan) imorgon onsdag kl 13.15 och Märta behöver avvika senast kl 14.30. 
 
 
 
