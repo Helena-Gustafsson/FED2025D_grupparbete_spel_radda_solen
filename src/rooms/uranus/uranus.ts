@@ -6,11 +6,20 @@ import "./uranus.css"
 import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
 
+import { Timer, TimerDisplay } from "../../shared/timer"
+
+let timer: Timer
+let timerDisplay: TimerDisplay
+
+const container = document.getElementById("uranus-room") as HTMLElement
+
 //Init Fuction för att starta rummet från main.ts
 export function initUranusRoom() {
 	// ========================= //
 	// INITIERA URANUS-RUMMET //
 	// ========================= //
+
+	timer = new Timer() // Skapar en ny timer-instans
 
 	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
@@ -264,10 +273,47 @@ export function initUranusRoom() {
 		console.log("Uranus room completed in", totalSeconds, "seconds")
 
 		// window.dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))
+
+		handleWin() // Visa vinst-lagret med tid och "nästa rum"-knappen
 	}
+
+	initDom() // Kör funktionen som lägger till event listeners på startknappen och nästa-rum-knappen
+}
+
+function startNewGame() {
+	container?.querySelector(".uranus-start-layer")?.classList.add("hidden")
+	timer.reset()
+	timer.start()
+	timerDisplay.start()
+}
+
+function initDom() {
+	timerDisplay = new TimerDisplay(
+		timer,
+		container.querySelector(".uranus-timer-display") as HTMLSpanElement,
+	)
+
+	// Lägg till event listeners
+	container
+		.querySelector(".uranus-start-trigger")
+		?.addEventListener("click", startNewGame)
+	container
+		.querySelector(".uranus-next-planet")
+		?.addEventListener("click", markUranusRoomCompleted)
+}
+
+function handleWin() {
+	timer.stop()
+	timerDisplay.stop()
+
+	const winLayer = container?.querySelector(".uranus-win-layer")
+	const finalTime = container?.querySelector(".uranus-final-time")
+
+	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	winLayer?.classList.remove("hidden")
 }
 
 function markUranusRoomCompleted() {
 	dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))
-	document.getElementById("uranus-room")?.classList.add("hidden")
+	container?.classList.add("hidden")
 }

@@ -136,14 +136,40 @@
 			<!-- ========================= -->
 
 			<section id="uranus-room" class="uranus">
-				<div class="uranus-controls">
+				<div class="uranus-container">
+					<div class="uranus-overlay uranus-start-layer">
+						<h2>Jorden</h2>
+						<p>Släck alla rutor</p>
+						<button
+							id="uranusStartButton"
+							class="uranus-btn uranus-start-trigger">
+							Starta
+						</button>
+					</div>
+
+					<div class="uranus-overlay uranus-win-layer hidden">
+						<h2>Jorden klar</h2>
+						<p>Tid: <span class="uranus-final-time">0</span>s</p>
+						<button id="nextRoomButton" class="uranus-btn uranus-next-planet">
+							Nästa planet
+						</button>
+					</div>
+
+					<div class="uranus-timer-display">0:00</div>
+
+					<div class="uranus-viewport">
+						<div id="game-board" class="uranus-board"></div>
+					</div>
+				</div>
+
+				<!-- <div class="uranus-controls">
 					<span id="uranusTimer">0:00</span>
 					<button id="uranusStartButton">Starta spel</button>
 				</div>
 				<div id="game-board"></div>
 				<div>
 					<button id="nextRoomButton" class="hidden">Gå vidare</button>
-				</div>
+				</div> -->
 			</section>
 
 			<!-- ========================= -->
