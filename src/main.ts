@@ -3,7 +3,8 @@ import "./style.css"
 
 import { Timer, TimerDisplay } from "./shared/timer"
 
-// import { initNeptuneRoom } from "./rooms/neptune/neptune"
+import { initStartPageRoom, initLoginPage } from "./rooms/start_page/start_page"
+import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
 import { initSaturnRoom } from "./rooms/saturn/saturn"
 import { initJupiterRoom } from "./rooms/jupiter/jupiter"
@@ -14,43 +15,9 @@ import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 import roomsData from "./rooms.json"
 
-document.body.style.visibility = "visible"
-
-const overlay = document.getElementById("login-overlay") as HTMLElement
-const form = document.getElementById("login-form") as HTMLFormElement
-const nameInput = document.getElementById("player-name") as HTMLInputElement
-const nameError = document.getElementById("name-error") as HTMLElement
-
-const timer = new Timer()
-const timerElement = document.getElementById("game-timer") as HTMLElement
-const timerDisplay = new TimerDisplay(timer, timerElement)
-
-nameInput.focus()
-
-form.addEventListener("submit", (e) => {
-	e.preventDefault()
-	const name = nameInput.value.trim()
-
-	if (!name) {
-		nameInput.classList.add("error")
-		nameError.textContent = "⚠ Du måste ange ett namn."
-		nameInput.addEventListener(
-			"input",
-			() => {
-				nameInput.classList.remove("error")
-				nameError.textContent = ""
-			},
-			{ once: true },
-		)
-		return
-	}
-
-	timer.start()
-	timerDisplay.start()
-
-	localStorage.setItem("playerName", name)
-	overlay.classList.add("hidden")
-})
+// const timer = new Timer()
+// const timerElement = document.getElementById("game-timer") as HTMLElement
+// const timerDisplay = new TimerDisplay(timer, timerElement)
 
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
@@ -66,6 +33,9 @@ const roomMap: Record<string, InitRoomFunction> = {
 	Merkurius: initMercuryRoom,
 }
 
+const startPageContainer = document.getElementById("start-page")
+const loginContainer = document.getElementById("login")
+const neptuneContainer = document.getElementById("neptune-room")
 const uranusContainer = document.getElementById("uranus-room")
 const saturnContainer = document.getElementById("saturn-room")
 const jupiterContainer = document.getElementById("jupiter-room")
@@ -75,16 +45,15 @@ const venusContainer = document.getElementById("venus-room")
 const mercuryContainer = document.getElementById("mercury-room")
 
 function initAll() {
-	uranusContainer?.classList.add("hidden")
-	saturnContainer?.classList.add("hidden")
-	jupiterContainer?.classList.add("hidden")
-	marsContainer?.classList.add("hidden")
-	earthContainer?.classList.add("hidden")
-	venusContainer?.classList.add("hidden")
-	mercuryContainer?.classList.add("hidden")
+	document.querySelectorAll("main section").forEach((section) => {
+		;(section as HTMLElement).classList.add("hidden")
+	})
 
-	showUranusRoom()
+	showStartPage()
 
+	window.addEventListener("START_PAGE_COMPLETED", showLoginPage)
+	window.addEventListener("LOGIN_PAGE_COMPLETED", showNeptuneRoom)
+	window.addEventListener("NEPTUNE_ROOM_COMPLETED", showUranusRoom)
 	window.addEventListener("URANUS_ROOM_COMPLETED", showSaturnRoom)
 	window.addEventListener("SATURN_ROOM_COMPLETED", showJupiterRoom)
 	window.addEventListener("JUPITER_ROOM_COMPLETED", showMarsRoom)
@@ -95,6 +64,21 @@ function initAll() {
 		// Optionally show a completion message or perform any final actions
 		console.log("All rooms completed!")
 	})
+}
+
+function showStartPage() {
+	startPageContainer?.classList.remove("hidden")
+	initStartPageRoom()
+}
+
+function showLoginPage() {
+	loginContainer?.classList.remove("hidden")
+	initLoginPage()
+}
+
+function showNeptuneRoom() {
+	neptuneContainer?.classList.remove("hidden")
+	initNeptuneRoom()
 }
 
 function showUranusRoom() {
