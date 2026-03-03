@@ -1,5 +1,10 @@
 import "./mars.css"
 
+import { Timer, TimerDisplay } from "../../shared/timer"
+
+let timer: Timer
+let timerDisplay: TimerDisplay
+
 type RoomData = {
 	id: string
 	planet: string
@@ -8,12 +13,14 @@ type RoomData = {
 }
 
 export function initMarsRoom(roomData: RoomData): void {
+	timer = new Timer()
+
 	const section = document.getElementById("mars-room") as HTMLElement
 	const intro = document.getElementById("mars-intro") as HTMLElement
 	const gameContainer = document.getElementById("mars-game") as HTMLElement
 	const result = document.getElementById("mars-result") as HTMLElement
 
-	const startBtn = document.getElementById("mars-start-btn") as HTMLElement
+	const startBtn = document.querySelector(".mars-start-trigger") as HTMLElement
 	const continueBtn = document.getElementById(
 		"mars-continue-btn",
 	) as HTMLElement
@@ -55,8 +62,8 @@ export function initMarsRoom(roomData: RoomData): void {
 	description.textContent =
 		roomData.description || "Klara spelet för att få artefakten."
 
-	gameContainer.style.display = "none"
-	result.style.display = "none"
+	// gameContainer.style.display = "none"
+	// result.style.display = "none"
 
 	// ======================
 	// FUNKTIONER
@@ -158,7 +165,7 @@ export function initMarsRoom(roomData: RoomData): void {
 
 				// Visa resultatskärmen
 				gameContainer.style.display = "none"
-				result.style.display = "block"
+				// result.style.display = "block"
 				finalScore.textContent = score.toString()
 				finalTime.textContent = time.toString()
 
@@ -185,7 +192,10 @@ export function initMarsRoom(roomData: RoomData): void {
 			scoreElement.textContent = score.toString()
 
 			if (score >= 2) {
-				winGame()
+				// winGame()
+
+				clearInterval(intervalId)
+				handleWin()
 				return
 			}
 		}
@@ -250,23 +260,24 @@ export function initMarsRoom(roomData: RoomData): void {
 	// EVENT LISTENERS (Dessa måste ligga utanför funktionerna ovan)
 	// ======================
 	startBtn.onclick = () => {
-		intro.style.display = "none"
+		// intro.style.display = "none"
 		gameContainer.style.display = "flex"
 		startGame()
+		startNewGame()
 	}
 
-	continueBtn.onclick = () => {
-		if (score >= 20) {
-			gameContainer.style.display = "none"
-			result.style.display = "block"
-			finalScore.textContent = score.toString()
-			finalTime.textContent = time.toString()
-		} else {
-			alert(
-				`Du behöver äta minst 20 marbars för att gå vidare! (Du har: ${score})`,
-			)
-		}
-	}
+	// continueBtn.onclick = () => {
+	// 	if (score >= 20) {
+	// 		gameContainer.style.display = "none"
+	// 		// result.style.display = "block"
+	// 		finalScore.textContent = score.toString()
+	// 		finalTime.textContent = time.toString()
+	// 	} else {
+	// 		alert(
+	// 			`Du behöver äta minst 20 marbars för att gå vidare! (Du har: ${score})`,
+	// 		)
+	// 	}
+	// }
 
 	controls.forEach((btn) => {
 		btn.addEventListener("click", () =>
@@ -275,9 +286,46 @@ export function initMarsRoom(roomData: RoomData): void {
 	})
 
 	document.addEventListener("keydown", changeDirection)
+
+	initDom()
 }
 
 //function initDom():void {'
+
+const container = document.getElementById("mars-room") as HTMLElement
+
+function startNewGame() {
+	container?.querySelector(".mars-start-layer")?.classList.add("hidden")
+	timer.reset()
+	timer.start()
+	timerDisplay.start()
+}
+
+function initDom() {
+	timerDisplay = new TimerDisplay(
+		timer,
+		container.querySelector(".mars-timer-display") as HTMLSpanElement,
+	)
+
+	// Lägg till event listeners
+	// container
+	// 	.querySelector(".mars-start-trigger")
+	// 	?.addEventListener("click", startNewGame)
+	container
+		.querySelector(".mars-next-planet")
+		?.addEventListener("click", markMarsRoomCompleted)
+}
+
+function handleWin() {
+	timer.stop()
+	timerDisplay.stop()
+
+	const winLayer = container?.querySelector(".mars-win-layer")
+	const finalTime = container?.querySelector(".mars-final-time")
+
+	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	winLayer?.classList.remove("hidden")
+}
 
 function markMarsRoomCompleted() {
 	dispatchEvent(new Event("MARS_ROOM_COMPLETED"))

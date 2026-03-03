@@ -279,3 +279,58 @@
 		opacity: 1;
 	}
 }
+
+.hidden {
+	/* Lägg i style.css */
+	display: none !important;
+}
+
+.mars-container {
+	position: relative;
+	color: oklch(100% 0 0);
+	padding: 2rem;
+	overflow: hidden;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	background-color: oklch(20% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	padding-block: 2rem;
+	margin-block: 2rem;
+	border-radius: 1rem;
+}
+
+.mars-overlay {
+	position: absolute;
+	inset: 0;
+	background-color: oklch(0% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	z-index: 10;
+}
+
+.mars-timer-display {
+	font-family: monospace;
+	font-variant-numeric: tabular-nums;
+	font-size: 2rem;
+	margin-bottom: 1rem;
+	width: fit-content;
+	background-color: oklch(0% 0 0 / 0.5);
+	padding-inline: 1rem;
+	border-radius: 0.5rem;
+}
+
+/* .mars-viewport {
+	position: relative;
+	width: 90vw;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background-color: oklch(0% 0 0);
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+} */

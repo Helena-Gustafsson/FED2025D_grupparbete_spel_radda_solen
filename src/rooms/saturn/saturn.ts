@@ -3,6 +3,11 @@ import shipUrl from "./ship.svg"
 import rockurl from "./rock.svg"
 import backgroundUrl from "./space.jpg"
 
+import { Timer, TimerDisplay } from "../../shared/timer"
+
+let timer: Timer
+let timerDisplay: TimerDisplay
+
 const backgroundImg = new Image()
 backgroundImg.src = backgroundUrl
 
@@ -100,6 +105,8 @@ function stopClock() {
 }
 
 export function initSaturnRoom() {
+	timer = new Timer()
+
 	const canvas = document.getElementById("board") as HTMLCanvasElement | null
 
 	if (!canvas) {
@@ -144,50 +151,52 @@ export function initSaturnRoom() {
 		}
 	})
 
-	function startGame() {
-		// skapar nya stenar och bullets varje gång spelet startas
-		rockImg = new Image()
-		rockImg.src = rockurl
-		rockArray.length = 0
-		bulletArray.length = 0
-		ship.x_pos = board.width / 2 - TILE_SIZE
-		rockVelocityX = 60
+	initDom()
+}
 
-		// resetGame()
-		createRocks()
+function startGame() {
+	// skapar nya stenar och bullets varje gång spelet startas
+	rockImg = new Image()
+	rockImg.src = rockurl
+	rockArray.length = 0
+	bulletArray.length = 0
+	ship.x_pos = board.width / 2 - TILE_SIZE
+	rockVelocityX = 60
 
-		lastTime = 0
-		startClock()
+	// resetGame()
+	createRocks()
 
-		requestAnimationFrame(update)
-		document.addEventListener("keydown", moveShip)
-		document.addEventListener("keydown", shoot)
-		document.addEventListener("keydown", (e) => {
-			if (gameOver && e.code === "Enter" && !victory) {
-				resetGame()
-			}
-		})
-	}
+	lastTime = 0
+	startClock()
 
-	function resetGame() {
-		gameOver = false
-		started = false
-		victory = false
+	requestAnimationFrame(update)
+	document.addEventListener("keydown", moveShip)
+	document.addEventListener("keydown", shoot)
+	document.addEventListener("keydown", (e) => {
+		if (gameOver && e.code === "Enter" && !victory) {
+			resetGame()
+		}
+	})
+}
 
-		const startBtn = document.getElementById("saturn-start-btn")
-		if (startBtn) startBtn.removeAttribute("disabled")
+function resetGame() {
+	gameOver = false
+	started = false
+	victory = false
 
-		rockArray.length = 0
-		bulletArray.length = 0
-		ship.x_pos = board.width / 2 - TILE_SIZE
-		rockVelocityX = 60
+	const startBtn = document.getElementById("saturn-start-btn")
+	if (startBtn) startBtn.removeAttribute("disabled")
 
-		stopClock()
-		seconds = 0
-		updateTimerDisplay()
+	rockArray.length = 0
+	bulletArray.length = 0
+	ship.x_pos = board.width / 2 - TILE_SIZE
+	rockVelocityX = 60
 
-		createRocks()
-	}
+	stopClock()
+	seconds = 0
+	updateTimerDisplay()
+
+	createRocks()
 }
 
 let lastTime = 0
@@ -326,7 +335,8 @@ function update(time: number) {
 		}
 
 		if (victory) {
-			markSaturnRoomCompleted()
+			// markSaturnRoomCompleted()
+			handleWin()
 		}
 	} else {
 		requestAnimationFrame(update)
@@ -420,6 +430,43 @@ function detectCollision(bullet: IBullet, rock: IRock) {
 
 // 	createRocks()
 // }
+
+const container = document.getElementById("saturn-room") as HTMLElement
+
+function startNewGame() {
+	container?.querySelector(".saturn-start-layer")?.classList.add("hidden")
+	timer.reset()
+	timer.start()
+	timerDisplay.start()
+
+	startGame()
+}
+
+function initDom() {
+	timerDisplay = new TimerDisplay(
+		timer,
+		container.querySelector(".saturn-timer-display") as HTMLSpanElement,
+	)
+
+	// Lägg till event listeners
+	container
+		.querySelector(".saturn-start-trigger")
+		?.addEventListener("click", startNewGame)
+	container
+		.querySelector(".saturn-next-planet")
+		?.addEventListener("click", markSaturnRoomCompleted)
+}
+
+function handleWin() {
+	timer.stop()
+	timerDisplay.stop()
+
+	const winLayer = container?.querySelector(".saturn-win-layer")
+	const finalTime = container?.querySelector(".saturn-final-time")
+
+	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	winLayer?.classList.remove("hidden")
+}
 
 function markSaturnRoomCompleted() {
 	dispatchEvent(new Event("SATURN_ROOM_COMPLETED"))

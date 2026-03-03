@@ -176,74 +176,192 @@
 			<!--      RUM 2 – SATURNUS     -->
 			<!-- ========================= -->
 			<section id="saturn-room" class="saturn-room">
-				<div id="saturn-controls">
+				<div class="saturn-container">
+					<div class="saturn-overlay saturn-start-layer">
+						<h2>Jorden</h2>
+						<p>
+							Flytta rymdraket åt sidan med piltangenterna, skjut med
+							space-knappen
+						</p>
+						<button
+							id="saturnStartButton"
+							class="saturn-btn saturn-start-trigger">
+							Starta
+						</button>
+					</div>
+
+					<div class="saturn-overlay saturn-win-layer hidden">
+						<h2>Jorden klar</h2>
+						<p>Tid: <span class="saturn-final-time">0</span>s</p>
+						<p>text</p>
+						<button id="nextRoomButton" class="saturn-btn saturn-next-planet">
+							Nästa planet
+						</button>
+					</div>
+
+					<div class="saturn-timer-display">0:00</div>
+
+					<div class="saturn-viewport">
+						<canvas id="board"></canvas>
+						<p>
+							Flytta rymdraket åt sidan med piltangenterna, skjut med
+							space-knappen
+						</p>
+					</div>
+				</div>
+
+				<!-- <div id="saturn-controls">
 					<span id="saturn-timer">Tid: 00:00</span>
 					<button id="saturn-start-btn">Starta spelet</button>
 				</div>
 				<canvas id="board"></canvas>
 				<p>
 					Flytta rymdraket åt sidan med piltangenterna, skjut med space-knappen
-				</p>
+				</p> -->
 			</section>
 
 			<!-- ========================= -->
 			<!--      RUM 3 – JUPITER      -->
 			<!-- ========================= -->
-			<section id="jupiter-room"></section>
+			<section id="jupiter-room">
+				<div class="jupiter-container">
+					<div class="jupiter-overlay jupiter-start-layer">
+						<h2>Jupiter</h2>
+						<p>Hoppa mellan plattformarna för att nå andra sidan!</p>
+						<button
+							id="jupiterStartButton"
+							class="jupiter-btn jupiter-start-trigger">
+							Starta
+						</button>
+					</div>
+
+					<div class="jupiter-overlay jupiter-win-layer hidden">
+						<h2>Jupiter klar</h2>
+						<p>Tid: <span class="jupiter-final-time">0</span>s</p>
+						<button id="nextRoomButton" class="jupiter-btn jupiter-next-planet">
+							Nästa planet
+						</button>
+					</div>
+
+					<div class="jupiter-timer-display">0:00</div>
+
+					<div class="jupiter-viewport">
+						<div class="jupiter-container">
+							<!-- DEL 1: VÄLKOMST (visas först) -->
+							<div id="jupiter-welcome" class="jupiter-screen">
+								<h1>🪐 Välkommen till Jupiter Jump!</h1>
+								<p>
+									Hoppa mellan plattformarna för att nå andra sidan och hämta
+									objektet! Men pass på för att ramla ner i Jupiters frätande
+									rymdlava!
+								</p>
+								<button id="jupiter-start-btn" class="btn-primary">
+									Starta plattformsspelet
+								</button>
+							</div>
+
+							<!-- DEL 2: SPEL (dold från början) -->
+							<div id="jupiter-game" class="jupiter-screen hidden">
+								<canvas id="jupiter-canvas" width="800" height="400"></canvas>
+								<p>Tryck ↑ för att hoppa! Pilar för höger vänster.</p>
+							</div>
+
+							<div id="jupiter-game-over" class="jupiter-screen hidden">
+								<h2>💥 Du ramlade i lavan! 💥</h2>
+								<p>Försöker igen om 3 sekunder...</p>
+							</div>
+
+							<!-- DEL 3: ARTIFACTS (dold från början) -->
+							<div id="jupiter-artifacts" class="jupiter-screen hidden">
+								<h2>Bra jobbat! Du klarade Jupiter</h2>
+								<p>Du hittade en papperslapp med en mystisk kod!</p>
+							</div>
+
+							<!-- DEL 4: RESULTAT (dold från början) -->
+							<div id="jupiter-result" class="jupiter-screen hidden">
+								<h2>Resultat</h2>
+								<p>Tid: <span id="jupiter-final-time">0</span>s</p>
+								<p>Poäng: <span id="jupiter-final-score">0</span></p>
+								<button id="jupiter-continue-btn" class="btn-primary">
+									Fortsätt till nästa planet! Skynda på!
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
 			<!-- ========================= -->
 			<!--      RUM 4 – MARS         -->
 			<!-- ========================= -->
 			<section id="mars-room" class="room">
-				<!-- Intro -->
-				<div id="mars-intro" class="room-intro">
-					<h1 id="mars-title"></h1>
-					<p id="mars-description"></p>
-					<button id="mars-start-btn" class="btn btn-primary">
-						Starta spelet
-					</button>
-				</div>
-
-				<!-- Snake Game -->
-				<div id="mars-game" class="mars-game-container">
-					<!-- Game Details (Score + Timer) -->
-					<div class="game-details">
-						<span id="mars-timer">Tid: 0s</span>
-						<span class="score">Poäng: <span id="mars-score">0</span></span>
+				<div class="mars-container">
+					<div class="mars-overlay mars-start-layer">
+						<h2 id="mars-title">Mars</h2>
+						<p id="mars-description"></p>
+						<button class="mars-btn mars-start-trigger">Starta</button>
 					</div>
 
-					<!-- Play Board (Snake-spelet) -->
-					<div class="mars-play-board" id="mars-play-board">
-						<!-- Snake och mat genereras här av JavaScript -->
+					<div class="mars-overlay mars-win-layer hidden">
+						<h2>Mars klar</h2>
+						<p>Tid: <span class="mars-final-time">0</span>s</p>
+						<button class="mars-btn mars-next-planet">Nästa planet</button>
 					</div>
 
-					<!-- Controls (Pilar för mobil) -->
-					<div class="controls">
-						<i
-							data-key="ArrowLeft"
-							class="fa-solid fa-chevron-left control-icon"></i>
-						<i
-							data-key="ArrowUp"
-							class="fa-solid fa-chevron-up control-icon"></i>
-						<i
-							data-key="ArrowRight"
-							class="fa-solid fa-chevron-right control-icon"></i>
-						<i
-							data-key="ArrowDown"
-							class="fa-solid fa-chevron-down control-icon"></i>
-					</div>
-				</div>
+					<div class="mars-timer-display">0:00</div>
 
-				<!-- Result -->
-				<div id="mars-result" class="room-result">
-					<h2 id="mars-result-title"></h2>
-					<p id="mars-result-text"></p>
-					<div class="result-stats">
-						<p>Tid: <span id="mars-final-time">0</span>s</p>
-						<p>Poäng: <span id="mars-final-score">0</span></p>
+					<div class="mars-viewport">
+						<!-- Intro
+						<div id="mars-intro" class="room-intro">
+							<h1 id="mars-title"></h1>
+							<p id="mars-description"></p>
+							<button id="mars-start-btn" class="btn btn-primary">
+								Starta spelet
+							</button>
+						</div> -->
+
+						<!-- Snake Game -->
+						<div id="mars-game" class="mars-game-container">
+							<!-- Game Details (Score + Timer) -->
+							<div class="game-details">
+								<span id="mars-timer">Tid: 0s</span>
+								<span class="score">Poäng: <span id="mars-score">0</span></span>
+							</div>
+
+							<!-- Play Board (Snake-spelet) -->
+							<div class="mars-play-board" id="mars-play-board">
+								<!-- Snake och mat genereras här av JavaScript -->
+							</div>
+
+							<!-- Controls (Pilar för mobil) -->
+							<div class="controls">
+								<i
+									data-key="ArrowLeft"
+									class="fa-solid fa-chevron-left control-icon"></i>
+								<i
+									data-key="ArrowUp"
+									class="fa-solid fa-chevron-up control-icon"></i>
+								<i
+									data-key="ArrowRight"
+									class="fa-solid fa-chevron-right control-icon"></i>
+								<i
+									data-key="ArrowDown"
+									class="fa-solid fa-chevron-down control-icon"></i>
+							</div>
+						</div>
+
+						<!-- Result
+						<div id="mars-result" class="room-result">
+							<h2 id="mars-result-title"></h2>
+							<p id="mars-result-text"></p>
+							<div class="result-stats">
+								<p>Tid: <span id="mars-final-time">0</span>s</p>
+								<p>Poäng: <span id="mars-final-score">0</span></p>
+							</div>
+							<button id="mars-continue-btn" class="btn btn-primary">
+								Fortsätt till nästa planet
+							</button>
+						</div> -->
 					</div>
-					<button id="mars-continue-btn" class="btn btn-primary">
-						Fortsätt till nästa planet
-					</button>
 				</div>
 			</section>
 			<!-- ========================= -->
