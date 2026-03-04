@@ -1,11 +1,27 @@
+.hidden {
+	display: none;
+}
+
+#info-uranus {
+	display: flex;
+	width: fit-content;
+	margin-inline: auto;
+}
+
+#info-uranus img {
+	border-radius: 50%;
+	box-shadow: 0 0 50px 25px rgba(120, 200, 255, 0.35);
+	width: 40rem; /* skalar bilden */
+	height: auto; /* behåller proportionerna */
+	display: block;
+}
+
 .uranus {
 	/* Grundläggande styling med flex för Uranus-rummet */
 	display: flex;
 	flex-direction: column;
-	align-items: center; /* Centrerar horisontellt */
-	justify-content: center; /* Centrerar vertikalt */
-	background-color: rgb(15, 166, 204);
-	border: solid 5px rgb(15, 166, 204);
+	/* background-color: rgb(15, 166, 204);
+	border: solid 5px rgb(15, 166, 204); */
 	width: fit-content;
 	margin-inline: auto;
 
@@ -17,12 +33,15 @@
 			1fr
 		); /* 4 kolumner, varje kort är 200px brett */
 		gap: 5px;
+
+		background-color: rgb(15, 166, 204);
+		border: solid 5px rgb(15, 166, 204);
 	}
 
 	/* Korten */
 	.card {
-		min-width: 8rem;
-		min-height: 8rem;
+		min-width: 10rem;
+		min-height: 10rem;
 		position: relative; /* behövs för att framsidan/baksidan av korten ska kunna ligga ovanpå varandra */
 	}
 
@@ -87,3 +106,58 @@
 		box-shadow: 0 0 14px 6px rgba(180, 80, 255, 0.9);
 	}
 }
+
+.hidden {
+	/* Lägg i style.css */
+	display: none !important;
+}
+
+.uranus-container {
+	position: relative;
+	color: oklch(100% 0 0);
+	padding: 2rem;
+	overflow: hidden;
+
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+
+	background-color: oklch(20% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	padding-block: 2rem;
+	margin-block: 2rem;
+	border-radius: 1rem;
+}
+
+.uranus-overlay {
+	position: absolute;
+	inset: 0;
+	background-color: oklch(0% 0 0 / 0.5);
+	backdrop-filter: blur(0.25rem);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	z-index: 10;
+}
+
+.uranus-timer-display {
+	font-family: monospace;
+	font-variant-numeric: tabular-nums;
+	font-size: 2rem;
+	margin-bottom: 1rem;
+	width: fit-content;
+	background-color: oklch(0% 0 0 / 0.5);
+	padding-inline: 1rem;
+	border-radius: 0.5rem;
+}
+
+/* .uranus-viewport {
+	position: relative;
+	width: 90vw;
+	max-width: 30rem;
+	aspect-ratio: 1 / 1;
+	background-color: oklch(0% 0 0);
+	border-radius: 0.75rem;
+	padding: 0.5rem;
+} */

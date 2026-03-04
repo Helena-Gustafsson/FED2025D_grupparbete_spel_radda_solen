@@ -1,4 +1,11 @@
-// mercury.ts
+import "./mercury.css"
+
+import { Timer, TimerDisplay } from "../../shared/timer"
+
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
+let timer: Timer
+let timerDisplay: TimerDisplay
 
 // ===== KONSTANTER =====
 const CORRECT_ANSWER = "135"
@@ -12,10 +19,10 @@ let timerInterval: any = null
 let attempts: number = 0
 
 // ===== DOM REFERENCES =====
-const mercuryRoom = document.querySelector("#mercury-room") as HTMLElement
+const container = document.querySelector("#mercury-room") as HTMLElement
 const mercuryIntro = document.querySelector("#mercury-intro") as HTMLElement
 const mercuryGame = document.querySelector("#mercury-game") as HTMLElement
-const mercuryResult = document.querySelector("#mercury-result") as HTMLElement
+// const mercuryResult = document.querySelector("#mercury-result") as HTMLElement
 
 // Intro
 const mercuryTitle = document.querySelector("#mercury-title") as HTMLElement
@@ -61,10 +68,10 @@ const mercuryContinueBtn = document.querySelector(
 ) as HTMLButtonElement
 
 // ===== EVENT LISTENERS =====
-mercuryStartBtn?.addEventListener("click", startMercuryRoom)
+// mercuryStartBtn?.addEventListener("click", startMercuryRoom)
 mercurySubmitBtn?.addEventListener("click", checkAnswer)
-mercuryRestartBtn?.addEventListener("click", restartRoom) // NYTT: Restart istället för skip
-mercuryContinueBtn?.addEventListener("click", goToNextRoom)
+// mercuryRestartBtn?.addEventListener("click", restartRoom) // NYTT: Restart istället för skip
+// mercuryContinueBtn?.addEventListener("click", goToNextRoom)
 
 // Enter-tangent
 mercuryAnswer?.addEventListener("keypress", (e) => {
@@ -73,23 +80,27 @@ mercuryAnswer?.addEventListener("keypress", (e) => {
 
 // ===== EXPORTERAD FUNKTION =====
 export function initMercuryRoom(roomData: any): void {
+	timer = new Timer()
+
 	mercuryData = roomData
 
 	mercuryTitle.textContent = roomData.name
 	mercuryDescription.textContent = roomData.description
 
-	mercuryRoom.style.display = "block"
-	mercuryIntro.style.display = "block"
-	mercuryGame.style.display = "none"
-	mercuryResult.style.display = "none"
+	// container.style.display = "block"
+	// mercuryIntro.style.display = "block"
+	// mercuryGame.style.display = "none"
+	// mercuryResult.style.display = "none"
 
 	resetRoomState()
+
+	initDom()
 }
 
 // ===== STARTA RUMMET =====
 function startMercuryRoom(): void {
-	mercuryIntro.style.display = "none"
-	mercuryGame.style.display = "block"
+	// mercuryIntro.style.display = "none"
+	// mercuryGame.style.display = "block"
 
 	startTimer()
 }
@@ -150,6 +161,8 @@ function handleCorrectAnswer(): void {
 
 	showFeedback("🎉 Rätt! Dörren öppnas...", "success")
 
+	handleWin()
+
 	setTimeout(() => {
 		showResult(finalScore)
 	}, 2000)
@@ -189,7 +202,7 @@ function restartRoom(): void {
 // ===== VISA RESULTAT (ENDAST VID RÄTT SVAR) =====
 function showResult(score: number): void {
 	mercuryGame.style.display = "none"
-	mercuryResult.style.display = "block"
+	// mercuryResult.style.display = "block"
 
 	mercuryResultTitle.textContent = "✅ Rummet klarat!"
 	mercuryResultText.textContent = `Du hittade artefakten: ${CORRECT_ANSWER}`
@@ -200,7 +213,7 @@ function showResult(score: number): void {
 
 // ===== GÅ VIDARE =====
 function goToNextRoom(): void {
-	mercuryRoom.style.display = "none"
+	container.style.display = "none"
 
 	const finalScore = calculateScore()
 
@@ -236,4 +249,50 @@ function resetRoomState(): void {
 	mercuryHint.style.display = "none"
 	updateTimerDisplay()
 	updateScoreDisplay()
+}
+
+function startNewGame() {
+	console.log("Startar nytt spel i Mercury-rummet")
+
+	container?.querySelector(".mercury-start-layer")?.classList.add("hidden")
+	timer.reset()
+	timer.start()
+	timerDisplay.start()
+
+	globalTimer.start()
+	globalTimerDisplay.start()
+}
+
+function initDom() {
+	timerDisplay = new TimerDisplay(
+		timer,
+		container.querySelector(".mercury-timer-display") as HTMLSpanElement,
+	)
+
+	// Lägg till event listeners
+	container
+		.querySelector(".mercury-start-trigger")
+		?.addEventListener("click", startNewGame)
+	container
+		.querySelector(".mercury-next-planet")
+		?.addEventListener("click", markMercuryRoomCompleted)
+}
+
+function handleWin() {
+	timer.stop()
+	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
+
+	const winLayer = container?.querySelector(".mercury-win-layer")
+	const finalTime = container?.querySelector(".mercury-final-time")
+
+	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	winLayer?.classList.remove("hidden")
+}
+
+function markMercuryRoomCompleted() {
+	dispatchEvent(new Event("MERCURY_ROOM_COMPLETED"))
+	container?.classList.add("hidden")
 }

@@ -1,4 +1,11 @@
 import "./jupiter.css"
+
+import { Timer, TimerDisplay } from "../../shared/timer"
+
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
+let timer: Timer
+let timerDisplay: TimerDisplay
 /*
 # Visa Jupiter-rummet
 
@@ -33,48 +40,49 @@ import "./jupiter.css"
 // =============================================================
 
 export function initJupiterRoom(roomData?: any) {
+	timer = new Timer()
 	// ======== Dom Elements ============
 	const jupiterSection = document.getElementById("jupiter-room")!
 
 	// ======== HTML STRUCTURE ==========
-	jupiterSection.innerHTML = `
-  <div class="jupiter-container">
-    
-    <!-- DEL 1: VÄLKOMST (visas först) -->
-    <div id="jupiter-welcome" class="jupiter-screen">
-      <h1>🪐 Välkommen till Jupiter Jump!</h1>
-      <p>Hoppa mellan plattformarna för att nå andra sidan och hämta objektet! Men pass på för att ramla ner i Jupiters frätande rymdlava!</p>
-      <button id="jupiter-start-btn" class="btn-primary">Starta plattformsspelet</button>
-    </div>
-    
-    <!-- DEL 2: SPEL (dold från början) -->
-    <div id="jupiter-game" class="jupiter-screen hidden">
-    <canvas id="jupiter-canvas" width="800" height="400"></canvas>
-    <p>Tryck ↑ för att hoppa! Pilar för höger vänster.</p>
-    </div>
-    
-	  <div id="jupiter-game-over" class="jupiter-screen hidden">
-      <h2>💥 Du ramlade i lavan! 💥</h2>
-      <p>Försöker igen om 3 sekunder...</p>
-    </div>
+	// 	jupiterSection.innerHTML = /* html */ `
+	//   <div class="jupiter-container">
 
-    <!-- DEL 3: ARTIFACTS (dold från början) -->
-    <div id="jupiter-artifacts" class="jupiter-screen hidden">
-      <h2>Bra jobbat! Du klarade Jupiter</h2>
-		<p>Du hittade en papperslapp med en mystisk kod!</p>
-      </div>
-    </div>
-    
-    <!-- DEL 4: RESULTAT (dold från början) -->
-    <div id="jupiter-result" class="jupiter-screen hidden">
-      <h2>Resultat</h2>
-      <p>Tid: <span id="jupiter-final-time">0</span>s</p>
-      <p>Poäng: <span id="jupiter-final-score">0</span></p>
-      <button id="jupiter-continue-btn" class="btn-primary">Fortsätt till nästa planet! Skynda på!</button>
-    </div>
-    
-  </div>
-`
+	//     <!-- DEL 1: VÄLKOMST (visas först) -->
+	//     <div id="jupiter-welcome" class="jupiter-screen">
+	//       <h1>🪐 Välkommen till Jupiter Jump!</h1>
+	//       <p>Hoppa mellan plattformarna för att nå andra sidan och hämta objektet! Men pass på för att ramla ner i Jupiters frätande rymdlava!</p>
+	//       <button id="jupiter-start-btn" class="btn-primary">Starta plattformsspelet</button>
+	//     </div>
+
+	//     <!-- DEL 2: SPEL (dold från början) -->
+	//     <div id="jupiter-game" class="jupiter-screen hidden">
+	//     <canvas id="jupiter-canvas" width="800" height="400"></canvas>
+	//     <p>Tryck ↑ för att hoppa! Pilar för höger vänster.</p>
+	//     </div>
+
+	// 	  <div id="jupiter-game-over" class="jupiter-screen hidden">
+	//       <h2>💥 Du ramlade i lavan! 💥</h2>
+	//       <p>Försöker igen om 3 sekunder...</p>
+	//     </div>
+
+	//     <!-- DEL 3: ARTIFACTS (dold från början) -->
+	//     <div id="jupiter-artifacts" class="jupiter-screen hidden">
+	//       <h2>Bra jobbat! Du klarade Jupiter</h2>
+	// 		<p>Du hittade en papperslapp med en mystisk kod!</p>
+	//       </div>
+	//     </div>
+
+	//     <!-- DEL 4: RESULTAT (dold från början) -->
+	//     <div id="jupiter-result" class="jupiter-screen hidden">
+	//       <h2>Resultat</h2>
+	//       <p>Tid: <span id="jupiter-final-time">0</span>s</p>
+	//       <p>Poäng: <span id="jupiter-final-score">0</span></p>
+	//       <button id="jupiter-continue-btn" class="btn-primary">Fortsätt till nästa planet! Skynda på!</button>
+	//     </div>
+
+	//   </div>
+	// `
 	// ======== GET ELEMENTS ===========
 
 	const startBtn = document.getElementById("jupiter-start-btn")!
@@ -129,11 +137,11 @@ export function initJupiterRoom(roomData?: any) {
 		ctx.fillRect(0, 380, 800, 20)
 
 		ctx.font = "40px Arial"
-		ctx.fillText("🧑‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
+		ctx.fillText("👩‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
 
-		ctx.fillStyle = "yellow"
-		ctx.font = "bold 24px Arial"
-		ctx.fillText(`⏱️ Tid: ${gameTime}s`, 20, 30)
+		// ctx.fillStyle = "yellow"
+		// ctx.font = "bold 24px Arial"
+		// ctx.fillText(`⏱️ Tid: ${gameTime}s`, 20, 30)
 	}
 
 	function updateTimerDisplay() {
@@ -220,15 +228,7 @@ export function initJupiterRoom(roomData?: any) {
 		const artifactsScreen = document.getElementById("jupiter-artifacts")!
 		artifactsScreen.classList.remove("hidden")
 
-		window.dispatchEvent(
-			new CustomEvent("room-complete", {
-				detail: {
-					id: roomData?.id || "jupiter",
-					score: gameTime,
-					artifactCollected: true,
-				},
-			}),
-		)
+		handleWin()
 	}
 
 	function startGame() {
@@ -267,4 +267,52 @@ export function initJupiterRoom(roomData?: any) {
 			}
 		})
 	}
+
+	initDom()
+}
+
+const container = document.getElementById("jupiter-room") as HTMLElement
+
+function startNewGame() {
+	container?.querySelector(".jupiter-start-layer")?.classList.add("hidden")
+	timer.reset()
+	timer.start()
+	timerDisplay.start()
+
+	globalTimer.start()
+	globalTimerDisplay.start()
+}
+
+function initDom() {
+	timerDisplay = new TimerDisplay(
+		timer,
+		container.querySelector(".jupiter-timer-display") as HTMLSpanElement,
+	)
+
+	// Lägg till event listeners
+	container
+		.querySelector(".jupiter-start-trigger")
+		?.addEventListener("click", startNewGame)
+	container
+		.querySelector(".jupiter-next-planet")
+		?.addEventListener("click", markJupiterRoomCompleted)
+}
+
+function handleWin() {
+	timer.stop()
+	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
+
+	const winLayer = container?.querySelector(".jupiter-win-layer")
+	const finalTime = container?.querySelector(".jupiter-final-time")
+
+	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	winLayer?.classList.remove("hidden")
+}
+
+function markJupiterRoomCompleted() {
+	dispatchEvent(new Event("JUPITER_ROOM_COMPLETED"))
+	document.getElementById("jupiter-room")?.classList.add("hidden")
 }

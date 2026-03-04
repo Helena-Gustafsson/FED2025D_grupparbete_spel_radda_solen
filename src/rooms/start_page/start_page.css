@@ -1,0 +1,20 @@
+.start-page-content {
+	padding: 1rem 2rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
+}
+
+.start-page-buttons {
+	display: flex;
+	justify-content: space-between;
+}
+
+.start-page-description {
+	font-size: 3rem;
+}
+
+.start-page-login-button {
+	width: fit-content;
+	margin-inline: auto;
+}

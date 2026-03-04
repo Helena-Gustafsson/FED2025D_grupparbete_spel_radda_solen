@@ -1,0 +1,56 @@
+import "./start_page.css"
+
+// ==== START PAGE ELEMENTS ====
+
+const startPageContainer = document.getElementById("start-page")
+
+export function initStartPageRoom() {
+	startPageContainer
+		?.querySelector(".start-page-login-button")
+		?.addEventListener("click", markStartPageCompleted)
+}
+
+function markStartPageCompleted() {
+	dispatchEvent(new Event("START_PAGE_COMPLETED"))
+	startPageContainer?.classList.add("hidden")
+}
+
+// ===== LOGIN PAGE ELEMENTS =====
+
+const loginContainer = document.getElementById("login")
+
+const overlay = document.getElementById("login-overlay") as HTMLElement
+const form = document.getElementById("login-form") as HTMLFormElement
+const nameInput = document.getElementById("player-name") as HTMLInputElement
+const nameError = document.getElementById("name-error") as HTMLElement
+
+export function initLoginPage() {
+	nameInput.focus()
+
+	form.addEventListener("submit", (e) => {
+		e.preventDefault()
+		const name = nameInput.value.trim()
+
+		if (!name) {
+			nameInput.classList.add("error")
+			nameError.textContent = "⚠ Du måste ange ett namn."
+			nameInput.addEventListener(
+				"input",
+				() => {
+					nameInput.classList.remove("error")
+					nameError.textContent = ""
+				},
+				{ once: true },
+			)
+			return
+		}
+
+		localStorage.setItem("playerName", name)
+		markLoginPageCompleted()
+	})
+}
+
+function markLoginPageCompleted() {
+	dispatchEvent(new Event("LOGIN_PAGE_COMPLETED"))
+	loginContainer?.classList.add("hidden")
+}
