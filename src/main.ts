@@ -10,14 +10,25 @@ import { initMarsRoom } from "./rooms/mars/mars"
 import { initEarthRoom } from "./rooms/earth/earth"
 import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
+import { initSunRoom } from "./rooms/sun/sun"
 
 import roomsData from "./rooms.json"
 
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
+initSunRoom()
+
 const roomMap: Record<string, InitRoomFunction> = {
 	// typ som hjärtat i det hela, när json säger att vi ska köra mercury, då vet main att dens ka köra initMercuryRoom
 	//Neptune: initNeptuneRoom,
+	// Uranus: initUranusRoom,
+	// Saturnus: initSaturnRoom,
+	// Venus: initVenusRoom,
+	// Jupiter: initJupiterRoom,
+	// Mars: initMarsRoom,
+	//Earth: initEarthRoom,
+	//Merkurius: initMercuryRoom,
+	Sun: initSunRoom,
 	Uranus: initUranusRoom,
 	Saturnus: initSaturnRoom,
 	Venus: initVenusRoom,
