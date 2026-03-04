@@ -2,6 +2,8 @@ import "./sun.css"
 import successVideo from "./sun_success.mp4"
 import failureVideo from "./sun_failure.mp4"
 
+import { calculateTotalScore } from "../../shared/storage"
+
 const container = document.getElementById("sun-room")
 
 function markSunRoomCompleted(event: Event) {
@@ -70,7 +72,8 @@ function showEnding(success: boolean) {
 		video.play()
 
 		title.textContent =
-			"Bra jobbat! Du klarade alla utmaningar och räddade solen!"
+			"Bra jobbat! Du klarade alla utmaningar och räddade solen! Ditt totala poäng är: " +
+			calculateTotalScore()
 	} else {
 		video.src = failureVideo
 		video.play()

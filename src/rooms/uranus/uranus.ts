@@ -7,8 +7,10 @@ import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
 
 import { Timer, TimerDisplay } from "../../shared/timer"
+import { calculatePoints } from "../../shared/points"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import { saveScore } from "../../shared/storage"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
@@ -116,6 +118,9 @@ export function initUranusRoom() {
 			lockCards = true //LÅS DIREKT när två kort är vända
 			checkMatch() // två kort vända → jämför dem
 		}
+
+		// TA BORT
+		completedRoom()
 	}
 
 	// Jämför de två vända korten
@@ -316,8 +321,15 @@ function handleWin() {
 
 	const winLayer = container?.querySelector(".uranus-win-layer")
 	const finalTime = container?.querySelector(".uranus-final-time")
+	const finalPoints = container?.querySelector(".uranus-final-score")
+
+	const score = calculatePoints(timer.getTime())
 
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	if (finalPoints) finalPoints.textContent = score.toString()
+
+	saveScore(score)
+
 	winLayer?.classList.remove("hidden")
 }
 

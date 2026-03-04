@@ -2,6 +2,8 @@ import "./earth.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import { calculatePoints } from "../../shared/points"
+import { saveScore } from "../../shared/storage"
 
 interface EarthState {
 	gridState: boolean[]
@@ -148,8 +150,15 @@ function handleWin() {
 
 	const winLayer = container?.querySelector(".earth-win-layer")
 	const finalTime = container?.querySelector(".earth-final-time")
+	const finalScore = container?.querySelector(".earth-final-score")
+
+	const score = calculatePoints(timer.getTime())
 
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+	if (finalScore) finalScore.textContent = score.toString()
+
+	saveScore(score)
+
 	winLayer?.classList.remove("hidden")
 
 	localStorage.removeItem(STORAGE_KEY)

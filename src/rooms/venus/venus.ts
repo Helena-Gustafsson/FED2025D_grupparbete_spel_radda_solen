@@ -2,6 +2,8 @@ import "./venus.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import { calculatePoints } from "../../shared/points"
+import { saveScore } from "../../shared/storage"
 
 interface VenusState {
 	tileIndices: number[]
@@ -219,8 +221,16 @@ function handleWin() {
 
 	const finalTime = container?.querySelector(".venus-final-time")
 	const winLayer = container?.querySelector(".venus-win-layer")
+	const finalScore = container?.querySelector(".venus-final-score")
+
+	const score = calculatePoints(timer.getTime())
 
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+
+	if (finalScore) finalScore.textContent = score.toString()
+
+	saveScore(score)
+
 	winLayer?.classList.remove("hidden")
 
 	localStorage.removeItem(STORAGE_KEY)

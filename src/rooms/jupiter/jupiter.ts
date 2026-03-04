@@ -3,6 +3,8 @@ import "./jupiter.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import { calculatePoints } from "../../shared/points"
+import { saveScore } from "../../shared/storage"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
@@ -103,9 +105,7 @@ export function initJupiterRoom(roomData?: any) {
 	let playerVelocityY = 0 // Spelarens hastighet uppåt/nedåt
 	let gameTime = 0
 
-	let levelFinished = false
-	let gamePaused = false
-	let timerId: number | null = null
+	let gameWon = false
 
 	const keys = { left: false, right: false }
 
@@ -150,7 +150,7 @@ export function initJupiterRoom(roomData?: any) {
 	}
 
 	function gameLoop() {
-		if (gamePaused) return
+		if (gameWon) return
 
 		// Applicera gravitation (drar spelaren nedåt)
 		playerVelocityY += 0.5
@@ -221,6 +221,7 @@ export function initJupiterRoom(roomData?: any) {
 	}
 
 	function winGame() {
+		gameWon = true
 		// Dölj spelet
 		gameScreen.classList.add("hidden")
 
@@ -307,9 +308,16 @@ function handleWin() {
 
 	const winLayer = container?.querySelector(".jupiter-win-layer")
 	const finalTime = container?.querySelector(".jupiter-final-time")
+	const finalPoints = container?.querySelector(".jupiter-final-score")
+
+	const score = calculatePoints(timer.getTime())
 
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
 	winLayer?.classList.remove("hidden")
+
+	if (finalPoints) finalPoints.textContent = score.toString()
+
+	saveScore(score)
 }
 
 function markJupiterRoomCompleted() {

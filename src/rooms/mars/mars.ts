@@ -3,6 +3,8 @@ import "./mars.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import { calculatePoints } from "../../shared/points"
+import { saveScore } from "../../shared/storage"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
@@ -330,9 +332,16 @@ function handleWin() {
 
 	const winLayer = container?.querySelector(".mars-win-layer")
 	const finalTime = container?.querySelector(".mars-final-time")
+	const finalScore = container?.querySelector(".mars-final-score")
+
+	const score = calculatePoints(timer.getTime())
 
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
 	winLayer?.classList.remove("hidden")
+
+	if (finalScore) finalScore.textContent = score.toString()
+
+	saveScore(score)
 }
 
 function markMarsRoomCompleted() {

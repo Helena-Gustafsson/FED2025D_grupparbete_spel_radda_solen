@@ -6,6 +6,8 @@ import backgroundUrl from "./space.jpg"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import { calculatePoints } from "../../shared/points"
+import { saveScore } from "../../shared/storage"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
@@ -471,9 +473,16 @@ function handleWin() {
 
 	const winLayer = container?.querySelector(".saturn-win-layer")
 	const finalTime = container?.querySelector(".saturn-final-time")
+	const finalPoints = container?.querySelector(".saturn-final-score")
+
+	const score = calculatePoints(timer.getTime())
 
 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
 	winLayer?.classList.remove("hidden")
+
+	if (finalPoints) finalPoints.textContent = score.toString()
+
+	saveScore(score)
 }
 
 function markSaturnRoomCompleted() {

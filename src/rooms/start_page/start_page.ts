@@ -1,5 +1,7 @@
 import "./start_page.css"
 
+import { clearGameState, savePlayerName } from "../../shared/storage"
+
 // ==== START PAGE ELEMENTS ====
 
 const startPageContainer = document.getElementById("start-page")
@@ -19,7 +21,7 @@ function markStartPageCompleted() {
 
 const loginContainer = document.getElementById("login")
 
-const overlay = document.getElementById("login-overlay") as HTMLElement
+// const overlay = document.getElementById("login-overlay") as HTMLElement
 const form = document.getElementById("login-form") as HTMLFormElement
 const nameInput = document.getElementById("player-name") as HTMLInputElement
 const nameError = document.getElementById("name-error") as HTMLElement
@@ -45,7 +47,8 @@ export function initLoginPage() {
 			return
 		}
 
-		localStorage.setItem("playerName", name)
+		clearGameState()
+		savePlayerName(name)
 		markLoginPageCompleted()
 	})
 }
