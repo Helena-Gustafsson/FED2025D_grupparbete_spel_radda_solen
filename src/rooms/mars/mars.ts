@@ -2,6 +2,8 @@ import "./mars.css"
 
 import { Timer, TimerDisplay } from "../../shared/timer"
 
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
 let timer: Timer
 let timerDisplay: TimerDisplay
 
@@ -299,6 +301,9 @@ function startNewGame() {
 	timer.reset()
 	timer.start()
 	timerDisplay.start()
+
+	globalTimer.start()
+	globalTimerDisplay.start()
 }
 
 function initDom() {
@@ -319,6 +324,9 @@ function initDom() {
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
 
 	const winLayer = container?.querySelector(".mars-win-layer")
 	const finalTime = container?.querySelector(".mars-final-time")

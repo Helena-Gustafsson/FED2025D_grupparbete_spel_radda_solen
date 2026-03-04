@@ -194,9 +194,7 @@
 						<h2>Saturnus klar</h2>
 						<p>Tid: <span class="saturn-final-time">0</span>s</p>
 						<p>text</p>
-						<button id="nextRoomButton" class="saturn-btn saturn-next-planet">
-							Nästa planet
-						</button>
+						<button class="saturn-btn saturn-next-planet">Nästa planet</button>
 					</div>
 
 					<div class="saturn-timer-display">0:00</div>
@@ -238,7 +236,7 @@
 					<div class="jupiter-overlay jupiter-win-layer hidden">
 						<h2>Jupiter klar</h2>
 						<p>Tid: <span class="jupiter-final-time">0</span>s</p>
-						<button id="nextRoomButton" class="jupiter-btn jupiter-next-planet">
+						<button class="jupiter-btn jupiter-next-planet">
 							Nästa planet
 						</button>
 					</div>
@@ -417,62 +415,80 @@
 			<!-- ========================= -->
 			<!--   SLUTPUSSEL – MERKURIUS  -->
 			<!-- ========================= -->
-			<section id="mercury-room" class="room" style="display: none">
-				<!-- Intro -->
+			<section id="mercury-room" class="room">
+				<div class="mercury-container">
+					<div class="mercury-overlay mercury-start-layer">
+						<h2 id="mercury-title">Merkurius</h2>
+						<p id="mercury-description">PARAGRAF</p>
+						<button class="mercury-btn mercury-start-trigger">Starta</button>
+					</div>
+
+					<div class="mercury-overlay mercury-win-layer hidden">
+						<h2>Merkurius klar</h2>
+						<p>Tid: <span class="mercury-final-time">0</span>s</p>
+						<button class="mercury-btn mercury-next-planet">
+							Nästa planet
+						</button>
+					</div>
+
+					<div class="mercury-timer-display">0:00</div>
+
+					<div class="mercury-viewport">
+						<div id="mercury-game" class="mercury-game-container">
+							<!-- Game Details (Timer + Score) -->
+							<div class="game-details">
+								<span id="mercury-timer">Tid: 0s</span>
+								<span id="mercury-score">Poäng: 1000</span>
+							</div>
+
+							<!-- Play Board (Pusslet) -->
+							<div class="play-board">
+								<h2>Knäck krypteringskoden</h2>
+								<p class="puzzle-instruction">
+									Varje bokstav har ett nummer.<br />
+									A=1, B=2, C=3, och så vidare...<br /><br />
+									Vad blir <strong>MERKURIUS</strong>?
+								</p>
+
+								<div class="code-input">
+									<label for="mercury-answer">Ange koden:</label>
+									<input
+										type="number"
+										id="mercury-answer"
+										placeholder="?"
+										min="0" />
+								</div>
+
+								<button id="mercury-submit-btn" class="btn btn-primary">
+									Lås upp dörren
+								</button>
+
+								<p id="mercury-feedback" class="feedback"></p>
+								<p id="mercury-hint" class="hint"></p>
+							</div>
+
+							<!-- Controls (bara restart, INGEN skip) -->
+							<div class="controls">
+								<button id="mercury-restart-btn" class="btn btn-secondary">
+									Starta om rummet
+								</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Intro
 				<div id="mercury-intro" class="room-intro">
 					<h1 id="mercury-title"></h1>
 					<p id="mercury-description"></p>
 					<button id="mercury-start-btn" class="btn btn-primary">
 						Starta rummet
 					</button>
-				</div>
+				</div> -->
 
 				<!-- Game -->
-				<div
-					id="mercury-game"
-					class="mercury-game-container"
-					style="display: none">
-					<!-- Game Details (Timer + Score) -->
-					<div class="game-details">
-						<span id="mercury-timer">Tid: 0s</span>
-						<span id="mercury-score">Poäng: 1000</span>
-					</div>
 
-					<!-- Play Board (Pusslet) -->
-					<div class="play-board">
-						<h2>Knäck krypteringskoden</h2>
-						<p class="puzzle-instruction">
-							Varje bokstav har ett nummer.<br />
-							A=1, B=2, C=3, och så vidare...<br /><br />
-							Vad blir <strong>MERKURIUS</strong>?
-						</p>
-
-						<div class="code-input">
-							<label for="mercury-answer">Ange koden:</label>
-							<input
-								type="number"
-								id="mercury-answer"
-								placeholder="?"
-								min="0" />
-						</div>
-
-						<button id="mercury-submit-btn" class="btn btn-primary">
-							Lås upp dörren
-						</button>
-
-						<p id="mercury-feedback" class="feedback" style="display: none"></p>
-						<p id="mercury-hint" class="hint" style="display: none"></p>
-					</div>
-
-					<!-- Controls (bara restart, INGEN skip) -->
-					<div class="controls">
-						<button id="mercury-restart-btn" class="btn btn-secondary">
-							Starta om rummet
-						</button>
-					</div>
-				</div>
-
-				<!-- Result -->
+				<!-- Result
 				<div id="mercury-result" class="room-result" style="display: none">
 					<h2 id="mercury-result-title"></h2>
 					<p id="mercury-result-text"></p>
@@ -483,13 +499,19 @@
 					<button id="mercury-continue-btn" class="btn btn-primary">
 						Fortsätt till nästa planet
 					</button>
-				</div>
+				</div> -->
 			</section>
 
 			<!-- ========================= -->
 			<!--      AVSLUT - SOLEN       -->
 			<!-- ========================= -->
-			<section id="sun"></section>
+			<section id="sun-room" class="sun-room hidden">
+				<video class="sun-video" autoplay muted loop></video>
+				<div class="sun-content">
+					<h1 class="sun-title"></h1>
+					<button class="sun-restart">Spela om hela spelet</button>
+				</div>
+			</section>
 		</main>
 
 		<footer></footer>

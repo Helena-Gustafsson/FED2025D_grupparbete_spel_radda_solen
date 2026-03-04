@@ -1,6 +1,8 @@
 import "./venus.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
 interface VenusState {
 	tileIndices: number[]
 	elapsedTime: number
@@ -90,9 +92,14 @@ function initDom() {
 function startNewGame() {
 	container?.querySelector(".venus-start-layer")?.classList.add("hidden")
 	shufflePuzzle()
+
 	timer.reset()
 	timer.start()
 	timerDisplay.start()
+
+	globalTimer.start()
+	globalTimerDisplay.start()
+
 	saveState()
 }
 
@@ -206,6 +213,9 @@ function isSolved() {
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
 
 	const finalTime = container?.querySelector(".venus-final-time")
 	const winLayer = container?.querySelector(".venus-win-layer")

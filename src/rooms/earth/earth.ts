@@ -1,6 +1,8 @@
 import "./earth.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
 interface EarthState {
 	gridState: boolean[]
 	elapsedTime: number
@@ -66,9 +68,14 @@ function initDom() {
 function startNewGame() {
 	container?.querySelector(".earth-start-layer")?.classList.add("hidden")
 	shufflePuzzle()
+
 	timer.reset()
 	timer.start()
 	timerDisplay.start()
+
+	globalTimer.start()
+	globalTimerDisplay.start()
+
 	saveState()
 }
 
@@ -135,6 +142,9 @@ function isSolved() {
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
 
 	const winLayer = container?.querySelector(".earth-win-layer")
 	const finalTime = container?.querySelector(".earth-final-time")
