@@ -18,7 +18,7 @@ const TILE_SIZE = 32
 const ROWS = 16
 const COLUMNS = 16
 
-const board = document.getElementById("board") as HTMLCanvasElement
+const board = document.getElementById("saturn-board") as HTMLCanvasElement
 const context = board.getContext("2d") as CanvasRenderingContext2D | null
 if (!context) throw new Error("No 2D context")
 
@@ -109,7 +109,9 @@ function stopClock() {
 export function initSaturnRoom() {
 	timer = new Timer()
 
-	const canvas = document.getElementById("board") as HTMLCanvasElement | null
+	const canvas = document.getElementById(
+		"saturn-board",
+	) as HTMLCanvasElement | null
 
 	if (!canvas) {
 		console.error("Canvas element not found")
