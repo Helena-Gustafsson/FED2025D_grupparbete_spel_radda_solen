@@ -2,9 +2,7 @@ import "./saturn.css"
 import shipUrl from "./ship.svg"
 import rockurl from "./rock.svg"
 import backgroundUrl from "./space.jpg"
-
 import { Timer, TimerDisplay } from "../../shared/timer"
-
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
 import { calculatePoints } from "../../shared/points"
 import { saveScore } from "../../shared/storage"
@@ -345,12 +343,6 @@ function update(time: number) {
 	} else {
 		requestAnimationFrame(update)
 	}
-
-	// window.dispatchEvent(
-	// 	new CustomEvent("room-complete", {
-	// 		detail: { id: roomData.id, score: finalScore, artifactCollected: true },
-	// 	}),
-	// )
 }
 
 function moveShip(e: KeyboardEvent) {
@@ -416,24 +408,6 @@ function detectCollision(bullet: IBullet, rock: IRock) {
 		bullet.y + bullet.height > rock.y_pos // a's bottom left corner passes b's top left corner
 	)
 }
-
-// function resetGame() {
-// 	gameOver = false
-// 	victory = false
-
-// 	rockArray.length = 0
-// 	bulletArray.length = 0
-
-// 	ship.x_pos = board.width / 2 - TILE_SIZE
-// 	// reset velocity to the original per‑second value
-// 	rockVelocityX = 60
-
-// 	stopClock()
-// 	seconds = 0
-// 	updateTimerDisplay()
-
-// 	createRocks()
-// }
 
 const container = document.getElementById("saturn-room") as HTMLElement
 
