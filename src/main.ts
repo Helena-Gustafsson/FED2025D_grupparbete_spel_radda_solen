@@ -14,30 +14,6 @@ import { initSunRoom } from "./rooms/sun/sun"
 
 import roomsData from "./rooms.json"
 
-type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
-
-initSunRoom()
-
-const roomMap: Record<string, InitRoomFunction> = {
-	// typ som hjärtat i det hela, när json säger att vi ska köra mercury, då vet main att dens ka köra initMercuryRoom
-	//Neptune: initNeptuneRoom,
-	// Uranus: initUranusRoom,
-	// Saturnus: initSaturnRoom,
-	// Venus: initVenusRoom,
-	// Jupiter: initJupiterRoom,
-	// Mars: initMarsRoom,
-	//Earth: initEarthRoom,
-	//Merkurius: initMercuryRoom,
-	Sun: initSunRoom,
-	Uranus: initUranusRoom,
-	Saturnus: initSaturnRoom,
-	Venus: initVenusRoom,
-	Jupiter: initJupiterRoom,
-	Mars: initMarsRoom,
-	Jorden: initEarthRoom,
-	Merkurius: initMercuryRoom,
-}
-
 const startPageContainer = document.getElementById("start-page")
 const loginContainer = document.getElementById("login")
 const neptuneContainer = document.getElementById("neptune-room")
@@ -48,6 +24,7 @@ const marsContainer = document.getElementById("mars-room")
 const earthContainer = document.getElementById("earth-room")
 const venusContainer = document.getElementById("venus-room")
 const mercuryContainer = document.getElementById("mercury-room")
+const sunContainer = document.getElementById("sun-room")
 
 function initAll() {
 	document.querySelectorAll("main section").forEach((section) => {
@@ -65,10 +42,7 @@ function initAll() {
 	window.addEventListener("MARS_ROOM_COMPLETED", showEarthRoom)
 	window.addEventListener("EARTH_ROOM_COMPLETED", showVenusRoom)
 	window.addEventListener("VENUS_ROOM_COMPLETED", showMercuryRoom)
-	window.addEventListener("MERCURY_ROOM_COMPLETED", () => {
-		// Optionally show a completion message or perform any final actions
-		console.log("All rooms completed!")
-	})
+	window.addEventListener("MERCURY_ROOM_COMPLETED", showSunRoom)
 }
 
 function showStartPage() {
@@ -119,6 +93,11 @@ function showVenusRoom() {
 function showMercuryRoom() {
 	mercuryContainer?.classList.remove("hidden")
 	initMercuryRoom(roomsData.rooms.find((r) => r.planet === "Merkurius")!)
+}
+
+function showSunRoom() {
+	sunContainer?.classList.remove("hidden")
+	initSunRoom()
 }
 
 initAll()
