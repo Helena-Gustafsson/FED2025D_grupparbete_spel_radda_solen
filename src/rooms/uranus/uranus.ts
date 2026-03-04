@@ -8,6 +8,8 @@ import memoryBackSvg from "./svg/memory-back.svg"
 
 import { Timer, TimerDisplay } from "../../shared/timer"
 
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
 let timer: Timer
 let timerDisplay: TimerDisplay
 
@@ -42,26 +44,26 @@ export function initUranusRoom() {
 	let totalSeconds = 0 // räknar totala sekunder sedan spelet startade
 
 	// Funktion som uppdaterar timern varje sekund
-	function updateTimer() {
-		totalSeconds++ // öka tiden med 1 sekund
+	// function updateTimer() {
+	// 	totalSeconds++ // öka tiden med 1 sekund
 
-		const minutes = Math.floor(totalSeconds / 60) // räkna ut minuter
-		const seconds = totalSeconds % 60 // räkna ut sekunder (0–59)
+	// 	const minutes = Math.floor(totalSeconds / 60) // räkna ut minuter
+	// 	const seconds = totalSeconds % 60 // räkna ut sekunder (0–59)
 
-		// Uppdatera texten i timern
-		uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
-	}
+	// 	// Uppdatera texten i timern
+	// 	uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
+	// }
 
 	function handleStartButtonClick() {
 		if (timerInterval !== null) return
-		timerInterval = setInterval(updateTimer, ONE_SECOND)
+		// timerInterval = setInterval(updateTimer, ONE_SECOND)
 		uranusStartButton.classList.add("hidden")
 	}
 
 	function handleStartButtonKeydown(event: KeyboardEvent) {
 		if (event.key !== "Enter") return
 		if (timerInterval !== null) return
-		timerInterval = setInterval(updateTimer, ONE_SECOND)
+		// timerInterval = setInterval(updateTimer, ONE_SECOND)
 		uranusStartButton.classList.add("hidden")
 	}
 
@@ -285,6 +287,9 @@ function startNewGame() {
 	timer.reset()
 	timer.start()
 	timerDisplay.start()
+
+	globalTimer.start()
+	globalTimerDisplay.start()
 }
 
 function initDom() {
@@ -305,6 +310,9 @@ function initDom() {
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
 
 	const winLayer = container?.querySelector(".uranus-win-layer")
 	const finalTime = container?.querySelector(".uranus-final-time")

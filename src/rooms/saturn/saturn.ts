@@ -5,6 +5,8 @@ import backgroundUrl from "./space.jpg"
 
 import { Timer, TimerDisplay } from "../../shared/timer"
 
+import { globalTimer, globalTimerDisplay } from "../../global_timer"
+
 let timer: Timer
 let timerDisplay: TimerDisplay
 
@@ -439,6 +441,9 @@ function startNewGame() {
 	timer.start()
 	timerDisplay.start()
 
+	globalTimer.start()
+	globalTimerDisplay.start()
+
 	startGame()
 }
 
@@ -460,6 +465,9 @@ function initDom() {
 function handleWin() {
 	timer.stop()
 	timerDisplay.stop()
+
+	globalTimer.stop()
+	globalTimerDisplay.stop()
 
 	const winLayer = container?.querySelector(".saturn-win-layer")
 	const finalTime = container?.querySelector(".saturn-final-time")

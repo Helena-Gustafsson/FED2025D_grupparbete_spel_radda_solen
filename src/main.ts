@@ -1,8 +1,6 @@
 import "modern-normalize/modern-normalize.css"
 import "./style.css"
 
-import { Timer, TimerDisplay } from "./shared/timer"
-
 import { initStartPageRoom, initLoginPage } from "./rooms/start_page/start_page"
 import { initNeptuneRoom } from "./rooms/neptune/neptune"
 import { initUranusRoom } from "./rooms/uranus/uranus"
@@ -14,10 +12,6 @@ import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 
 import roomsData from "./rooms.json"
-
-// const timer = new Timer()
-// const timerElement = document.getElementById("game-timer") as HTMLElement
-// const timerDisplay = new TimerDisplay(timer, timerElement)
 
 type InitRoomFunction = (roomData: any) => void //  ALLA RUM SKA HA DENNA!!!
 
