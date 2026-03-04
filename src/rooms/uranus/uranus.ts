@@ -1,5 +1,5 @@
 // ========================= //
-//       IMPORT/EXPORT       //
+//           IMPORT          //
 // ========================= //
 
 import "./uranus.css"
@@ -12,25 +12,23 @@ import { calculatePoints } from "../../shared/points"
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
 import { saveScore } from "../../shared/storage"
 
+// ======================================================== //
+// INITIERA URANUS-RUMMET (FÖRBEREDELSER, TIMER OCH EXPORT) //
+// ======================================================== //
+
 let timer: Timer
 let timerDisplay: TimerDisplay
 
 const container = document.getElementById("uranus-room") as HTMLElement
 
-//Init Fuction för att starta rummet från main.ts
 export function initUranusRoom() {
-	// ========================= //
-	// INITIERA URANUS-RUMMET //
-	// ========================= //
-
-	timer = new Timer() // Skapar en ny timer-instans
+	timer = new Timer() // Skapar en ny timer
 
 	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
 		return
 	}
 
-	const uranusTimer = document.getElementById("uranusTimer") as HTMLSpanElement
 	const uranusStartButton = document.getElementById(
 		"uranusStartButton",
 	) as HTMLButtonElement
@@ -119,8 +117,8 @@ export function initUranusRoom() {
 			checkMatch() // två kort vända → jämför dem
 		}
 
-		// TA BORT
-		completedRoom()
+		// TA BORT endast i testningssyfte för snabb completion
+		//completedRoom()
 	}
 
 	// Jämför de två vända korten
