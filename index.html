@@ -121,49 +121,47 @@
 			<section id="jupiter-room"></section>
 			<!-- ========================= -->
 			<!--      RUM 4 – MARS         -->
-			<!-- ========================= -->
-			<section id="mars-room" class="room">
-				<!-- Intro -->
+			=========================
+			<!-- <section id="mars-room" class="room">
+				Intro
 				<div id="mars-intro" class="room-intro">
 					<h1 id="mars-title"></h1>
 					<p id="mars-description"></p>
 					<button id="mars-start-btn" class="btn btn-primary">
 						Starta spelet
 					</button>
+				</div> -->
+
+			<!-- Snake Game -->
+			<div id="mars-game" class="mars-game-container">
+				<!-- Game Details (Score + Timer) -->
+				<!-- <div class="game-details">
+					<span id="mars-timer">Tid: 0s</span>
+					<span class="score">Poäng: <span id="mars-score">0</span></span>
+				</div> -->
+
+				<!-- Play Board (Snake-spelet) -->
+				<!-- <div class="play-board" id="mars-play-board"> -->
+					<!-- Snake och mat genereras här av JavaScript -->
+				<!-- </div> -->
+
+				<!-- Controls (Pilar för mobil) -->
+				<!-- <div class="controls">
+					<i
+						data-key="ArrowLeft"
+						class="fa-solid fa-chevron-left control-icon"></i>
+					<i data-key="ArrowUp" class="fa-solid fa-chevron-up control-icon"></i>
+					<i
+						data-key="ArrowRight"
+						class="fa-solid fa-chevron-right control-icon"></i>
+					<i
+						data-key="ArrowDown"
+						class="fa-solid fa-chevron-down control-icon"></i>
 				</div>
+			</div> -->
 
-				<!-- Snake Game -->
-				<div id="mars-game" class="mars-game-container">
-					<!-- Game Details (Score + Timer) -->
-					<div class="game-details">
-						<span id="mars-timer">Tid: 0s</span>
-						<span class="score">Poäng: <span id="mars-score">0</span></span>
-					</div>
-
-					<!-- Play Board (Snake-spelet) -->
-					<div class="play-board" id="mars-play-board">
-						<!-- Snake och mat genereras här av JavaScript -->
-					</div>
-
-					<!-- Controls (Pilar för mobil) -->
-					<div class="controls">
-						<i
-							data-key="ArrowLeft"
-							class="fa-solid fa-chevron-left control-icon"></i>
-						<i
-							data-key="ArrowUp"
-							class="fa-solid fa-chevron-up control-icon"></i>
-						<i
-							data-key="ArrowRight"
-							class="fa-solid fa-chevron-right control-icon"></i>
-						<i
-							data-key="ArrowDown"
-							class="fa-solid fa-chevron-down control-icon"></i>
-					</div>
-				</div>
-
-				<!-- Result -->
-				<div id="mars-result" class="room-result">
+			<!-- Result -->
+			<!-- <div id="mars-result" class="room-result">
 					<h2 id="mars-result-title"></h2>
 					<p id="mars-result-text"></p>
 					<div class="result-stats">
@@ -174,7 +172,7 @@
 						Fortsätt till nästa planet
 					</button>
 				</div>
-			</section>
+			</section> -->
 			<!-- ========================= -->
 			<!--      FAKTASIDA – JORDEN   -->
 			<!-- ========================= -->
@@ -192,7 +190,14 @@
 			<!-- ========================= -->
 			<!--      AVSLUT - SOLEN       -->
 			<!-- ========================= -->
-			<section id="sun"></section>
+			<section id="sun-room" class="sun-room hidden">
+				<video class="sun-video" autoplay muted loop></video>
+				<div class="sun-content">
+					<h1 class="sun-title"></h1>
+					<button class="sun-restart">Spela om hela spelet</button>
+				</div>
+			</section>
+
 		</main>
 
 		<footer></footer>
