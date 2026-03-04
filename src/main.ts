@@ -95,15 +95,12 @@ function showMercuryRoom() {
 	initMercuryRoom(roomsData.rooms.find((r) => r.planet === "Merkurius")!)
 }
 
-function showSunRoom() {
+function showSunRoom(ev: CustomEvent<{ success: boolean }>) {
 	sunContainer?.classList.remove("hidden")
-	initSunRoom()
+	initSunRoom(ev.detail.success)
 }
 
 initAll()
-
-// const progressBarFill = document.getElementById("progress-bar-fill") as HTMLElement
-// const progressBarText = document.getElementById("progress-bar-text") as HTMLElement
 
 //#region DEBUG
 

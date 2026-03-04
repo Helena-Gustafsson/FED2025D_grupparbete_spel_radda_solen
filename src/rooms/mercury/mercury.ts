@@ -148,10 +148,12 @@ function checkAnswer(): void {
 
 	attempts++
 
+	markMercuryRoomCompleted(playerAnswer === CORRECT_ANSWER)
+
 	if (playerAnswer === CORRECT_ANSWER) {
-		handleCorrectAnswer()
+		// handleCorrectAnswer()
 	} else {
-		handleWrongAnswer()
+		// handleWrongAnswer()
 	}
 }
 
@@ -292,7 +294,9 @@ function handleWin() {
 	winLayer?.classList.remove("hidden")
 }
 
-function markMercuryRoomCompleted() {
-	dispatchEvent(new Event("MERCURY_ROOM_COMPLETED"))
+function markMercuryRoomCompleted(winner: boolean) {
+	dispatchEvent(
+		new CustomEvent("MERCURY_ROOM_COMPLETED", { detail: { success: winner } }),
+	)
 	container?.classList.add("hidden")
 }

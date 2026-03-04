@@ -8,10 +8,12 @@ function markSunRoomCompleted(event: Event) {
 	showEnding(event as CustomEvent<{ success: boolean }>)
 }
 
-export function initSunRoom() {
+export function initSunRoom(winner: boolean) {
 	if (!container) return
 
-	window.addEventListener("MERCURY_ROOM_COMPLETED", markSunRoomCompleted)
+	showEnding(winner)
+
+	// window.addEventListener("MERCURY_ROOM_COMPLETED", markSunRoomCompleted)
 
 	//knappen som laddar om hela spelet
 	container
@@ -55,10 +57,10 @@ function createDebugButtons() {
 }
 
 // slutskärmen som visas bereoende på om spelaren lyckas eller misslyckas
-function showEnding(event: CustomEvent<{ success: boolean }>) {
+function showEnding(success: boolean) {
 	container?.classList.remove("hidden")
 
-	const { success } = event.detail
+	// const { success } = event.detail
 
 	const video = container?.querySelector(".sun-video") as HTMLVideoElement
 	const title = container?.querySelector(".sun-title") as HTMLElement
