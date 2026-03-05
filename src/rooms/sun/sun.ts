@@ -3,6 +3,7 @@ import successVideo from "./sun_success.mp4"
 import failureVideo from "./sun_failure.mp4"
 
 import { calculateTotalScore } from "../../shared/storage"
+import { globalTimer } from "../../global_timer"
 
 const container = document.getElementById("sun-room")
 
@@ -65,24 +66,31 @@ function showEnding(success: boolean) {
 	// const { success } = event.detail
 
 	const video = container?.querySelector(".sun-video") as HTMLVideoElement
-	const title = container?.querySelector(".sun-title") as HTMLElement
+	const description = container?.querySelector(
+		".sun-description",
+	) as HTMLElement
 
 	if (success) {
 		video.src = successVideo
 		video.play()
 
-		title.textContent =
-			"Bra jobbat! Du klarade alla utmaningar och räddade solen! Ditt totala poäng är: " +
-			calculateTotalScore()
+		const totalSecond = Math.round(globalTimer.getTime() / 1000)
+
+		const minutes = Math.floor(totalSecond / 60)
+		const seconds = totalSecond % 60
+
+		description.textContent = `Bra jobbat! Du klarade alla utmaningar och räddade solen! Ditt totala poäng är: ${calculateTotalScore()}
+			Totala tiden: ${minutes}:${seconds.toString().padStart(2, "0")}`
 	} else {
 		video.src = failureVideo
 		video.play()
 
-		title.textContent =
+		description.textContent =
 			"Tyvärr misslyckades du med uppdraget och solen exploderade!"
 	}
 }
 
 function restartGame() {
 	location.reload()
+	localStorage.removeItem("gameState")
 }

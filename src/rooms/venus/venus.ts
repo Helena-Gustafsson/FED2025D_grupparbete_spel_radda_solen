@@ -3,7 +3,7 @@ import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
 import { calculatePoints } from "../../shared/points"
-import { saveScore } from "../../shared/storage"
+import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 
 interface VenusState {
 	tileIndices: number[]
@@ -230,6 +230,10 @@ function handleWin() {
 	if (finalScore) finalScore.textContent = score.toString()
 
 	saveScore(score)
+
+	setElapsedTime(globalTimer.getTime())
+
+	setCurrentRoom("mercury")
 
 	winLayer?.classList.remove("hidden")
 

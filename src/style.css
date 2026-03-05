@@ -2,6 +2,15 @@
 /*          VIDEO BAKGRUND                    */
 /* ========================================== */
 
+html {
+	font-family: Play, sans-serif;
+}
+
+h1,
+h2 {
+	font-family: Orbitron, sans-serif;
+}
+
 body {
 	color: white;
 	margin: 0;

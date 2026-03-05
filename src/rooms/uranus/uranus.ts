@@ -10,7 +10,7 @@ import { Timer, TimerDisplay } from "../../shared/timer"
 import { calculatePoints } from "../../shared/points"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-import { saveScore } from "../../shared/storage"
+import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 
 // ========================= //
 //     SET_UP URANUS-ROOM    //
@@ -77,7 +77,7 @@ export function initUranusRoom() {
 		}
 
 		// TA BORT endast i testningssyfte för snabb completion
-		//completedRoom()
+		completedRoom()
 	}
 
 	// Jämför de två vända korten
@@ -302,6 +302,10 @@ function handleWin() {
 	if (finalPoints) finalPoints.textContent = score.toString()
 
 	saveScore(score)
+
+	setCurrentRoom("saturn")
+
+	setElapsedTime(globalTimer.getTime())
 
 	winLayer?.classList.remove("hidden")
 }

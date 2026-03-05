@@ -12,6 +12,9 @@ import { initVenusRoom } from "./rooms/venus/venus"
 import { initMercuryRoom } from "./rooms/mercury/mercury"
 import { initSunRoom } from "./rooms/sun/sun"
 
+import { getCurrentRoom, getElapsedTime } from "./shared/storage"
+import { globalTimer, globalTimerDisplay } from "./global_timer"
+
 import roomsData from "./rooms.json"
 
 const startPageContainer = document.getElementById("start-page")
@@ -31,7 +34,45 @@ function initAll() {
 		;(section as HTMLElement).classList.add("hidden")
 	})
 
-	showStartPage()
+	const elapsedTime = getElapsedTime()
+
+	if (elapsedTime) {
+		globalTimer.load(elapsedTime)
+		globalTimerDisplay.start()
+	}
+
+	const currentRoom = getCurrentRoom()
+
+	if (currentRoom) {
+		switch (currentRoom) {
+			case "neptune":
+				showNeptuneRoom()
+				break
+			case "uranus":
+				showUranusRoom()
+				break
+			case "saturn":
+				showSaturnRoom()
+				break
+			case "jupiter":
+				showJupiterRoom()
+				break
+			case "mars":
+				showMarsRoom()
+				break
+			case "earth":
+				showEarthRoom()
+				break
+			case "venus":
+				showVenusRoom()
+				break
+			case "mercury":
+				showMercuryRoom()
+				break
+		}
+	} else {
+		showStartPage()
+	}
 
 	window.addEventListener("START_PAGE_COMPLETED", showLoginPage)
 	window.addEventListener("LOGIN_PAGE_COMPLETED", showNeptuneRoom)
