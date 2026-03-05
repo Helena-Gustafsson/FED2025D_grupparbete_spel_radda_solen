@@ -15,8 +15,6 @@ import { initSunRoom } from "./rooms/sun/sun"
 import { getCurrentRoom, getElapsedTime } from "./shared/storage"
 import { globalTimer, globalTimerDisplay } from "./global_timer"
 
-import roomsData from "./rooms.json"
-
 const startPageContainer = document.getElementById("start-page")
 const loginContainer = document.getElementById("login")
 const neptuneContainer = document.getElementById("neptune-room")
@@ -118,7 +116,7 @@ function showJupiterRoom() {
 
 function showMarsRoom() {
 	marsContainer?.classList.remove("hidden")
-	initMarsRoom(roomsData.rooms.find((r) => r.planet === "Mars")!)
+	initMarsRoom()
 }
 
 function showEarthRoom() {
@@ -133,12 +131,13 @@ function showVenusRoom() {
 
 function showMercuryRoom() {
 	mercuryContainer?.classList.remove("hidden")
-	initMercuryRoom(roomsData.rooms.find((r) => r.planet === "Merkurius")!)
+	initMercuryRoom()
 }
 
-function showSunRoom(ev: CustomEvent<{ success: boolean }>) {
+function showSunRoom(ev: Event) {
+	const customEvent = ev as CustomEvent<{ success: boolean }>
 	sunContainer?.classList.remove("hidden")
-	initSunRoom(ev.detail.success)
+	initSunRoom(customEvent.detail.success)
 }
 
 initAll()

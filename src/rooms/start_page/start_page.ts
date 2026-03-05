@@ -29,28 +29,28 @@ const nameError = document.getElementById("name-error") as HTMLElement
 export function initLoginPage() {
 	nameInput.focus()
 
-	form.addEventListener("submit", (e) => {
-		e.preventDefault()
-		const name = nameInput.value.trim()
+	form.addEventListener("submit", submitName)
+}
 
-		if (!name) {
-			nameInput.classList.add("error")
-			nameError.textContent = "⚠ Du måste ange ett namn."
-			nameInput.addEventListener(
-				"input",
-				() => {
-					nameInput.classList.remove("error")
-					nameError.textContent = ""
-				},
-				{ once: true },
-			)
-			return
-		}
+function submitName(event: SubmitEvent) {
+	event.preventDefault()
+	const name = nameInput.value.trim()
 
-		clearGameState()
-		savePlayerName(name)
-		markLoginPageCompleted()
-	})
+	if (!name) {
+		nameInput.classList.add("error")
+		nameError.textContent = "⚠ Du måste ange ett namn."
+		nameInput.addEventListener("input", handleInput, { once: true })
+		return
+	}
+
+	clearGameState()
+	savePlayerName(name)
+	markLoginPageCompleted()
+}
+
+function handleInput() {
+	nameInput.classList.remove("error")
+	nameError.textContent = ""
 }
 
 function markLoginPageCompleted() {

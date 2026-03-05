@@ -7,10 +7,11 @@ import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
 
 import { Timer, TimerDisplay } from "../../shared/timer"
-import { calculatePoints } from "../../shared/points"
+// import { calculateScore } from "../../shared/score"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+import { handleWin } from "../../shared/handle_win"
 
 // ========================= //
 //     SET_UP URANUS-ROOM    //
@@ -226,7 +227,7 @@ export function initUranusRoom() {
 		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
 		nextRoomButton.addEventListener("keydown", handleNextRoomKey)
 
-		handleWin()
+		handleWin("uranus", container, timer, timerDisplay)
 		nextRoomButton.focus()
 	}
 
@@ -285,30 +286,32 @@ function initDom() {
 //    WIN & NEXT ROOM   //
 // ==================== //
 
-function handleWin() {
-	timer.stop()
-	timerDisplay.stop()
+// handleWin("uranus", container, timer, timerDisplay)
 
-	globalTimer.stop()
-	globalTimerDisplay.stop()
+// function handleWin() {
+// 	timer.stop()
+// 	timerDisplay.stop()
 
-	const winLayer = container?.querySelector(".uranus-win-layer")
-	const finalTime = container?.querySelector(".uranus-final-time")
-	const finalPoints = container?.querySelector(".uranus-final-score")
+// 	globalTimer.stop()
+// 	globalTimerDisplay.stop()
 
-	const score = calculatePoints(timer.getTime())
+// 	const winLayer = container?.querySelector(".uranus-win-layer")
+// 	const finalTime = container?.querySelector(".uranus-final-time")
+// 	const finalPoints = container?.querySelector(".uranus-final-score")
 
-	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-	if (finalPoints) finalPoints.textContent = score.toString()
+// 	const score = calculateScore(timer.getTime())
 
-	saveScore(score)
+// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+// 	if (finalPoints) finalPoints.textContent = score.toString()
 
-	setCurrentRoom("saturn")
+// 	saveScore(score)
 
-	setElapsedTime(globalTimer.getTime())
+// 	setCurrentRoom("saturn")
 
-	winLayer?.classList.remove("hidden")
-}
+// 	setElapsedTime(globalTimer.getTime())
+
+// 	winLayer?.classList.remove("hidden")
+// }
 
 function markUranusRoomCompleted() {
 	dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))

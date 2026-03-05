@@ -3,8 +3,9 @@ import "./jupiter.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-import { calculatePoints } from "../../shared/points"
-import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+// import { calculateScore } from "../../shared/score"
+// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+import { handleWin } from "../../shared/handle_win"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
@@ -41,10 +42,10 @@ let timerDisplay: TimerDisplay
 
 // =============================================================
 
-export function initJupiterRoom(roomData?: any) {
+export function initJupiterRoom() {
 	timer = new Timer()
 	// ======== Dom Elements ============
-	const jupiterSection = document.getElementById("jupiter-room")!
+	// const jupiterSection = document.getElementById("jupiter-room")!
 
 	// ======== HTML STRUCTURE ==========
 	// 	jupiterSection.innerHTML = /* html */ `
@@ -188,7 +189,7 @@ export function initJupiterRoom(roomData?: any) {
 		const playerLeft = playerX
 		const playerRight = playerX + 40 //astronautbredd
 
-		for (let platform of platforms) {
+		for (const platform of platforms) {
 			// är astronaut över plattformen?
 			const isAbovePlatform =
 				playerRight > platform.x && playerLeft < platform.x + platform.width
@@ -229,7 +230,7 @@ export function initJupiterRoom(roomData?: any) {
 		const artifactsScreen = document.getElementById("jupiter-artifacts")!
 		artifactsScreen.classList.remove("hidden")
 
-		handleWin()
+		handleWin("jupiter", container, timer, timerDisplay)
 	}
 
 	function startGame() {
@@ -299,30 +300,30 @@ function initDom() {
 		?.addEventListener("click", markJupiterRoomCompleted)
 }
 
-function handleWin() {
-	timer.stop()
-	timerDisplay.stop()
+// function handleWin() {
+// 	timer.stop()
+// 	timerDisplay.stop()
 
-	globalTimer.stop()
-	globalTimerDisplay.stop()
+// 	globalTimer.stop()
+// 	globalTimerDisplay.stop()
 
-	const winLayer = container?.querySelector(".jupiter-win-layer")
-	const finalTime = container?.querySelector(".jupiter-final-time")
-	const finalPoints = container?.querySelector(".jupiter-final-score")
+// 	const winLayer = container?.querySelector(".jupiter-win-layer")
+// 	const finalTime = container?.querySelector(".jupiter-final-time")
+// 	const finalPoints = container?.querySelector(".jupiter-final-score")
 
-	const score = calculatePoints(timer.getTime())
+// 	const score = calculateScore(timer.getTime())
 
-	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-	winLayer?.classList.remove("hidden")
+// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+// 	winLayer?.classList.remove("hidden")
 
-	if (finalPoints) finalPoints.textContent = score.toString()
+// 	if (finalPoints) finalPoints.textContent = score.toString()
 
-	saveScore(score)
+// 	saveScore(score)
 
-	setElapsedTime(globalTimer.getTime())
+// 	setElapsedTime(globalTimer.getTime())
 
-	setCurrentRoom("mars")
-}
+// 	setCurrentRoom("mars")
+// }
 
 function markJupiterRoomCompleted() {
 	dispatchEvent(new Event("JUPITER_ROOM_COMPLETED"))

@@ -4,8 +4,9 @@ import rockurl from "./rock.svg"
 import backgroundUrl from "./space.jpg"
 import { Timer, TimerDisplay } from "../../shared/timer"
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-import { calculatePoints } from "../../shared/points"
-import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+// import { calculateScore } from "../../shared/score"
+// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+import { handleWin } from "../../shared/handle_win"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
@@ -340,7 +341,7 @@ function update(time: number) {
 
 		if (victory) {
 			// markSaturnRoomCompleted()
-			handleWin()
+			handleWin("saturn", container, timer, timerDisplay)
 		}
 	} else {
 		requestAnimationFrame(update)
@@ -440,30 +441,30 @@ function initDom() {
 		?.addEventListener("click", markSaturnRoomCompleted)
 }
 
-function handleWin() {
-	timer.stop()
-	timerDisplay.stop()
+// function handleWin() {
+// 	timer.stop()
+// 	timerDisplay.stop()
 
-	globalTimer.stop()
-	globalTimerDisplay.stop()
+// 	globalTimer.stop()
+// 	globalTimerDisplay.stop()
 
-	const winLayer = container?.querySelector(".saturn-win-layer")
-	const finalTime = container?.querySelector(".saturn-final-time")
-	const finalPoints = container?.querySelector(".saturn-final-score")
+// 	const winLayer = container?.querySelector(".saturn-win-layer")
+// 	const finalTime = container?.querySelector(".saturn-final-time")
+// 	const finalPoints = container?.querySelector(".saturn-final-score")
 
-	const score = calculatePoints(timer.getTime())
+// 	const score = calculateScore(timer.getTime())
 
-	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-	winLayer?.classList.remove("hidden")
+// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+// 	winLayer?.classList.remove("hidden")
 
-	if (finalPoints) finalPoints.textContent = score.toString()
+// 	if (finalPoints) finalPoints.textContent = score.toString()
 
-	saveScore(score)
+// 	saveScore(score)
 
-	setElapsedTime(globalTimer.getTime())
+// 	setElapsedTime(globalTimer.getTime())
 
-	setCurrentRoom("jupiter")
-}
+// 	setCurrentRoom("jupiter")
+// }
 
 function markSaturnRoomCompleted() {
 	dispatchEvent(new Event("SATURN_ROOM_COMPLETED"))

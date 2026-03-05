@@ -3,40 +3,41 @@ import "./mars.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-import { calculatePoints } from "../../shared/points"
-import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+// import { calculateScore } from "../../shared/score"
+// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+import { handleWin } from "../../shared/handle_win"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
 
-type RoomData = {
-	id: string
-	planet: string
-	title?: string
-	description?: string
-}
+// type RoomData = {
+// 	id: string
+// 	planet: string
+// 	title?: string
+// 	description?: string
+// }
 
-export function initMarsRoom(roomData: RoomData): void {
+export function initMarsRoom(): void {
 	timer = new Timer()
 
 	const section = document.getElementById("mars-room") as HTMLElement
-	const intro = document.getElementById("mars-intro") as HTMLElement
+	// const intro = document.getElementById("mars-intro") as HTMLElement
 	const gameContainer = document.getElementById("mars-game") as HTMLElement
-	const result = document.getElementById("mars-result") as HTMLElement
+	// const result = document.getElementById("mars-result") as HTMLElement
 
 	const startBtn = document.querySelector(".mars-start-trigger") as HTMLElement
-	const continueBtn = document.getElementById(
-		"mars-continue-btn",
-	) as HTMLElement
+	// const continueBtn = document.getElementById(
+	// 	"mars-continue-btn",
+	// ) as HTMLElement
 
-	const title = document.getElementById("mars-title") as HTMLElement
-	const description = document.getElementById("mars-description") as HTMLElement
+	// const title = document.getElementById("mars-title") as HTMLElement
+	// const description = document.getElementById("mars-description") as HTMLElement
 
 	const playBoard = document.getElementById("mars-play-board") as HTMLElement
 	const scoreElement = document.getElementById("mars-score") as HTMLElement
 	const timerElement = document.getElementById("mars-timer") as HTMLElement
-	const finalScore = document.getElementById("mars-final-score") as HTMLElement
-	const finalTime = document.getElementById("mars-final-time") as HTMLElement
+	// const finalScore = document.getElementById("mars-final-score") as HTMLElement
+	// const finalTime = document.getElementById("mars-final-time") as HTMLElement
 
 	const controls = document.querySelectorAll(".controls i")
 
@@ -57,14 +58,14 @@ export function initMarsRoom(roomData: RoomData): void {
 	let timerId: number
 
 	// Visa rätt sektion
-	document.querySelectorAll("main section").forEach((s) => {
-		// ;(s as HTMLElement).style.display = "none"
-	})
+	// document.querySelectorAll("main section").forEach((s) => {
+	// 	// ;(s as HTMLElement).style.display = "none"
+	// })
 	section.style.display = "flex"
 
-	title.textContent = roomData.title || "Mars"
-	description.textContent =
-		roomData.description || "Klara spelet för att få artefakten."
+	// title.textContent = roomData.title || "Mars"
+	// description.textContent =
+	// 	roomData.description || "Klara spelet för att få artefakten."
 
 	// gameContainer.style.display = "none"
 	// result.style.display = "none"
@@ -142,45 +143,45 @@ export function initMarsRoom(roomData: RoomData): void {
 		}, 1000)
 	}
 
-	function winGame() {
-		clearInterval(intervalId)
-		clearInterval(timerId)
+	// function winGame() {
+	// 	clearInterval(intervalId)
+	// 	clearInterval(timerId)
 
-		let winOverlay = document.getElementById("mars-win-overlay")
-		if (!winOverlay) {
-			winOverlay = document.createElement("div")
-			winOverlay.id = "mars-win-overlay"
-			gameContainer.appendChild(winOverlay)
-		}
+	// 	let winOverlay = document.getElementById("mars-win-overlay")
+	// 	if (!winOverlay) {
+	// 		winOverlay = document.createElement("div")
+	// 		winOverlay.id = "mars-win-overlay"
+	// 		gameContainer.appendChild(winOverlay)
+	// 	}
 
-		winOverlay.style.display = "flex"
-		winOverlay.innerHTML = `
-        <div class="win-content">
-            <h2>Snyggt jobbat!</h2>
-            <p>Du klarade utmaningen och får nu <strong>${score}</strong> marsbars.</p>
-            <button id="mars-win-next-btn">Gå vidare till nästa spel</button>
-        </div>`
+	// 	winOverlay.style.display = "flex"
+	// 	winOverlay.innerHTML = `
+	//       <div class="win-content">
+	//           <h2>Snyggt jobbat!</h2>
+	//           <p>Du klarade utmaningen och får nu <strong>${score}</strong> marsbars.</p>
+	//           <button id="mars-win-next-btn">Gå vidare till nästa spel</button>
+	//       </div>`
 
-		document
-			.getElementById("mars-win-next-btn")
-			?.addEventListener("click", () => {
-				// Dölj vinst-overlay innan vi går vidare
-				winOverlay!.style.display = "none"
+	// 	document
+	// 		.getElementById("mars-win-next-btn")
+	// 		?.addEventListener("click", () => {
+	// 			// Dölj vinst-overlay innan vi går vidare
+	// 			winOverlay!.style.display = "none"
 
-				// Visa resultatskärmen
-				gameContainer.style.display = "none"
-				// result.style.display = "block"
-				finalScore.textContent = score.toString()
-				finalTime.textContent = time.toString()
+	// 			// Visa resultatskärmen
+	// 			gameContainer.style.display = "none"
+	// 			// result.style.display = "block"
+	// 			finalScore.textContent = score.toString()
+	// 			finalTime.textContent = time.toString()
 
-				markMarsRoomCompleted()
-				// window.dispatchEvent(
-				// 	new CustomEvent("room-complete", {
-				// 		detail: { id: roomData.id, score: score, artifactCollected: true },
-				// 	}),
-				// )
-			})
-	}
+	// 			markMarsRoomCompleted()
+	// 			// window.dispatchEvent(
+	// 			// 	new CustomEvent("room-complete", {
+	// 			// 		detail: { id: roomData.id, score: score, artifactCollected: true },
+	// 			// 	}),
+	// 			// )
+	// 		})
+	// }
 
 	function initGame() {
 		if (gameOver) return endGame()
@@ -199,7 +200,7 @@ export function initMarsRoom(roomData: RoomData): void {
 				// winGame()
 
 				clearInterval(intervalId)
-				handleWin()
+				handleWin("mars", container, timer, timerDisplay)
 				return
 			}
 		}
@@ -323,30 +324,30 @@ function initDom() {
 		?.addEventListener("click", markMarsRoomCompleted)
 }
 
-function handleWin() {
-	timer.stop()
-	timerDisplay.stop()
+// function handleWin() {
+// 	timer.stop()
+// 	timerDisplay.stop()
 
-	globalTimer.stop()
-	globalTimerDisplay.stop()
+// 	globalTimer.stop()
+// 	globalTimerDisplay.stop()
 
-	const winLayer = container?.querySelector(".mars-win-layer")
-	const finalTime = container?.querySelector(".mars-final-time")
-	const finalScore = container?.querySelector(".mars-final-score")
+// 	const winLayer = container?.querySelector(".mars-win-layer")
+// 	const finalTime = container?.querySelector(".mars-final-time")
+// 	const finalScore = container?.querySelector(".mars-final-score")
 
-	const score = calculatePoints(timer.getTime())
+// 	const score = calculateScore(timer.getTime())
 
-	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-	winLayer?.classList.remove("hidden")
+// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+// 	winLayer?.classList.remove("hidden")
 
-	if (finalScore) finalScore.textContent = score.toString()
+// 	if (finalScore) finalScore.textContent = score.toString()
 
-	saveScore(score)
+// 	saveScore(score)
 
-	setElapsedTime(globalTimer.getTime())
+// 	setElapsedTime(globalTimer.getTime())
 
-	setCurrentRoom("earth")
-}
+// 	setCurrentRoom("earth")
+// }
 
 function markMarsRoomCompleted() {
 	dispatchEvent(new Event("MARS_ROOM_COMPLETED"))

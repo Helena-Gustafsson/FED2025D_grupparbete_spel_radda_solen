@@ -2,8 +2,9 @@ import "./venus.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
 
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-import { calculatePoints } from "../../shared/points"
-import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+// import { calculateScore } from "../../shared/score"
+// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
+import { handleWin } from "../../shared/handle_win"
 
 interface VenusState {
 	tileIndices: number[]
@@ -154,7 +155,7 @@ function performMove(targetIdx: number) {
 	updateElementPosition(emptyTileIndex)
 	saveState()
 
-	if (isSolved()) handleWin()
+	if (isSolved()) handleWin("venus", container, timer, timerDisplay)
 }
 
 function renderAllPositions() {
@@ -212,33 +213,33 @@ function isSolved() {
 	)
 }
 
-function handleWin() {
-	timer.stop()
-	timerDisplay.stop()
+// function handleWin() {
+// 	timer.stop()
+// 	timerDisplay.stop()
 
-	globalTimer.stop()
-	globalTimerDisplay.stop()
+// 	globalTimer.stop()
+// 	globalTimerDisplay.stop()
 
-	const finalTime = container?.querySelector(".venus-final-time")
-	const winLayer = container?.querySelector(".venus-win-layer")
-	const finalScore = container?.querySelector(".venus-final-score")
+// 	const finalTime = container?.querySelector(".venus-final-time")
+// 	const winLayer = container?.querySelector(".venus-win-layer")
+// 	const finalScore = container?.querySelector(".venus-final-score")
 
-	const score = calculatePoints(timer.getTime())
+// 	const score = calculateScore(timer.getTime())
 
-	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
+// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
 
-	if (finalScore) finalScore.textContent = score.toString()
+// 	if (finalScore) finalScore.textContent = score.toString()
 
-	saveScore(score)
+// 	saveScore(score)
 
-	setElapsedTime(globalTimer.getTime())
+// 	setElapsedTime(globalTimer.getTime())
 
-	setCurrentRoom("mercury")
+// 	setCurrentRoom("mercury")
 
-	winLayer?.classList.remove("hidden")
+// 	winLayer?.classList.remove("hidden")
 
-	localStorage.removeItem(STORAGE_KEY)
-}
+// 	localStorage.removeItem(STORAGE_KEY)
+// }
 
 function saveState() {
 	localStorage.setItem(

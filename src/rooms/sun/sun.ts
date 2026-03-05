@@ -7,9 +7,9 @@ import { globalTimer } from "../../global_timer"
 
 const container = document.getElementById("sun-room")
 
-function markSunRoomCompleted(event: Event) {
-	showEnding(event as CustomEvent<{ success: boolean }>)
-}
+// function markSunRoomCompleted(event: Event) {
+// 	showEnding(event as CustomEvent<{ success: boolean }>)
+// }
 
 export function initSunRoom(winner: boolean) {
 	if (!container) return
