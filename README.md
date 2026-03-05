@@ -1,3 +1,34 @@
+# GRUPPARBETE - RÄDDA SOLEN
+
+Detta är ett grupparbete genomfört inom kurserna Agilt projektarbete och JavaScript på Front End Developer-utbildningen. Grupparbetet startade med 6 personer men slutade på 4 personer: Märta, Gustav, Lottie Helena. Upggiften var att skapa ett webbaserat escape room-spel. Vi valde att göra ett spel med rymdtema i solsystemet. 
+
+Spelaren är medlem i The Galactic Council och har i uppdrag att rädda solsystemet innan solen exploderar. För att lyckas måste spelaren resa genom solsystemets planeter och lösa ett spel/pussel för att komma vidare till nästa planet för att senare kunna lösa ett slutpussel för att rädda solen vid lyckat kod eller vid misslyckande bevittna när solen sprängs. 
+
+## Startsida
+
+(Lägg in info)
+
+## Spelupplägg
+
+Vi har lite old-school/retro spel/pussel. 
+
+Spelaren färdas genom planeterna (rummen) i ordning:
+
+- **Neptunus** Startsida/spelinfo för att starta spelet 
+- **Uranus** Memory spel - Helena
+- **Saturnus** Spaceinvadors - Märta 
+- **Jupiter** Planet Jump - (Anders var ansvarig men behövde tyvärr hoppa av grupparbetet, men vi beslöt att behålla hans spel)
+- **Mars** Snakes - Lottie
+- **Jorden** Lights off - Gustav (denna var först tänkt som en sida för vår 6:e medlem som bytte grupp efter första veckan så Gustav tog på sig ett extra spel)
+- **Venus** Slide pussel - Gustav
+- **Merkurius** Kod - Lottie (flyttades från mars)
+
+**LÄGGA IN BILDER**
+
+
+(ORIGINAL README NEDAN - vill inte radera ännu) 
+
+
 # Escape the Solar System
 
 Detta är ett grupparbete genomfört inom kurserna Agilt projektarbete och JavaScript på Front End Developer-utbildningen, de som har varit med i grupparbetet är Märta, Helena, Anders, Gustav, Lottie och Wael. Escape the Solar System är ett webbaserat escape room-spel med rymdtema, utvecklat i HTML, CSS och JavaScript/Typescript.
