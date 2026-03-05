@@ -1,5 +1,4 @@
-.hidden {
-	/* Lägg i style.css */
+/* .hidden {
 	display: none !important;
 }
 
@@ -41,7 +40,7 @@
 	background-color: oklch(0% 0 0 / 0.5);
 	padding-inline: 1rem;
 	border-radius: 0.5rem;
-}
+} */
 
 .earth-viewport {
 	position: relative;

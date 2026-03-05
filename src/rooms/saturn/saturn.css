@@ -23,7 +23,7 @@
 	box-shadow: 0 0 25px black;
 }
 
-.saturn-container {
+/* .saturn-container {
 	position: relative;
 	color: oklch(100% 0 0);
 	padding: 2rem;
@@ -61,7 +61,7 @@
 	background-color: oklch(0% 0 0 / 0.5);
 	padding-inline: 1rem;
 	border-radius: 0.5rem;
-}
+} */
 
 .saturn-viewport {
 	position: relative;

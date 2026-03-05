@@ -27,25 +27,10 @@
 		<header>
 			<h1>Rädda Solen</h1>
 
-			<div id="progress-bar">
-				<div id="progress-bar-fill"></div>
-				<span id="progress-bar-text">0% klar</span>
+			<div class="timer-display">
+				Total tid: <span id="game-timer">0:00</span>
 			</div>
-
-			<div id="game-timer">0:00</div>
 		</header>
-
-		<!-- ======================================== -->
-		<!--   ASIDE MED NAVBAR (DÖLJS UNDER SPELET)  -->
-		<!-- ======================================== -->
-
-		<aside></aside>
-
-		<!-- ===================================================== -->
-		<!--  ASIDE MED PROGRESS BAR_TIMER ( VISAS UNDER SPELET)   -->
-		<!-- ===================================================== -->
-
-		<aside></aside>
 
 		<!-- ************************************** -->
 		<!-- ****** ALLA RUM OCH DELAR FÖR SPELET   -->
@@ -58,8 +43,8 @@
 			<section id="start-page">
 				<div class="start-page-content">
 					<div class="start-page-buttons">
-						<button class="start-page-high-score">High-score</button>
-						<button class="start-page-about-us">Om oss</button>
+						<button class="planet-btn start-page-high-score">High-score</button>
+						<button class="planet-btn start-page-about-us">Om oss</button>
 					</div>
 					<div class="start-page-description">
 						Lorem ipsum dolor sit amet consectetur, adipisicing elit. Fugit sit
@@ -67,7 +52,7 @@
 						Officia, reprehenderit? Ipsam iusto optio explicabo doloribus quae
 						nulla. Natus, molestias!
 					</div>
-					<button class="start-page-login-button">Logga in</button>
+					<button class="planet-btn start-page-login-button">Logga in</button>
 				</div>
 			</section>
 
@@ -92,13 +77,6 @@
 			</section>
 
 			<!-- ============================= -->
-			<!--   OM SPELET (EFTER LOGG IN)    -->
-			<!--   MED KNAPP ATT STARTA SPEL    -->
-			<!-- ============================== -->
-
-			<section id="about-game"></section>
-
-			<!-- ============================= -->
 			<!--       HIGHSCORE DELEN        -->
 			<!-- ============================= -->
 
@@ -115,48 +93,37 @@
 
 			<section id="neptune-room">
 				<p class="neptune-description">Välkommen till Neptunus!</p>
-				<button class="neptune-button">FORTSÄTT</button>
+				<button class="planet-btn neptune-button">FORTSÄTT</button>
 			</section>
-
-			<!-- ======================= -->
-			<!--     SPELINFO URANUS     -->
-			<!-- ======================= -->
-
-			<!-- <section id="info-uranus" class="hidden">
-				<img
-					src="public/assets/images/Uranus-img.png"
-					alt="Background picture of the planet Uranus"
-					width="515"
-					height="515"
-					loading="lazy" />
-			</section> -->
 
 			<!-- ========================= -->
 			<!--      RUM 1 – URANUS       -->
 			<!-- ========================= -->
 
 			<section id="uranus-room" class="uranus">
-				<div class="uranus-container">
-					<div class="uranus-overlay uranus-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay uranus-start-layer">
 						<h2>Uranus</h2>
 						<p>Memory spel beskrivning...</p>
 						<button
 							id="uranusStartButton"
-							class="uranus-btn uranus-start-trigger">
+							class="planet-btn uranus-start-trigger">
 							Starta
 						</button>
 					</div>
 
-					<div class="uranus-overlay uranus-win-layer hidden">
+					<div class="planet-overlay uranus-win-layer hidden">
 						<h2>Uranus klar</h2>
 						<p>Tid: <span class="uranus-final-time">0</span></p>
 						<p>Poäng: <span class="uranus-final-score">0</span></p>
-						<button id="nextRoomButton" class="uranus-btn uranus-next-planet">
+						<button id="nextRoomButton" class="planet-btn uranus-next-planet">
 							Nästa planet
 						</button>
 					</div>
 
-					<div class="uranus-timer-display">0:00</div>
+					<div class="timer-display">
+						Uranus tid: <span class="uranus-timer-display">0:00</span>
+					</div>
 
 					<div class="uranus-viewport">
 						<div id="game-board" class="uranus-board"></div>
@@ -177,25 +144,27 @@
 			<!--      RUM 2 – SATURNUS     -->
 			<!-- ========================= -->
 			<section id="saturn-room" class="saturn-room">
-				<div class="saturn-container">
-					<div class="saturn-overlay saturn-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay saturn-start-layer">
 						<h2>Saturnus</h2>
 						<p>hej hej hej</p>
 						<button
 							id="saturnStartButton"
-							class="saturn-btn saturn-start-trigger">
+							class="planet-btn saturn-start-trigger">
 							Starta
 						</button>
 					</div>
 
-					<div class="saturn-overlay saturn-win-layer hidden">
+					<div class="planet-overlay saturn-win-layer hidden">
 						<h2>Saturnus klar</h2>
 						<p>Tid: <span class="saturn-final-time">0</span></p>
 						<p>Poäng: <span class="saturn-final-score">0</span></p>
-						<button class="saturn-btn saturn-next-planet">Nästa planet</button>
+						<button class="planet-btn saturn-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="saturn-timer-display">0:00</div>
+					<div class="timer-display">
+						Saturnus tid: <span class="saturn-timer-display">0:00</span>
+					</div>
 
 					<div class="saturn-viewport">
 						<canvas id="saturn-board" class="saturn-board"></canvas>
@@ -211,27 +180,27 @@
 			<!--      RUM 3 – JUPITER      -->
 			<!-- ========================= -->
 			<section id="jupiter-room">
-				<div class="jupiter-container">
-					<div class="jupiter-overlay jupiter-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay jupiter-start-layer">
 						<h2>Jupiter</h2>
 						<p>Hoppa mellan plattformarna för att nå andra sidan!</p>
 						<button
 							id="jupiterStartButton"
-							class="jupiter-btn jupiter-start-trigger">
+							class="planet-btn jupiter-start-trigger">
 							Starta
 						</button>
 					</div>
 
-					<div class="jupiter-overlay jupiter-win-layer hidden">
+					<div class="planet-overlay jupiter-win-layer hidden">
 						<h2>Jupiter klar</h2>
 						<p>Tid: <span class="jupiter-final-time">0</span></p>
 						<p>Poäng: <span class="jupiter-final-score">0</span></p>
-						<button class="jupiter-btn jupiter-next-planet">
-							Nästa planet
-						</button>
+						<button class="planet-btn jupiter-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="jupiter-timer-display">0:00</div>
+					<div class="timer-display">
+						Jupiter tid: <span class="jupiter-timer-display">0:00</span>
+					</div>
 
 					<div class="jupiter-viewport">
 						<div class="jupiter-container">
@@ -282,21 +251,23 @@
 			<!--      RUM 4 – MARS         -->
 			<!-- ========================= -->
 			<section id="mars-room" class="room">
-				<div class="mars-container">
-					<div class="mars-overlay mars-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay mars-start-layer">
 						<h2 id="mars-title">Mars</h2>
 						<p id="mars-description"></p>
-						<button class="mars-btn mars-start-trigger">Starta</button>
+						<button class="planet-btn mars-start-trigger">Starta</button>
 					</div>
 
-					<div class="mars-overlay mars-win-layer hidden">
+					<div class="planet-overlay mars-win-layer hidden">
 						<h2>Mars klar</h2>
 						<p>Tid: <span class="mars-final-time">0</span></p>
 						<p>Poäng: <span class="mars-final-score">0</span></p>
-						<button class="mars-btn mars-next-planet">Nästa planet</button>
+						<button class="planet-btn mars-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="mars-timer-display">0:00</div>
+					<div class="timer-display">
+						Mars tid: <span class="mars-timer-display">0:00</span>
+					</div>
 
 					<div class="mars-viewport">
 						<!-- Intro
@@ -357,21 +328,23 @@
 			<!--      RUM 5 – JORDEN   -->
 			<!-- ========================= -->
 			<section id="earth-room">
-				<div class="earth-container">
-					<div class="earth-overlay earth-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay earth-start-layer">
 						<h2>Jorden</h2>
 						<p>Släck alla rutor</p>
-						<button class="earth-btn earth-start-trigger">Starta</button>
+						<button class="planet-btn earth-start-trigger">Starta</button>
 					</div>
 
-					<div class="earth-overlay earth-win-layer hidden">
+					<div class="planet-overlay earth-win-layer hidden">
 						<h2>Jorden klar</h2>
 						<p>Tid: <span class="earth-final-time">0</span></p>
 						<p>Poäng: <span class="earth-final-score">0</span></p>
-						<button class="earth-btn earth-next-planet">Nästa planet</button>
+						<button class="planet-btn earth-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="earth-timer-display">0:00</div>
+					<div class="timer-display">
+						Jorden tid: <span class="earth-timer-display">0:00</span>
+					</div>
 
 					<div class="earth-viewport">
 						<div class="earth-board"></div>
@@ -383,21 +356,23 @@
 			<!--      RUM 6 – VENUS        -->
 			<!-- ========================= -->
 			<section id="venus-room">
-				<div class="venus-container">
-					<div class="venus-overlay venus-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay venus-start-layer">
 						<h2>Venus</h2>
 						<p>Ordna brickorna i rätt ordning</p>
-						<button class="venus-btn venus-start-trigger">Starta</button>
+						<button class="planet-btn venus-start-trigger">Starta</button>
 					</div>
 
-					<div class="venus-overlay venus-win-layer hidden">
+					<div class="planet-overlay venus-win-layer hidden">
 						<h2>Venus klar</h2>
 						<p>Tid: <span class="venus-final-time">0</span></p>
 						<p>Poäng: <span class="venus-final-score">0</span></p>
-						<button class="venus-btn venus-next-planet">Nästa planet</button>
+						<button class="planet-btn venus-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="venus-timer-display">0:00</div>
+					<div class="timer-display">
+						Venus tid: <span class="venus-timer-display">0:00</span>
+					</div>
 
 					<div class="venus-viewport">
 						<div class="venus-puzzle" tabindex="0"></div>
@@ -409,8 +384,8 @@
 			<!--   SLUTPUSSEL – MERKURIUS  -->
 			<!-- ========================= -->
 			<section id="mercury-room" class="room">
-				<div class="mercury-container">
-					<div class="mercury-overlay mercury-start-layer">
+				<div class="planet-container">
+					<div class="planet-overlay mercury-start-layer">
 						<h2 id="mercury-title">Merkurius</h2>
 						<p id="mercury-description">PARAGRAF</p>
 						<button class="mercury-btn mercury-start-trigger">Starta</button>
@@ -424,7 +399,9 @@
 						</button>
 					</div> -->
 
-					<div class="mercury-timer-display">0:00</div>
+					<div class="timer-display">
+						Merkurius tid: <span class="mercury-timer-display">0:00</span>
+					</div>
 
 					<div class="mercury-viewport">
 						<div id="mercury-game" class="mercury-game-container">
