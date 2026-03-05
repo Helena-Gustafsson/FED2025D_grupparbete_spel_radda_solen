@@ -1,5 +1,5 @@
 // ========================= //
-//       IMPORT/EXPORT       //
+//           IMPORT          //
 // ========================= //
 
 import "./uranus.css"
@@ -12,65 +12,22 @@ import { calculatePoints } from "../../shared/points"
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
 import { saveScore } from "../../shared/storage"
 
+// ========================= //
+//     SET_UP URANUS-ROOM    //
+// ========================= //
+
 let timer: Timer
 let timerDisplay: TimerDisplay
 
 const container = document.getElementById("uranus-room") as HTMLElement
 
-//Init Fuction för att starta rummet från main.ts
 export function initUranusRoom() {
-	// ========================= //
-	// INITIERA URANUS-RUMMET //
-	// ========================= //
-
-	timer = new Timer() // Skapar en ny timer-instans
+	timer = new Timer() // Skapar en ny timer
 
 	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
 		return
 	}
-
-	const uranusTimer = document.getElementById("uranusTimer") as HTMLSpanElement
-	const uranusStartButton = document.getElementById(
-		"uranusStartButton",
-	) as HTMLButtonElement
-	const nextRoomButton = document.getElementById(
-		"nextRoomButton",
-	) as HTMLButtonElement
-
-	// ========================= //
-	//         ROOM TIMER        //
-	// ========================= //
-
-	let timerInterval: number | null = null // (null = ingen timer igång)
-	let totalSeconds = 0 // räknar totala sekunder sedan spelet startade
-
-	// Funktion som uppdaterar timern varje sekund
-	// function updateTimer() {
-	// 	totalSeconds++ // öka tiden med 1 sekund
-
-	// 	const minutes = Math.floor(totalSeconds / 60) // räkna ut minuter
-	// 	const seconds = totalSeconds % 60 // räkna ut sekunder (0–59)
-
-	// 	// Uppdatera texten i timern
-	// 	uranusTimer.textContent = `${minutes}:${seconds.toString().padStart(2, "0")}`
-	// }
-
-	function handleStartButtonClick() {
-		if (timerInterval !== null) return
-		// timerInterval = setInterval(updateTimer, ONE_SECOND)
-		uranusStartButton.classList.add("hidden")
-	}
-
-	function handleStartButtonKeydown(event: KeyboardEvent) {
-		if (event.key !== "Enter") return
-		if (timerInterval !== null) return
-		// timerInterval = setInterval(updateTimer, ONE_SECOND)
-		uranusStartButton.classList.add("hidden")
-	}
-
-	uranusStartButton.addEventListener("click", handleStartButtonClick)
-	uranusStartButton.addEventListener("keydown", handleStartButtonKeydown)
 
 	// ========================= //
 	//        CREATE CARDS       //
@@ -119,8 +76,8 @@ export function initUranusRoom() {
 			checkMatch() // två kort vända → jämför dem
 		}
 
-		// TA BORT
-		completedRoom()
+		// TA BORT endast i testningssyfte för snabb completion
+		//completedRoom()
 	}
 
 	// Jämför de två vända korten
@@ -155,13 +112,13 @@ export function initUranusRoom() {
 			document.querySelectorAll(".card.matched").length ===
 			duplicatedCards.length
 		) {
-			completedRoom() // spelet är avklarat → skicka eventet
+			completedRoom() // Alla kort matchade → visa vinstlager och aktivera nästa-rum-knappen
 		}
 	}
 
-	// =================================== //
+	// ================================ //
 	//   CREATE CARD LOOP AND ELEMENTS  //
-	// =================================== //
+	// ================================ //
 
 	for (let i = 0; i < duplicatedCards.length; i++) {
 		// Loopar 16 gånger - hela längden av arrayen duplicatedCards
@@ -260,31 +217,31 @@ export function initUranusRoom() {
 	// ========================= //
 
 	function completedRoom() {
-		// Stoppa timern när spelet är klart
-		if (timerInterval !== null) {
-			clearInterval(timerInterval)
-		}
+		const nextRoomButton = container.querySelector(
+			".uranus-next-planet",
+		) as HTMLButtonElement
 
-		function handleNextRoomKey(event: KeyboardEvent) {
-			if (event.key === "Enter" || event.key === " ") {
-				event.preventDefault()
-				markUranusRoomCompleted()
-			}
-		}
 		nextRoomButton.classList.remove("hidden")
-		nextRoomButton.focus()
+
 		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
 		nextRoomButton.addEventListener("keydown", handleNextRoomKey)
 
-		// Skickar event när spelet är avklarat
-		console.log("Uranus room completed in", totalSeconds, "seconds")
-
-		// window.dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))
-
-		handleWin() // Visa vinst-lagret med tid och "nästa rum"-knappen
+		handleWin()
+		nextRoomButton.focus()
 	}
 
-	initDom() // Kör funktionen som lägger till event listeners på startknappen och nästa-rum-knappen
+	initDom()
+}
+
+// ========================= //
+//       ROOM FUNCTIONS      //
+// ========================= //
+
+function handleNextRoomKey(event: KeyboardEvent) {
+	if (event.key === "Enter" || event.key === " ") {
+		event.preventDefault()
+		markUranusRoomCompleted()
+	}
 }
 
 function startNewGame() {
@@ -297,20 +254,36 @@ function startNewGame() {
 	globalTimerDisplay.start()
 }
 
+function handleStartKey(event: KeyboardEvent) {
+	if (event.key === "Enter" || event.key === " ") {
+		event.preventDefault()
+		startNewGame()
+	}
+}
+
 function initDom() {
 	timerDisplay = new TimerDisplay(
 		timer,
 		container.querySelector(".uranus-timer-display") as HTMLSpanElement,
 	)
 
-	// Lägg till event listeners
-	container
-		.querySelector(".uranus-start-trigger")
-		?.addEventListener("click", startNewGame)
+	const startButton = container.querySelector(
+		".uranus-start-trigger",
+	) as HTMLButtonElement
+
+	startButton?.addEventListener("click", startNewGame)
+	startButton?.addEventListener("keydown", handleStartKey)
+
+	startButton.focus()
+
 	container
 		.querySelector(".uranus-next-planet")
 		?.addEventListener("click", markUranusRoomCompleted)
 }
+
+// ==================== //
+//    WIN & NEXT ROOM   //
+// ==================== //
 
 function handleWin() {
 	timer.stop()
