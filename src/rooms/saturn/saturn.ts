@@ -78,6 +78,7 @@ const bulletVelocityY = -300 // Hastighet på kulorna, negativt för att gå upp
 let gameOver = false
 let victory = false
 let started = false
+let wave = 1
 
 let timerInterval: number | null = null
 let seconds = 0
@@ -248,10 +249,18 @@ function update(time: number) {
 	// check for victory, don't draw the last bullet
 	const anyAliveAfter = rockArray.some((r) => r.alive)
 	if (!anyAliveAfter && rockArray.length > 0) {
-		victory = true
-		gameOver = true
+		if (wave === 1) {
+			// lägt till en till våg med stenar, ska fixa lite med
+			wave = 2
+			rockArray.length = 0
+			bulletArray.length = 0
 
-		bulletArray.length = 0
+			createRocks()
+		} else {
+			victory = true
+			gameOver = true
+			bulletArray.length = 0
+		}
 	}
 
 	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
