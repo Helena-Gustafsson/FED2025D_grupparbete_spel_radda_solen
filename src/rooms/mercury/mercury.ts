@@ -1,11 +1,6 @@
 import "./mercury.css"
 
-import { Timer, TimerDisplay } from "../../shared/timer"
-
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-
-let timer: Timer
-let timerDisplay: TimerDisplay
 
 // ===== KONSTANTER =====
 const CORRECT_ANSWER = "135"
@@ -77,8 +72,6 @@ mercuryAnswer?.addEventListener("keypress", (e) => {
 
 // ===== EXPORTERAD FUNKTION =====
 export function initMercuryRoom(): void {
-	timer = new Timer()
-
 	// const mercuryData = roomData
 
 	// mercuryTitle.textContent = roomData.name
@@ -144,9 +137,6 @@ function checkAnswer(): void {
 	}
 
 	// attempts++
-
-	timer.stop()
-	timerDisplay.stop()
 
 	globalTimer.stop()
 	globalTimerDisplay.stop()
@@ -243,20 +233,12 @@ function startNewGame() {
 	console.log("Startar nytt spel i Mercury-rummet")
 
 	container?.querySelector(".mercury-start-layer")?.classList.add("hidden")
-	timer.reset()
-	timer.start()
-	timerDisplay.start()
 
 	globalTimer.start()
 	globalTimerDisplay.start()
 }
 
 function initDom() {
-	timerDisplay = new TimerDisplay(
-		timer,
-		container.querySelector(".mercury-timer-display") as HTMLSpanElement,
-	)
-
 	// Lägg till event listeners
 	container
 		.querySelector(".mercury-start-trigger")
