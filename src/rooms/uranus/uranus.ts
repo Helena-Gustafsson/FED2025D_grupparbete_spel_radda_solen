@@ -78,7 +78,7 @@ export function initUranusRoom() {
 		}
 
 		// TA BORT endast i testningssyfte för snabb completion
-		completedRoom()
+		//completedRoom()
 	}
 
 	// Jämför de två vända korten
