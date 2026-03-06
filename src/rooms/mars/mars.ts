@@ -16,9 +16,7 @@ export function initMarsRoom(): void {
 	const gameContainer = document.getElementById("mars-game") as HTMLElement
 	const startBtn = document.querySelector(".mars-start-trigger") as HTMLElement
 	const playBoard = document.getElementById("mars-play-board") as HTMLElement
-	const scoreElement = document.getElementById("mars-score") as HTMLElement
-	const timerElement = document.getElementById("mars-timer") as HTMLElement
-	const controls = document.querySelectorAll(".controls i")
+	const scoreElement = document.getElementById("mars-bars") as HTMLElement
 
 	// ======================
 	// VARIABLER (SNAKE LOGIK)
@@ -34,8 +32,6 @@ export function initMarsRoom(): void {
 	let gameOver = false
 	let intervalId: number
 	let score = 0
-	let time = 0
-	let timerId: number
 
 	section.style.display = "flex"
 
@@ -48,18 +44,22 @@ export function initMarsRoom(): void {
 		foodY = Math.floor(Math.random() * 30) + 1
 	}
 
-	function changeDirection(e: KeyboardEvent | { key?: string }) {
-		const key = "key" in e ? e.key : undefined
+	function changeDirection(e: KeyboardEvent) {
+		const key = e.key
 		if (key === "ArrowUp" && velocityY !== 1) {
+			e.preventDefault()
 			velocityX = 0
 			velocityY = -1
 		} else if (key === "ArrowDown" && velocityY !== -1) {
+			e.preventDefault()
 			velocityX = 0
 			velocityY = 1
 		} else if (key === "ArrowLeft" && velocityX !== 1) {
+			e.preventDefault()
 			velocityX = -1
 			velocityY = 0
 		} else if (key === "ArrowRight" && velocityX !== -1) {
+			e.preventDefault()
 			velocityX = 1
 			velocityY = 0
 		}
@@ -72,16 +72,15 @@ export function initMarsRoom(): void {
 		velocityY = 0
 		snakeBody = [[snakeX, snakeY]]
 		score = 0
-		time = 0
+
 		gameOver = false
 		scoreElement.textContent = "0"
-		timerElement.textContent = "Tid: 0s"
+
 		updateFoodPosition()
 	}
 
 	function endGame() {
 		clearInterval(intervalId)
-		clearInterval(timerId)
 
 		let overlay = document.getElementById("mars-retry-overlay")
 		if (!overlay) {
@@ -182,10 +181,6 @@ export function initMarsRoom(): void {
 	function startGame() {
 		resetGameState()
 		intervalId = window.setInterval(initGame, 150)
-		timerId = window.setInterval(() => {
-			time++
-			timerElement.textContent = `Tid: ${time}s`
-		}, 1000)
 	}
 
 	// ======================
@@ -197,12 +192,6 @@ export function initMarsRoom(): void {
 		startGame()
 		startNewGame()
 	}
-
-	controls.forEach((btn) => {
-		btn.addEventListener("click", () =>
-			changeDirection({ key: btn.getAttribute("data-key") || "" }),
-		)
-	})
 
 	document.addEventListener("keydown", changeDirection)
 
