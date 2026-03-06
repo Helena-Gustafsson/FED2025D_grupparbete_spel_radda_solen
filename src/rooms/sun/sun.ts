@@ -55,6 +55,8 @@ function showEnding(success: boolean) {
 		video.src = successVideo
 		video.play()
 
+		container?.querySelector(".sun-share")?.classList.remove("hidden")
+
 		const totalSecond = Math.round(globalTimer.getTime() / 1000)
 
 		const minutes = Math.floor(totalSecond / 60)

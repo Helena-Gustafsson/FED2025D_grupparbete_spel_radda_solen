@@ -233,6 +233,9 @@ function startNewGame() {
 	console.log("Startar nytt spel i Mercury-rummet")
 
 	container?.querySelector(".mercury-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
 
 	globalTimer.start()
 	globalTimerDisplay.start()

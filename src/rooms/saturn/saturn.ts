@@ -13,7 +13,7 @@ const backgroundImg = new Image()
 backgroundImg.src = backgroundUrl
 
 // board
-const TILE_SIZE = 32
+const TILE_SIZE = 41
 const ROWS = 16
 const COLUMNS = 16
 
@@ -33,8 +33,8 @@ interface IShip {
 }
 
 const ship: IShip = {
-	width: TILE_SIZE * 2,
-	height: TILE_SIZE,
+	width: TILE_SIZE * 4,
+	height: TILE_SIZE * 2,
 	x_pos: board.width / 2 - TILE_SIZE,
 	y_pos: board.height - TILE_SIZE * 2,
 }
@@ -366,7 +366,7 @@ function shoot(e: KeyboardEvent) {
 
 		//shoot
 		const bullet = {
-			x: ship.x_pos + (ship.width * 15) / 32,
+			x: ship.x_pos + (ship.width * 20) / 41,
 			y: ship.y_pos,
 			width: TILE_SIZE / 8,
 			height: TILE_SIZE / 2,

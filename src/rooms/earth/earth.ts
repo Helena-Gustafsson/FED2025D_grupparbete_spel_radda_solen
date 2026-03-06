@@ -12,7 +12,7 @@ interface EarthState {
 }
 
 const STORAGE_KEY = "earth-puzzle-state"
-const GRID_SIZE = 2
+const GRID_SIZE = 4
 const TOTAL_CELLS = GRID_SIZE * GRID_SIZE
 
 let gridState: boolean[] = []
@@ -88,6 +88,9 @@ function startNewGame() {
 
 function resumeGame() {
 	container?.querySelector(".earth-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
 	timer.start()
 	timerDisplay.start()
 	updateBoardDom()
