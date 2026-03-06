@@ -23,7 +23,7 @@ let timerDisplay: TimerDisplay
 const container = document.getElementById("uranus-room") as HTMLElement
 
 export function initUranusRoom() {
-	timer = new Timer() // Skapar en ny timer
+	timer = new Timer() // Samma individuella timer för alla rum
 
 	const gameBoard = document.getElementById("game-board") // Hämtar "game-board" där korten ska läggas
 	if (gameBoard === null) {
@@ -73,12 +73,12 @@ export function initUranusRoom() {
 		flippedCards.push(card) // lägg till kortet i arrayen
 
 		if (flippedCards.length === 2) {
-			lockCards = true //LÅS DIREKT när två kort är vända
+			lockCards = true //Lås direkt när två kort är vända
 			checkMatch() // två kort vända → jämför dem
 		}
 
 		// TA BORT endast i testningssyfte för snabb completion
-		completedRoom()
+		//completedRoom()
 	}
 
 	// Jämför de två vända korten
