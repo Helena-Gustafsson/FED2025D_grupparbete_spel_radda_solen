@@ -4,8 +4,6 @@ import rockurl from "./rock.svg"
 import backgroundUrl from "./space.jpg"
 import { Timer, TimerDisplay } from "../../shared/timer"
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-// import { calculateScore } from "../../shared/score"
-// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 import { handleWin } from "../../shared/handle_win"
 
 let timer: Timer
@@ -78,8 +76,8 @@ const bulletArray: IBullet[] = []
 const bulletVelocityY = -300 // Hastighet på kulorna, negativt för att gå uppåt
 
 let gameOver = false
-let started = false
 let victory = false
+let started = false
 
 let timerInterval: number | null = null
 let seconds = 0
@@ -107,6 +105,13 @@ function stopClock() {
 	}
 }
 
+function handleRestartKey(e: KeyboardEvent) {
+	if (gameOver && e.code === "Enter" && !victory) {
+		resetGame()
+		startGame()
+	}
+}
+
 export function initSaturnRoom() {
 	timer = new Timer()
 
@@ -118,8 +123,6 @@ export function initSaturnRoom() {
 		console.error("Canvas element not found")
 		return
 	}
-
-	const context = canvas.getContext("2d") as CanvasRenderingContext2D | null
 
 	if (context) {
 		context.fillStyle = "black"
@@ -140,26 +143,20 @@ export function initSaturnRoom() {
 
 		shipImg.onerror = (err) => {
 			console.error("Image failed to load", err)
-			console.log("Tried loading:", shipImg.src)
 		}
 
 		shipImg.src = shipUrl
 	}
 
-	// förbereder spelet, men startar det inte förrän klickas
-	const startBtn = document.getElementById("saturn-start-btn")
-	startBtn?.addEventListener("click", () => {
-		if (!started) {
-			started = true
-			startBtn.setAttribute("disabled", "")
-			startGame()
-		}
-	})
+	document.addEventListener("keydown", moveShip)
+	document.addEventListener("keydown", shoot)
+	document.addEventListener("keydown", handleRestartKey)
 
 	initDom()
 }
 
 function startGame() {
+	started = true
 	// skapar nya stenar och bullets varje gång spelet startas
 	rockImg = new Image()
 	rockImg.src = rockurl
@@ -168,29 +165,17 @@ function startGame() {
 	ship.x_pos = board.width / 2 - TILE_SIZE
 	rockVelocityX = 60
 
-	// resetGame()
 	createRocks()
 
 	lastTime = 0
 	startClock()
 
 	requestAnimationFrame(update)
-	document.addEventListener("keydown", moveShip)
-	document.addEventListener("keydown", shoot)
-	document.addEventListener("keydown", (e) => {
-		if (gameOver && e.code === "Enter" && !victory) {
-			resetGame()
-		}
-	})
 }
 
 function resetGame() {
 	gameOver = false
-	started = false
 	victory = false
-
-	const startBtn = document.getElementById("saturn-start-btn")
-	if (startBtn) startBtn.removeAttribute("disabled")
 
 	rockArray.length = 0
 	bulletArray.length = 0
@@ -260,12 +245,12 @@ function update(time: number) {
 		}
 	}
 
-	// check for victory immediately after collisions so we don't draw the last bullet
+	// check for victory, don't draw the last bullet
 	const anyAliveAfter = rockArray.some((r) => r.alive)
 	if (!anyAliveAfter && rockArray.length > 0) {
 		victory = true
 		gameOver = true
-		// remove remaining bullets so the last shot doesn't stay on the final frame
+
 		bulletArray.length = 0
 	}
 
@@ -314,33 +299,22 @@ function update(time: number) {
 		context.fillStyle = "yellow"
 		context.font = "32px courier"
 		context.textAlign = "center"
-		const msg =
-			victory ?
-				"Snyggt! Du träffade alla stenar och kan nu gå vidare till nästa planet!"
-			:	"Tiden tog slut!"
+		const msg = victory ? "" : "Åh nej, du blev träffad!"
 		context.fillText(msg, board.width / 2, 60, board.width - 20)
 
 		if (!victory) {
-			context.font = "15px courier"
+			context.font = "20px courier"
 			context.fillText(
-				'Tryck på knappen "Starta spelet" för att försöka igen',
+				"Tryck på enter för att försöka igen",
 				board.width / 2,
-				60,
+				100,
 				board.width - 20,
 			)
 		}
 
 		stopClock()
 
-		// förlorar man så
-		if (!victory) {
-			started = false
-			const startBtnEl = document.getElementById("saturn-start-btn")
-			if (startBtnEl) startBtnEl.removeAttribute("disabled")
-		}
-
 		if (victory) {
-			// markSaturnRoomCompleted()
 			handleWin("saturn", container, timer, timerDisplay)
 		}
 	} else {
@@ -349,9 +323,7 @@ function update(time: number) {
 }
 
 function moveShip(e: KeyboardEvent) {
-	if (gameOver) {
-		return
-	}
+	if (!started || gameOver) return
 
 	if (e.code === "ArrowLeft" || e.code === "ArrowRight") {
 		e.preventDefault() // Hindrar sidan från att flyttas höger/vänster
@@ -384,9 +356,10 @@ function createRocks() {
 }
 
 function shoot(e: KeyboardEvent) {
-	if (gameOver) {
-		return
-	}
+	if (!started || gameOver) return
+
+	// gör så att det inte går att håller nere space och skjuta ett streck
+	if (e.repeat) return
 
 	if (e.code === "Space") {
 		e.preventDefault() // Hindrar space från att scrolla sidan
@@ -432,7 +405,6 @@ function initDom() {
 		container.querySelector(".saturn-timer-display") as HTMLSpanElement,
 	)
 
-	// Lägg till event listeners
 	container
 		.querySelector(".saturn-start-trigger")
 		?.addEventListener("click", startNewGame)
@@ -440,31 +412,6 @@ function initDom() {
 		.querySelector(".saturn-next-planet")
 		?.addEventListener("click", markSaturnRoomCompleted)
 }
-
-// function handleWin() {
-// 	timer.stop()
-// 	timerDisplay.stop()
-
-// 	globalTimer.stop()
-// 	globalTimerDisplay.stop()
-
-// 	const winLayer = container?.querySelector(".saturn-win-layer")
-// 	const finalTime = container?.querySelector(".saturn-final-time")
-// 	const finalPoints = container?.querySelector(".saturn-final-score")
-
-// 	const score = calculateScore(timer.getTime())
-
-// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-// 	winLayer?.classList.remove("hidden")
-
-// 	if (finalPoints) finalPoints.textContent = score.toString()
-
-// 	saveScore(score)
-
-// 	setElapsedTime(globalTimer.getTime())
-
-// 	setCurrentRoom("jupiter")
-// }
 
 function markSaturnRoomCompleted() {
 	dispatchEvent(new Event("SATURN_ROOM_COMPLETED"))

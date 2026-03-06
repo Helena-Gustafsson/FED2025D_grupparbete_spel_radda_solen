@@ -1,297 +1,354 @@
 import "./jupiter.css"
-
 import { Timer, TimerDisplay } from "../../shared/timer"
-
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-// import { calculateScore } from "../../shared/score"
-// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 import { handleWin } from "../../shared/handle_win"
+
+/**
+ * @module JupiterRoom
+ * @description Implementerar ett sidoskrollande plattformsspel med ett pixel-perfekt kamerasystem.
+ * Innehåller logik för Parallax-bakgrund, Delta Time-fysik och elastiska animationer.
+ */
 
 let timer: Timer
 let timerDisplay: TimerDisplay
-/*
-# Visa Jupiter-rummet
 
-# Visa en välkomsttext: "Välkommen till Jupiter!"
-# Visa en knapp: "Starta plattformsspelet"
-# Starta spelet
- - Timer startas, visa timer, nedräkning 3,2,1?
+// ================= Fysiska Egenskaper & Tillstånd =================
+let lastTime = 0
+let playerX = 50
+let playerY = 340
+let playerVelocityX = 0
+let playerVelocityY = 0
+let gameWon = false
+let isDying = false
+let coyoteCounter = 0
 
-# Visa spelplanen med fyra plattformar från vänster till höger
-# Placera spelaren på vänster sida
-# Spelmekanik
+/** @constant {number} WORLD_WIDTH Den totala bredden på spelvärlden i pixlar. */
+const WORLD_WIDTH = 1600
+let currentCameraX = 0
 
-# Spelaren kan hoppa mellan plattformarna (använd piltangenter eller knappar)
-# Om spelaren ramlar ner:
- - Visa "Du ramlade! Försök igen."
-# Placera spelaren tillbaka på start
-# Om spelaren når högersidan:
- - Visa "Bra jobbat! Du är på andra sidan."
+/** @constant {number} MAX_CAMERA_SPEED Begränsar kamerans maximala förflyttning per sekund. */
+const MAX_CAMERA_SPEED = 500
 
-# Artifact-val
-# Visa två artifacts (t.ex. en rymdraketvinge och en guldklimp)
-# Spelaren väljer en artifact
-# Om artifacten är rätt:
- - Spara artifacten som correct: true i gameState
-# Om artifacten är fel: spara som fel
- - vid fel artifact får man spela om spelet eftersom slutpusslet inte går att lösa. 
+// Visuella parametrar för partikeleffekter
+let splashX = 0
+let splashActive = false
+let splashTimer = 0
 
-# Visa en knapp: "Fortsätt till nästa rum"
-# Gå vidare till nästa rum i spelet
-*/
+// Konstanter för rörelsemekanik
+const GRAVITY = 1400
+const JUMP_STRENGTH = -480
+const ACCELERATION = 2200
+const FRICTION = 2000
+const MAX_SPEED = 320
+const COYOTE_MAX_TIME = 0.15
 
-// =============================================================
+const keys = { left: false, right: false }
 
+/** @description Definition av bakgrundselement för parallax-effekt. */
+const backgroundClouds = [
+	{ x: 100, y: 100, size: 150, color: "#4a3b3333" },
+	{ x: 500, y: 150, size: 200, color: "#5c4a3f33" },
+	{ x: 900, y: 80, size: 180, color: "#4a3b3333" },
+	{ x: 1400, y: 120, size: 220, color: "#5c4a3f33" },
+]
+
+/** @description Definition av spelvärldens fysiska objekt. */
+const platforms = [
+	{ x: 0, y: 350, width: 120, height: 20 },
+	{ x: 200, y: 300, width: 80, height: 20 },
+	{ x: 420, y: 330, width: 80, height: 20 },
+	{ x: 580, y: 260, width: 80, height: 20 },
+	{ x: 780, y: 310, width: 80, height: 20 },
+	{ x: 920, y: 340, width: 60, height: 20 },
+	{ x: 1050, y: 270, width: 90, height: 20 },
+	{ x: 1220, y: 320, width: 80, height: 20 },
+	{ x: 1380, y: 250, width: 80, height: 20 },
+	{ x: 1530, y: 200, width: 70, height: 20, isGoal: true },
+]
+
+const acidHazard = {
+	x: 0,
+	y: 380,
+	width: WORLD_WIDTH,
+	height: 20,
+	color: "#00FF0099",
+	splashColor: "#00FF00",
+}
+
+// ================= DOM-element =================
+const container = document.getElementById("jupiter-room") as HTMLElement
+const canvas = document.getElementById("jupiter-canvas") as HTMLCanvasElement
+const gameOverScreen = document.getElementById(
+	"jupiter-game-over",
+) as HTMLElement
+const ctx = canvas.getContext("2d")!
+
+/**
+ * Initierar rummets komponenter och tidsmätning.
+ */
 export function initJupiterRoom() {
 	timer = new Timer()
-	// ======== Dom Elements ============
-	// const jupiterSection = document.getElementById("jupiter-room")!
-
-	// ======== HTML STRUCTURE ==========
-	// 	jupiterSection.innerHTML = /* html */ `
-	//   <div class="jupiter-container">
-
-	//     <!-- DEL 1: VÄLKOMST (visas först) -->
-	//     <div id="jupiter-welcome" class="jupiter-screen">
-	//       <h1>🪐 Välkommen till Jupiter Jump!</h1>
-	//       <p>Hoppa mellan plattformarna för att nå andra sidan och hämta objektet! Men pass på för att ramla ner i Jupiters frätande rymdlava!</p>
-	//       <button id="jupiter-start-btn" class="btn-primary">Starta plattformsspelet</button>
-	//     </div>
-
-	//     <!-- DEL 2: SPEL (dold från början) -->
-	//     <div id="jupiter-game" class="jupiter-screen hidden">
-	//     <canvas id="jupiter-canvas" width="800" height="400"></canvas>
-	//     <p>Tryck ↑ för att hoppa! Pilar för höger vänster.</p>
-	//     </div>
-
-	// 	  <div id="jupiter-game-over" class="jupiter-screen hidden">
-	//       <h2>💥 Du ramlade i lavan! 💥</h2>
-	//       <p>Försöker igen om 3 sekunder...</p>
-	//     </div>
-
-	//     <!-- DEL 3: ARTIFACTS (dold från början) -->
-	//     <div id="jupiter-artifacts" class="jupiter-screen hidden">
-	//       <h2>Bra jobbat! Du klarade Jupiter</h2>
-	// 		<p>Du hittade en papperslapp med en mystisk kod!</p>
-	//       </div>
-	//     </div>
-
-	//     <!-- DEL 4: RESULTAT (dold från början) -->
-	//     <div id="jupiter-result" class="jupiter-screen hidden">
-	//       <h2>Resultat</h2>
-	//       <p>Tid: <span id="jupiter-final-time">0</span>s</p>
-	//       <p>Poäng: <span id="jupiter-final-score">0</span></p>
-	//       <button id="jupiter-continue-btn" class="btn-primary">Fortsätt till nästa planet! Skynda på!</button>
-	//     </div>
-
-	//   </div>
-	// `
-	// ======== GET ELEMENTS ===========
-
-	const startBtn = document.getElementById("jupiter-start-btn")!
-	const welcomeScreen = document.getElementById("jupiter-welcome")!
-	const gameScreen = document.getElementById("jupiter-game")!
-
-	// ======= EVENT LISTENERS =========
-
-	startBtn.addEventListener("click", () => {
-		welcomeScreen.classList.add("hidden")
-		gameScreen.classList.remove("hidden")
-		console.log("Spelet startar!")
-		startGame()
-	})
-
-	let playerX = 20 //Spelarens position på x och y axel
-	let playerY = 345
-	let playerVelocityY = 0 // Spelarens hastighet uppåt/nedåt
-	let gameTime = 0
-
-	let gameWon = false
-
-	const keys = { left: false, right: false }
-
-	const platforms = [
-		// Array med stenarna
-		{ x: 0, y: 350, width: 70, height: 20 },
-		{ x: 420, y: 330, width: 30, height: 20 },
-		{ x: 540, y: 280, width: 30, height: 20 },
-		{ x: 200, y: 300, width: 25, height: 20 },
-		{ x: 755, y: 300, width: 45, height: 20, isGoal: true },
-	]
-
-	function draw() {
-		const canvas = document.getElementById(
-			"jupiter-canvas",
-		) as HTMLCanvasElement
-		const ctx = canvas.getContext("2d")! // hämta penseln för att "rita" på canvas
-
-		ctx.clearRect(0, 0, 800, 400) // rensar canvasen från förra bild
-
-		// ritar alla stenar med en loop
-		ctx.fillStyle = "#8B4513"
-		platforms.forEach((platform) => {
-			ctx.fillRect(platform.x, platform.y, platform.width, platform.height)
-		})
-
-		// Grön frätande syra
-		ctx.fillStyle = "#00FF00"
-		ctx.fillRect(0, 380, 800, 20)
-
-		ctx.font = "40px Arial"
-		ctx.fillText("👩‍🚀", playerX, playerY) // placerar min astronaut emoji spelfigur
-
-		// ctx.fillStyle = "yellow"
-		// ctx.font = "bold 24px Arial"
-		// ctx.fillText(`⏱️ Tid: ${gameTime}s`, 20, 30)
-	}
-
-	function updateTimerDisplay() {
-		const timerElement = document.getElementById("jupiter-timer")!
-		timerElement.textContent = `Tid: ${gameTime}s`
-	}
-
-	function gameLoop() {
-		if (gameWon) return
-
-		// Applicera gravitation (drar spelaren nedåt)
-		playerVelocityY += 0.5
-
-		// Uppdatera spelarens position baserat på hastighet
-		playerY += playerVelocityY
-
-		if (keys.right) {
-			playerX += 5
-		}
-		if (keys.left) {
-			playerX -= 5
-		}
-
-		checkPlatformCollision()
-
-		if (playerY > 400) {
-			gameOver()
-		}
-
-		if (playerX > 750 && checkPlatformCollision()) {
-			winGame()
-		}
-
-		// Rita om spelet
-		draw()
-
-		// Fortsätt loopen
-		requestAnimationFrame(gameLoop)
-	}
-
-	function checkPlatformCollision() {
-		// botten av astronaut
-		const playerBottom = playerY
-		const playerLeft = playerX
-		const playerRight = playerX + 40 //astronautbredd
-
-		for (const platform of platforms) {
-			// är astronaut över plattformen?
-			const isAbovePlatform =
-				playerRight > platform.x && playerLeft < platform.x + platform.width
-
-			const isLanding = // landar astronaut på plattformen?
-				playerBottom >= platform.y &&
-				playerBottom <= platform.y + 20 &&
-				playerVelocityY >= 0
-
-			if (isAbovePlatform && isLanding) {
-				playerY = platform.y
-				playerVelocityY = 0
-				return true // astronaut står på en plattform
-			}
-		}
-		return false // astronaut är i luften
-	}
-	function gameOver() {
-		gameScreen.classList.add("hidden")
-		const gameOverScreen = document.getElementById("jupiter-game-over")!
-		gameOverScreen.classList.remove("hidden")
-
-		setTimeout(() => {
-			gameOverScreen.classList.add("hidden")
-			gameScreen.classList.remove("hidden")
-			playerX = 20
-			playerY = 345
-			playerVelocityY = 0
-		}, 3000)
-	}
-
-	function winGame() {
-		gameWon = true
-		// Dölj spelet
-		gameScreen.classList.add("hidden")
-
-		// Visa artifact-val
-		const artifactsScreen = document.getElementById("jupiter-artifacts")!
-		artifactsScreen.classList.remove("hidden")
-
-		handleWin("jupiter", container, timer, timerDisplay)
-	}
-
-	function startGame() {
-		draw() // ritar spelet när det startar
-		gameLoop()
-
-		// Starta timer - ökar varje sekund
-		setInterval(() => {
-			gameTime++
-			updateTimerDisplay()
-		}, 1000) // 1000ms = 1 sekund
-
-		document.addEventListener("keydown", (e) => {
-			if (e.key === "ArrowUp") {
-				e.preventDefault()
-				if (checkPlatformCollision()) {
-					playerVelocityY = -12
-				}
-			}
-			if (e.key === "ArrowRight") {
-				e.preventDefault()
-				keys.right = true
-			}
-			if (e.key === "ArrowLeft") {
-				e.preventDefault()
-				keys.left = true
-			}
-		})
-
-		document.addEventListener("keyup", (e) => {
-			if (e.key === "ArrowRight") {
-				keys.right = false
-			}
-			if (e.key === "ArrowLeft") {
-				keys.left = false
-			}
-		})
-	}
-
 	initDom()
 }
 
-const container = document.getElementById("jupiter-room") as HTMLElement
+/**
+ * Renderar bakgrundselement med reducerad rörelsehastighet (Parallax).
+ * @param {number} camX - Aktuell kameraposition.
+ */
+function drawBackground(camX: number) {
+	const parallaxFactor = 0.3
+	ctx.save()
+	ctx.translate(-Math.floor(camX * parallaxFactor), 0)
 
+	backgroundClouds.forEach((cloud) => {
+		ctx.fillStyle = cloud.color
+		ctx.beginPath()
+		ctx.arc(cloud.x, cloud.y, cloud.size, 0, Math.PI * 2)
+		ctx.fill()
+	})
+	ctx.restore()
+}
+
+/**
+ * Hanterar rendering av spelvärld, aktör och kameratransformering.
+ * @param {number} deltaTime - Tiden sedan föregående bildruta.
+ */
+function draw(deltaTime: number) {
+	ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+	// Uppdatering av kamerasystem: Följer spelaren med dämpning
+	if (!isDying && !gameWon) {
+		const targetCameraX = playerX - canvas.width / 2
+		const lerpFactor = 0.06
+		let desiredMove = (targetCameraX - currentCameraX) * lerpFactor
+
+		const maxMove = MAX_CAMERA_SPEED * deltaTime
+		if (Math.abs(desiredMove) > maxMove) {
+			desiredMove = maxMove * Math.sign(desiredMove)
+		}
+
+		currentCameraX += desiredMove
+
+		if (currentCameraX < 0) currentCameraX = 0
+		if (currentCameraX > WORLD_WIDTH - canvas.width) {
+			currentCameraX = WORLD_WIDTH - canvas.width
+		}
+	}
+
+	// Rita bakgrund med parallax-förskjutning
+	drawBackground(currentCameraX)
+
+	ctx.save()
+	ctx.translate(-Math.floor(currentCameraX), 0)
+
+	// Rendering: Miljö
+	platforms.forEach((p) => {
+		ctx.fillStyle = p.isGoal ? "#FFD700" : "#8B4513"
+		ctx.fillRect(p.x, p.y, p.width, p.height)
+	})
+
+	// Rendering: Spelarkaraktär med elastisk skalning
+	ctx.save()
+	let stretch = 1,
+		squash = 1
+	if (playerVelocityY < 0) {
+		stretch = 1 + Math.min(Math.abs(playerVelocityY) * 0.0008, 0.3)
+		squash = 1 / stretch
+	} else if (playerVelocityY > 0) {
+		squash = 1 + Math.min(Math.abs(playerVelocityY) * 0.0006, 0.25)
+		stretch = 1 / squash
+	}
+	ctx.translate(playerX, playerY)
+	ctx.scale(squash, stretch)
+	ctx.font = "30px Arial"
+	ctx.textAlign = "center"
+	ctx.textBaseline = "bottom"
+	ctx.fillText("👩‍🚀", 0, 0)
+	ctx.restore()
+
+	// Rendering: Partikeleffekter vid syrakollision
+	if (splashActive) {
+		ctx.fillStyle = acidHazard.splashColor
+		for (let i = -1; i <= 1; i++) {
+			const offset = i * 15
+			const yPos = acidHazard.y - splashTimer * 60
+			ctx.fillRect(splashX + offset, yPos, 6, 6)
+		}
+	}
+
+	// Rendering: Syra-yta
+	ctx.fillStyle = acidHazard.color
+	ctx.fillRect(acidHazard.x, acidHazard.y, acidHazard.width, acidHazard.height)
+
+	ctx.restore()
+}
+
+/**
+ * Huvudloop för beräkning av fysik och kollisionskontroll.
+ * @param {number} currentTime - Systemtid i millisekunder.
+ */
+function gameLoop(currentTime: number) {
+	if (gameWon) return
+
+	if (lastTime === 0) lastTime = currentTime
+	const deltaTime = (currentTime - lastTime) / 1000
+	lastTime = currentTime
+
+	if (splashActive) {
+		splashTimer += deltaTime
+		if (splashTimer > 0.6) splashActive = false
+	}
+
+	if (!isDying) {
+		if (keys.right) {
+			playerVelocityX += ACCELERATION * deltaTime
+		} else if (keys.left) {
+			playerVelocityX -= ACCELERATION * deltaTime
+		} else {
+			if (playerVelocityX > 0)
+				playerVelocityX = Math.max(0, playerVelocityX - FRICTION * deltaTime)
+			else if (playerVelocityX < 0)
+				playerVelocityX = Math.min(0, playerVelocityX + FRICTION * deltaTime)
+		}
+
+		playerVelocityX = Math.max(-MAX_SPEED, Math.min(playerVelocityX, MAX_SPEED))
+		playerX += playerVelocityX * deltaTime
+
+		playerVelocityY += GRAVITY * deltaTime
+		playerY += playerVelocityY * deltaTime
+
+		let onGround = false
+		for (const p of platforms) {
+			const withinX = playerX > p.x - 10 && playerX < p.x + p.width + 10
+			if (
+				withinX &&
+				playerVelocityY >= 0 &&
+				playerY >= p.y &&
+				playerY <= p.y + playerVelocityY * deltaTime + 5
+			) {
+				playerY = p.y
+				playerVelocityY = 0
+				onGround = true
+
+				if (p.isGoal) {
+					handleVictory()
+					return
+				}
+			}
+		}
+
+		if (onGround) {
+			coyoteCounter = COYOTE_MAX_TIME
+		} else {
+			coyoteCounter -= deltaTime
+		}
+
+		const margin = 15
+		if (playerX < margin) playerX = margin
+		if (playerX > WORLD_WIDTH - margin) playerX = WORLD_WIDTH - margin
+
+		if (playerY > acidHazard.y + 5) {
+			isDying = true
+			triggerSplash()
+			handleGameOver()
+		}
+	} else {
+		playerY += 30 * deltaTime
+	}
+
+	draw(deltaTime)
+	requestAnimationFrame(gameLoop)
+}
+
+/**
+ * Aktiverar visuell stänkeffekt.
+ */
+function triggerSplash() {
+	splashX = playerX
+	splashActive = true
+	splashTimer = 0
+}
+
+/**
+ * Avslutar spelsessionen och triggar vinstlogik.
+ */
+function handleVictory() {
+	gameWon = true
+	handleWin("jupiter", container, timer, timerDisplay)
+}
+
+/**
+ * Hanterar Game Over-sekvensen inklusive fördröjning.
+ */
+function handleGameOver() {
+	setTimeout(() => {
+		gameOverScreen.classList.remove("hidden")
+		setTimeout(() => {
+			gameOverScreen.classList.add("hidden")
+			resetPlayer()
+		}, 2000)
+	}, 600)
+}
+
+/**
+ * Återställer samtliga speltillstånd till ursprungsläget.
+ */
+function resetPlayer() {
+	playerX = 50
+	playerY = 340
+	playerVelocityX = 0
+	playerVelocityY = 0
+	currentCameraX = 0
+	gameWon = false
+	isDying = false
+	coyoteCounter = 0
+	lastTime = 0
+	splashActive = false
+}
+
+// ================= Event Handlers =================
+
+function handleKeydown(ev: KeyboardEvent) {
+	if (ev.key === "ArrowUp" || ev.key === " ") {
+		ev.preventDefault()
+		if (coyoteCounter > 0 && !isDying) {
+			playerVelocityY = JUMP_STRENGTH
+			coyoteCounter = 0
+		}
+	}
+	if (ev.key === "ArrowRight") keys.right = true
+	if (ev.key === "ArrowLeft") keys.left = true
+}
+
+function handleKeyup(ev: KeyboardEvent) {
+	if (ev.key === "ArrowRight") keys.right = false
+	if (ev.key === "ArrowLeft") keys.left = false
+}
+
+/**
+ * Startar en ny spelsession.
+ */
 function startNewGame() {
 	container?.querySelector(".jupiter-start-layer")?.classList.add("hidden")
+	resetPlayer()
 	timer.reset()
 	timer.start()
 	timerDisplay.start()
-
 	globalTimer.start()
 	globalTimerDisplay.start()
+	document.addEventListener("keydown", handleKeydown)
+	document.addEventListener("keyup", handleKeyup)
+	requestAnimationFrame(gameLoop)
 }
 
+/**
+ * Kopplar logik till användargränssnittets element.
+ */
 function initDom() {
 	timerDisplay = new TimerDisplay(
 		timer,
 		container.querySelector(".jupiter-timer-display") as HTMLSpanElement,
 	)
-
-	// Lägg till event listeners
 	container
 		.querySelector(".jupiter-start-trigger")
 		?.addEventListener("click", startNewGame)
@@ -300,31 +357,9 @@ function initDom() {
 		?.addEventListener("click", markJupiterRoomCompleted)
 }
 
-// function handleWin() {
-// 	timer.stop()
-// 	timerDisplay.stop()
-
-// 	globalTimer.stop()
-// 	globalTimerDisplay.stop()
-
-// 	const winLayer = container?.querySelector(".jupiter-win-layer")
-// 	const finalTime = container?.querySelector(".jupiter-final-time")
-// 	const finalPoints = container?.querySelector(".jupiter-final-score")
-
-// 	const score = calculateScore(timer.getTime())
-
-// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-// 	winLayer?.classList.remove("hidden")
-
-// 	if (finalPoints) finalPoints.textContent = score.toString()
-
-// 	saveScore(score)
-
-// 	setElapsedTime(globalTimer.getTime())
-
-// 	setCurrentRoom("mars")
-// }
-
+/**
+ * Slutför banan och meddelar systemet.
+ */
 function markJupiterRoomCompleted() {
 	dispatchEvent(new Event("JUPITER_ROOM_COMPLETED"))
 	document.getElementById("jupiter-room")?.classList.add("hidden")
