@@ -389,6 +389,10 @@ const container = document.getElementById("saturn-room") as HTMLElement
 
 function startNewGame() {
 	container?.querySelector(".saturn-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
+
 	timer.reset()
 	timer.start()
 	timerDisplay.start()

@@ -1,6 +1,10 @@
 import "./start_page.css"
 
 import { clearGameState, savePlayerName } from "../../shared/storage"
+import {
+	container as highScoreContainer,
+	initHighScoreRoom,
+} from "../highscore/highscore"
 
 // ==== START PAGE ELEMENTS ====
 
@@ -10,6 +14,14 @@ export function initStartPageRoom() {
 	startPageContainer
 		?.querySelector(".start-page-login-button")
 		?.addEventListener("click", markStartPageCompleted)
+
+	startPageContainer
+		?.querySelector(".start-page-high-score")
+		?.addEventListener("click", () => {
+			startPageContainer?.classList.add("hidden")
+			highScoreContainer?.classList.remove("hidden")
+			initHighScoreRoom()
+		})
 }
 
 function markStartPageCompleted() {

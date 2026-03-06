@@ -2,8 +2,9 @@ import "./sun.css"
 import successVideo from "./sun_success.mp4"
 import failureVideo from "./sun_failure.mp4"
 
-import { calculateTotalScore } from "../../shared/storage"
+import { calculateTotalScore, getPlayerName } from "../../shared/storage"
 import { globalTimer } from "../../global_timer"
+import { highScore } from "../../high-score"
 
 const container = document.getElementById("sun-room")
 
@@ -16,47 +17,27 @@ export function initSunRoom(winner: boolean) {
 
 	showEnding(winner)
 
-	// window.addEventListener("MERCURY_ROOM_COMPLETED", markSunRoomCompleted)
+	container.querySelector(".sun-share")?.addEventListener("click", () => {
+		const totalScore = calculateTotalScore()
+		const shareText = `Jag räddade solen i The Galactic Council och fick ${totalScore} poäng! Kan du slå mitt resultat? #TheGalacticCouncil https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
+
+		navigator.clipboard
+			.writeText(shareText)
+			.then(() => {
+				alert(
+					"Ditt resultat har kopierats till urklipp! Dela det med dina vänner!",
+				)
+			})
+			.catch((error) => {
+				console.error("Kunde inte kopiera texten: ", error)
+				alert("Tyvärr kunde ditt resultat inte kopieras. Försök igen!")
+			})
+	})
 
 	//knappen som laddar om hela spelet
 	container
 		.querySelector(".sun-restart")
 		?.addEventListener("click", restartGame)
-
-	//test ta bort sen!!!
-	createDebugButtons()
-}
-
-//test ta bort sen!!!
-function createDebugButtons() {
-	const successBtn = document.createElement("button")
-	successBtn.textContent = "VUNNIT"
-	successBtn.style.position = "fixed"
-	successBtn.style.top = "20px"
-	successBtn.style.right = "20px"
-	successBtn.style.zIndex = "9999"
-
-	successBtn.onclick = () => {
-		window.dispatchEvent(
-			new CustomEvent("MERCURY_ROOM_COMPLETED", { detail: { success: true } }),
-		)
-	}
-
-	const failBtn = document.createElement("button")
-	failBtn.textContent = "FÖRLORAT"
-	failBtn.style.position = "fixed"
-	failBtn.style.top = "60px"
-	failBtn.style.right = "20px"
-	failBtn.style.zIndex = "9999"
-
-	failBtn.onclick = () => {
-		window.dispatchEvent(
-			new CustomEvent("MERCURY_ROOM_COMPLETED", { detail: { success: false } }),
-		)
-	}
-
-	document.body.appendChild(successBtn)
-	document.body.appendChild(failBtn)
 }
 
 // slutskärmen som visas bereoende på om spelaren lyckas eller misslyckas
@@ -78,6 +59,8 @@ function showEnding(success: boolean) {
 
 		const minutes = Math.floor(totalSecond / 60)
 		const seconds = totalSecond % 60
+
+		highScore.addOrUpdate(getPlayerName(), calculateTotalScore())
 
 		description.textContent = `Bra jobbat! Du klarade alla utmaningar och räddade solen! Ditt totala poäng är: ${calculateTotalScore()}
 			Totala tiden: ${minutes}:${seconds.toString().padStart(2, "0")}`

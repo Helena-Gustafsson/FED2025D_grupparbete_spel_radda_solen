@@ -225,7 +225,6 @@ export function initUranusRoom() {
 		nextRoomButton.classList.remove("hidden")
 
 		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
-		nextRoomButton.addEventListener("keydown", handleNextRoomKey)
 
 		handleWin("uranus", container, timer, timerDisplay)
 		nextRoomButton.focus()
@@ -238,28 +237,18 @@ export function initUranusRoom() {
 //       ROOM FUNCTIONS      //
 // ========================= //
 
-function handleNextRoomKey(event: KeyboardEvent) {
-	if (event.key === "Enter" || event.key === " ") {
-		event.preventDefault()
-		markUranusRoomCompleted()
-	}
-}
-
 function startNewGame() {
 	container?.querySelector(".uranus-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
+
 	timer.reset()
 	timer.start()
 	timerDisplay.start()
 
 	globalTimer.start()
 	globalTimerDisplay.start()
-}
-
-function handleStartKey(event: KeyboardEvent) {
-	if (event.key === "Enter" || event.key === " ") {
-		event.preventDefault()
-		startNewGame()
-	}
 }
 
 function initDom() {
@@ -273,7 +262,6 @@ function initDom() {
 	) as HTMLButtonElement
 
 	startButton?.addEventListener("click", startNewGame)
-	startButton?.addEventListener("keydown", handleStartKey)
 
 	startButton.focus()
 
@@ -285,33 +273,6 @@ function initDom() {
 // ==================== //
 //    WIN & NEXT ROOM   //
 // ==================== //
-
-// handleWin("uranus", container, timer, timerDisplay)
-
-// function handleWin() {
-// 	timer.stop()
-// 	timerDisplay.stop()
-
-// 	globalTimer.stop()
-// 	globalTimerDisplay.stop()
-
-// 	const winLayer = container?.querySelector(".uranus-win-layer")
-// 	const finalTime = container?.querySelector(".uranus-final-time")
-// 	const finalPoints = container?.querySelector(".uranus-final-score")
-
-// 	const score = calculateScore(timer.getTime())
-
-// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-// 	if (finalPoints) finalPoints.textContent = score.toString()
-
-// 	saveScore(score)
-
-// 	setCurrentRoom("saturn")
-
-// 	setElapsedTime(globalTimer.getTime())
-
-// 	winLayer?.classList.remove("hidden")
-// }
 
 function markUranusRoomCompleted() {
 	dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))

@@ -94,6 +94,10 @@ function initDom() {
 
 function startNewGame() {
 	container?.querySelector(".venus-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
+
 	shufflePuzzle()
 
 	timer.reset()

@@ -25,7 +25,9 @@
 		<!--    HEADER & RUBRIK (Kort beskrivning??)    -->
 		<!-- ========================================== -->
 		<header>
-			<h1>Rädda Solen</h1>
+			<h1>
+				<a href="#" id="reload-link">Rädda Solen</a>
+			</h1>
 
 			<div class="timer-display">
 				Total tid: <span id="game-timer">0:00</span>
@@ -80,7 +82,11 @@
 			<!--       HIGHSCORE DELEN        -->
 			<!-- ============================= -->
 
-			<section id="high-score"></section>
+			<section id="high-score">
+				<h2>High-score Topp 10</h2>
+				<ol class="high-score-list"></ol>
+				<button class="planet-btn high-score-back-button">Tillbaka</button>
+			</section>
 
 			<!-- ============================= -->
 			<!--         OM OSS DELEN          -->
@@ -121,11 +127,11 @@
 						</button>
 					</div>
 
-					<div class="timer-display">
+					<div class="timer-display invisible">
 						Uranus tid: <span class="uranus-timer-display">0:00</span>
 					</div>
 
-					<div class="uranus-viewport">
+					<div class="uranus-viewport invisible">
 						<div id="game-board" class="uranus-board"></div>
 					</div>
 				</div>
@@ -172,11 +178,11 @@
 						<button class="planet-btn saturn-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="timer-display">
+					<div class="timer-display invisible">
 						Saturnus tid: <span class="saturn-timer-display">0:00</span>
 					</div>
 
-					<div class="saturn-viewport">
+					<div class="saturn-viewport invisible">
 						<canvas id="saturn-board" class="saturn-board"></canvas>
 						<p>
 							Flytta rymdraket åt sidan med piltangenterna, skjut med
@@ -209,11 +215,11 @@
 						<button class="planet-btn jupiter-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="timer-display">
+					<div class="timer-display invisible">
 						Jupiter tid: <span class="jupiter-timer-display">0:00</span>
 					</div>
 
-					<div class="jupiter-viewport">
+					<div class="jupiter-viewport invisible">
 						<div id="jupiter-game" class="jupiter-game">
 							<canvas
 								id="jupiter-canvas"
@@ -247,62 +253,23 @@
 						<button class="planet-btn mars-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="timer-display">
+					<div class="timer-display invisible">
 						Mars tid: <span class="mars-timer-display">0:00</span>
 					</div>
 
-					<div class="mars-viewport">
-						<!-- Intro
-						<div id="mars-intro" class="room-intro">
-							<h1 id="mars-title"></h1>
-							<p id="mars-description"></p>
-							<button id="mars-start-btn" class="btn btn-primary">
-								Starta spelet
-							</button>
-						</div> -->
-
+					<div class="mars-viewport invisible">
 						<!-- Snake Game -->
 						<div id="mars-game" class="mars-game-container">
-							<!-- Game Details (Score + Timer) -->
+							<!-- Game Details (marsbars) -->
 							<div class="game-details">
-								<span id="mars-timer">Tid: 0s</span>
-								<span class="score">Poäng: <span id="mars-score">0</span></span>
+								<span class="bars">Antal: <span id="mars-bars">0</span></span>
 							</div>
 
 							<!-- Play Board (Snake-spelet) -->
 							<div class="mars-play-board" id="mars-play-board">
 								<!-- Snake och mat genereras här av JavaScript -->
 							</div>
-
-							<!-- Controls (Pilar för mobil) -->
-							<div class="controls">
-								<i
-									data-key="ArrowLeft"
-									class="fa-solid fa-chevron-left control-icon"></i>
-								<i
-									data-key="ArrowUp"
-									class="fa-solid fa-chevron-up control-icon"></i>
-								<i
-									data-key="ArrowRight"
-									class="fa-solid fa-chevron-right control-icon"></i>
-								<i
-									data-key="ArrowDown"
-									class="fa-solid fa-chevron-down control-icon"></i>
-							</div>
 						</div>
-
-						<!-- Result
-						<div id="mars-result" class="room-result">
-							<h2 id="mars-result-title"></h2>
-							<p id="mars-result-text"></p>
-							<div class="result-stats">
-								<p>Tid: <span id="mars-final-time">0</span>s</p>
-								<p>Poäng: <span id="mars-final-score">0</span></p>
-							</div>
-							<button id="mars-continue-btn" class="btn btn-primary">
-								Fortsätt till nästa planet
-							</button>
-						</div> -->
 					</div>
 				</div>
 			</section>
@@ -324,11 +291,11 @@
 						<button class="planet-btn earth-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="timer-display">
+					<div class="timer-display invisible">
 						Jorden tid: <span class="earth-timer-display">0:00</span>
 					</div>
 
-					<div class="earth-viewport">
+					<div class="earth-viewport invisible">
 						<div class="earth-board"></div>
 					</div>
 				</div>
@@ -352,11 +319,11 @@
 						<button class="planet-btn venus-next-planet">Nästa planet</button>
 					</div>
 
-					<div class="timer-display">
+					<div class="timer-display invisible">
 						Venus tid: <span class="venus-timer-display">0:00</span>
 					</div>
 
-					<div class="venus-viewport">
+					<div class="venus-viewport invisible">
 						<div class="venus-puzzle" tabindex="0"></div>
 					</div>
 				</div>
@@ -462,6 +429,7 @@
 				<div class="sun-content">
 					<h2 class="sun-title"></h2>
 					<p class="sun-description"></p>
+					<button class="sun-share">Dela ditt resultat</button>
 					<button class="sun-restart">Spela om hela spelet</button>
 				</div>
 			</section>

@@ -330,6 +330,10 @@ function handleKeyup(ev: KeyboardEvent) {
  */
 function startNewGame() {
 	container?.querySelector(".jupiter-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
+
 	resetPlayer()
 	timer.reset()
 	timer.start()
