@@ -202,6 +202,10 @@ const container = document.getElementById("mars-room") as HTMLElement
 
 function startNewGame() {
 	container?.querySelector(".mars-start-layer")?.classList.add("hidden")
+	container
+		?.querySelectorAll(".invisible")
+		.forEach((el) => el.classList.remove("invisible"))
+
 	timer.reset()
 	timer.start()
 	timerDisplay.start()

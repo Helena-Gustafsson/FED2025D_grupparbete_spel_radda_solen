@@ -14,6 +14,7 @@ import { initSunRoom } from "./rooms/sun/sun"
 
 import { getCurrentRoom, getElapsedTime } from "./shared/storage"
 import { globalTimer, globalTimerDisplay } from "./global_timer"
+import { highScore } from "./high-score"
 
 const startPageContainer = document.getElementById("start-page")
 const loginContainer = document.getElementById("login")
@@ -141,6 +142,22 @@ function showSunRoom(ev: Event) {
 }
 
 initAll()
+
+// HACK
+
+const hackCounter = localStorage.getItem("hackCounter") || "0"
+const headerLink = document.getElementById("reload-link")
+
+headerLink?.addEventListener("click", () => {
+	const counter = parseInt(hackCounter) + 1
+	localStorage.setItem("hackCounter", counter.toString())
+
+	if (counter >= 5) {
+		localStorage.removeItem("hackCounter")
+		highScore.clear()
+		location.reload()
+	}
+})
 
 //#region DEBUG
 
