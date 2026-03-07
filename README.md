@@ -2,7 +2,7 @@
 
 Detta är ett grupparbete genomfört inom kurserna Agilt projektarbete och JavaScript på Front End Developer-utbildningen. Grupparbetet startade med 6 personer men slutade på 4 personer: Märta, Gustav, Lottie och Helena. Upggiften var att skapa ett webbaserat escape room-spel. Vi valde att göra ett spel med rymdtema i solsystemet.
 
-Spelaren är medlem i The Galactic Council och har i uppdrag att rädda solsystemet innan solen exploderar. För att lyckas måste spelaren resa genom solsystemets planeter och lösa ett spel/pussel för att komma vidare till nästa planet för att senare kunna lösa ett slutpussel för att rädda solen vid lyckat kod eller vid misslyckande bevittna när solen sprängs.
+Spelaren är medlem i The Galactic Council och har i uppdrag att rädda solsystemet innan solen exploderar. För att lyckas måste spelaren resa genom solsystemets planeter och lösa ett spel/pussel för att komma vidare till nästa planet för att senare kunna lösa ett slutpussel för att rädda solen vid lyckat kod eller vid misslyckande bevittna när solen sprängs. Vi valde att göra spelet för laptopskärm, då det var valfritt om man vill göra för mobil eller annan skärm. 
 
 ## Startsida
 
