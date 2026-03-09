@@ -1,52 +1,6 @@
-/* .hidden {
-	display: none !important;
-}
-
-.earth-container {
-	position: relative;
-	color: oklch(100% 0 0);
-	padding: 2rem;
-	overflow: hidden;
-
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-
-	background-color: oklch(20% 0 0 / 0.5);
-	backdrop-filter: blur(0.25rem);
-	padding-block: 2rem;
-	margin-block: 2rem;
-	border-radius: 1rem;
-}
-
-.earth-overlay {
-	position: absolute;
-	inset: 0;
-	background-color: oklch(0% 0 0 / 0.5);
-	backdrop-filter: blur(0.25rem);
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	z-index: 10;
-}
-
-.earth-timer-display {
-	font-family: monospace;
-	font-variant-numeric: tabular-nums;
-	font-size: 2rem;
-	margin-bottom: 1rem;
-	width: fit-content;
-	background-color: oklch(0% 0 0 / 0.5);
-	padding-inline: 1rem;
-	border-radius: 0.5rem;
-} */
-
 .earth-viewport {
 	position: relative;
-	/* width: 90vw; */
 	width: 665px;
-	/* max-width: 30rem; */
 	aspect-ratio: 1 / 1;
 	background-color: oklch(0% 0 0);
 	border-radius: 0.75rem;
@@ -77,6 +31,7 @@
 .earth-cell:focus-visible {
 	outline: 0.125rem solid oklch(85% 0.18 90);
 	outline-offset: 0.25rem;
+	background-color: oklch(50% 0 0);
 }
 
 .earth-cell[data-on="true"] {
