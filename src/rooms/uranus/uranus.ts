@@ -9,7 +9,11 @@ import memoryBackSvg from "./svg/memory-back.svg"
 import { Timer, TimerDisplay } from "../../shared/timer"
 // import { calculateScore } from "../../shared/score"
 
-import { globalTimer, globalTimerDisplay } from "../../global_timer"
+import {
+	globalTimer,
+	globalTimerDisplay,
+	globalTimerElement,
+} from "../../global_timer"
 // import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 import { handleWin } from "../../shared/handle_win"
 
@@ -248,6 +252,7 @@ function startNewGame() {
 	timerDisplay.start()
 
 	globalTimer.start()
+	globalTimerElement.classList.remove("invisible")
 	globalTimerDisplay.start()
 }
 
