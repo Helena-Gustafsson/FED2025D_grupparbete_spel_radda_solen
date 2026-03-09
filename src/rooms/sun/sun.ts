@@ -64,14 +64,13 @@ function showEnding(success: boolean) {
 
 		highScore.addOrUpdate(getPlayerName(), calculateTotalScore())
 
-		description.textContent = `Du lyckades! Den rätta koden stoppade hotet mot Solen i sista stund. Solsystemet är räddat och planeterna fortsätter sin bana runt Solen. Det galaktisk rådet tackar dig för att du lyckades genomföra uppdraget. Totala poäng är: ${calculateTotalScore()}
-			Totala tiden: ${minutes}:${seconds.toString().padStart(2, "0")}`
+		description.innerHTML = `Den rätta koden stoppade hotet mot Solen i sista stund. Solsystemet är räddat och planeterna fortsätter sin bana runt Solen. Det galaktisk rådet tackar dig för att du lyckades genomföra uppdraget!<br><br>Totala poäng är: ${calculateTotalScore()}<br><br>Totala tiden: ${minutes}:${seconds.toString().padStart(2, "0")}`
 	} else {
 		video.src = failureVideo
 		video.play()
 
-		description.textContent =
-			"Fel kod. Solen exploderade i en gigantisk supernova och hela solsystemet gick förlorat. Men du kan testa att göra om uppdraget. Starta raketen och försök igen!"
+		description.innerHTML =
+			"Fel kod. Solen exploderade i en gigantisk supernova och hela solsystemet gick förlorat. <br><br>Men du kan testa att göra om uppdraget. Starta raketen och försök igen!"
 	}
 }
 
