@@ -1,12 +1,11 @@
 #sun-room {
 	position: fixed;
+	font-size: 2rem;
 	inset: 0;
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	overflow: hidden;
 	z-index: 999;
-	font-family: "Courier New", monospace;
 	color: blanchedalmond;
 
 	.hidden {
@@ -22,42 +21,44 @@
 		z-index: -2;
 	}
 
-	/* Mörk overlay ovanpå videon */
-	#sun-room::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		background: rgba(0, 0, 0, 0.261);
-		z-index: -1;
-	}
-
 	.sun-content {
-		background: rgba(0, 0, 0, 0.196);
+		background: rgba(0, 0, 0, 0.782);
 		padding: 40px 60px;
 		border-radius: 99px;
 		text-align: center;
-		max-width: 600px;
+		max-width: 800px;
 		width: 90%;
 		backdrop-filter: blur(6px);
 	}
 
-	.sun-title {
-		font-size: 36px;
-		margin-bottom: 20px;
-		text-transform: none;
-		letter-spacing: 2px;
+	.sun-button {
+		font-size: 1.5rem;
+		padding: 0.5rem 1.5rem;
+		background-color: oklch(0% 0 0 / 0.5);
+		border: 2px solid blanchedalmond;
+		border-radius: 0.75rem;
 		color: blanchedalmond;
+		cursor: pointer;
+		transition:
+			background-color 0.3s,
+			border-color 0.3s,
+			color 0.3s;
 	}
 
-	/* Spela igen knappen  */
-	.sun-restart {
-		margin-top: 25px;
-		padding: 12px 28px;
-		font-size: 18px;
-		border: none;
-		border-radius: 99px;
-		background: rgb(246, 185, 53);
-		color: black;
-		cursor: pointer;
+	.sun-button:hover {
+		background-color: blanchedalmond;
+		border-color: blanchedalmond;
+		color: oklch(10% 0 0 / 0.9);
+	}
+
+	.sun-button:focus-visible {
+		outline: 2px solid oklch(100% 0 0 / 0.9);
+		outline-offset: 4px;
+	}
+
+	.sun-button:active {
+		background-color: oklch(100% 0 0 / 1);
+		border-color: oklch(100% 0 0 / 1);
+		color: oklch(100% 0 0 / 1);
 	}
 }
