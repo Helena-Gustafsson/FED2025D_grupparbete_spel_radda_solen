@@ -64,7 +64,7 @@ function showEnding(success: boolean) {
 
 		highScore.addOrUpdate(getPlayerName(), calculateTotalScore())
 
-		description.textContent = `Bra jobbat! Du klarade alla utmaningar och räddade solen! Ditt totala poäng är: ${calculateTotalScore()}
+		description.textContent = `Du lyckades! Den rätt koden stoppade hotet mot Solen i sista stund. Solsystemet är räddat och planeterna fortsätter sin bana runt Solen. Det galaktisk rådet tackar dig för att du lyckades genomföra uppdraget. Totala poäng är: ${calculateTotalScore()}
 			Totala tiden: ${minutes}:${seconds.toString().padStart(2, "0")}`
 	} else {
 		video.src = failureVideo
