@@ -5,20 +5,30 @@ export const container = document.getElementById("high-score") as HTMLElement
 function renderHighScore() {
 	if (!container) return
 
+	const noScoresMessage = container.querySelector(
+		".no-high-scores",
+	) as HTMLElement
+	const highScoreList = container.querySelector(
+		".high-score-list",
+	) as HTMLElement
+
 	const scores = highScore.getAll()
 
 	if (scores.length === 0) {
-		container.textContent =
-			"Inga poäng ännu. Spela spelet för att få en plats på topplistan!"
+		noScoresMessage.classList.remove("hidden")
+		highScoreList.classList.add("hidden")
 		return
 	}
 
-	const list = container.querySelector(".high-score-list") as HTMLElement
-	list.innerHTML = ""
+	noScoresMessage.classList.add("hidden")
+	highScoreList.classList.remove("hidden")
+
+	highScoreList.innerHTML = ""
+
 	scores.forEach((entry) => {
 		const item = document.createElement("li")
 		item.textContent = `${entry.name}: ${entry.score} poäng`
-		list.appendChild(item)
+		highScoreList.appendChild(item)
 	})
 }
 
