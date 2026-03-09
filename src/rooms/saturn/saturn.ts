@@ -305,7 +305,7 @@ function update(time: number) {
 	}
 
 	if (gameOver) {
-		context.fillStyle = "yellow"
+		context.fillStyle = "orange"
 		context.font = "32px courier"
 		context.textAlign = "center"
 		const msg = victory ? "" : "Åh nej, du blev träffad!"
@@ -314,7 +314,7 @@ function update(time: number) {
 		if (!victory) {
 			context.font = "20px courier"
 			context.fillText(
-				"Tryck på enter för att försöka igen",
+				"Tryck enter för att försöka igen",
 				board.width / 2,
 				100,
 				board.width - 20,
