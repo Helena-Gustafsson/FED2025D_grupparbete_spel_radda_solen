@@ -31,7 +31,11 @@ export function handleWin(
 
 	const viewport = container?.querySelector(`.${planet}-viewport`)
 
-	viewport?.setAttribute("inert", "true")
+	viewport?.classList.add("invisible")
+
+	const timerDisplayElement = container?.querySelector(".timer-display")
+
+	timerDisplayElement?.classList.add("invisible")
 
 	const score = calculateScore(timer.getTime())
 

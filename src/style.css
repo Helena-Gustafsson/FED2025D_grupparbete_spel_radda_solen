@@ -161,10 +161,10 @@ main {
 	align-items: center;
 	z-index: 10;
 
-	&:nth-of-type(2) {
+	/* &:nth-of-type(2) {
 		background-color: oklch(0% 0 0 / 0.5);
 		backdrop-filter: blur(0.25rem);
-	}
+	} */
 }
 
 /* ================= */
