@@ -19,7 +19,7 @@ export function initSunRoom(winner: boolean) {
 
 	container.querySelector(".sun-share")?.addEventListener("click", () => {
 		const totalScore = calculateTotalScore()
-		const shareText = `Jag räddade solen i The Galactic Council och fick ${totalScore} poäng! Kan du slå mitt resultat? #TheGalacticCouncil https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
+		const shareText = `Jag räddade solen i och fick ${totalScore} poäng! Kan du slå mitt resultat? #TheGalacticCouncil https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
 
 		navigator.clipboard
 			.writeText(shareText)
@@ -71,7 +71,7 @@ function showEnding(success: boolean) {
 		video.play()
 
 		description.textContent =
-			"Tyvärr misslyckades du med uppdraget och solen exploderade!"
+			"Fel kod. Solen exploderade i en gigantisk supernova och hela solsystemet gick förlorat. Men uppdraget kan fortfarande göras om. Starta raketen och försök igen!"
 	}
 }
 
