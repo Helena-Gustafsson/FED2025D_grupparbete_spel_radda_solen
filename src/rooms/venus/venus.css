@@ -1,52 +1,6 @@
-/* .hidden {
-	display: none !important;
-}
-
-.venus-container {
-	position: relative;
-	color: oklch(100% 0 0);
-	padding: 2rem;
-	overflow: hidden;
-
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-
-	background: oklch(20% 0 0 / 0.5);
-	backdrop-filter: blur(0.25rem);
-	padding-block: 2rem;
-	margin-block: 2rem;
-	border-radius: 1rem;
-}
-
-.venus-overlay {
-	position: absolute;
-	inset: 0;
-	background: oklch(0% 0 0 / 0.5);
-	backdrop-filter: blur(0.25rem);
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	z-index: 10;
-}
-
-.venus-timer-display {
-	font-family: monospace;
-	font-variant-numeric: tabular-nums;
-	font-size: 2rem;
-	margin-bottom: 1rem;
-	width: fit-content;
-	background-color: oklch(0% 0 0 / 0.5);
-	padding-inline: 1rem;
-	border-radius: 0.5rem;
-} */
-
 .venus-viewport {
 	position: relative;
-	/* width: 90vw; */
 	width: 665px;
-	/* max-width: 30rem; */
 	aspect-ratio: 1 / 1;
 	background: oklch(0% 0 0);
 	border-radius: 0.75rem;
@@ -101,7 +55,6 @@
 }
 
 .venus-tile:hover {
-	/* filter: brightness(1.2); */
 	z-index: 3;
 	box-shadow: inset 0 0 0 0.125rem oklch(85% 0.18 90);
 }
