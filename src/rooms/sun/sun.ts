@@ -8,10 +8,6 @@ import { highScore } from "../../high-score"
 
 const container = document.getElementById("sun-room")
 
-// function markSunRoomCompleted(event: Event) {
-// 	showEnding(event as CustomEvent<{ success: boolean }>)
-// }
-
 export function initSunRoom(winner: boolean) {
 	if (!container) return
 
@@ -19,7 +15,7 @@ export function initSunRoom(winner: boolean) {
 
 	container.querySelector(".sun-share")?.addEventListener("click", () => {
 		const totalScore = calculateTotalScore()
-		const shareText = `Jag räddade solen i och fick ${totalScore} poäng! Kan du slå mitt resultat? #TheGalacticCouncil https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
+		const shareText = `Jag räddade solen i och fick ${totalScore} poäng! Kan du slå mitt resultat? https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
 
 		navigator.clipboard
 			.writeText(shareText)
@@ -43,8 +39,6 @@ export function initSunRoom(winner: boolean) {
 // slutskärmen som visas bereoende på om spelaren lyckas eller misslyckas
 function showEnding(success: boolean) {
 	container?.classList.remove("hidden")
-
-	// const { success } = event.detail
 
 	const video = container?.querySelector(".sun-video") as HTMLVideoElement
 	const description = container?.querySelector(
