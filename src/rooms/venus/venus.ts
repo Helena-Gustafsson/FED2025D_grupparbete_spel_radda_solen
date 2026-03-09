@@ -12,7 +12,7 @@ interface VenusState {
 }
 
 const STORAGE_KEY = "venus-puzzle-state"
-const GRID_SIZE = 2
+const GRID_SIZE = 4
 const EMPTY_TILE = -1
 const TOTAL_TILES = GRID_SIZE * GRID_SIZE
 

@@ -43,28 +43,30 @@
 			<!--          START + LOGIN        -->
 			<!-- ============================= -->
 			<section id="start-page">
-				<div class="start-page-content">
+				<div class="start-page-content planet-container">
 					<div class="start-page-buttons">
 						<button class="planet-btn start-page-high-score">High-score</button>
 						<button class="planet-btn start-page-about-us">Om oss</button>
 					</div>
 					<div class="start-page-description">
-						Lorem ipsum dolor sit amet consectetur, adipisicing elit. Fugit sit
-						vel delectus. Quod quidem, labore possimus velit sint consequuntur!
-						Officia, reprehenderit? Ipsam iusto optio explicabo doloribus quae
-						nulla. Natus, molestias!
+						<p>
+							Solen håller på att sprängas! The Galactic Council har utsett dig
+							till att rädda den genom att klara av utmanande pussel på varje
+							planet i solsystemet. Varje planet har en unik utmaning som testar
+							din logik, snabbhet och problemlösningsförmåga. Klarar du av alla
+							planeter och räddar solen i tid? Ditt äventyr börjar nu!
+						</p>
 					</div>
 					<button class="planet-btn start-page-login-button">Logga in</button>
 				</div>
 			</section>
 
 			<section id="login">
-				<div id="login-overlay">
+				<div id="login-overlay" class="planet-container">
 					<div class="login-card">
 						<!-- <h2>Rädda Solen</h2> -->
-						<p class="login-subtitle">Ange ditt namn för att börja</p>
 						<form id="login-form" novalidate>
-							<label for="player-name">Ditt namn</label>
+							<label for="player-name">Ange ditt namn för att börja</label>
 							<input
 								type="text"
 								id="player-name"
@@ -72,7 +74,7 @@
 								autocomplete="off"
 								maxlength="30" />
 							<p class="error-msg" id="name-error"></p>
-							<button type="submit">Börja äventyret →</button>
+							<button type="submit" class="planet-btn">Börja äventyret</button>
 						</form>
 					</div>
 				</div>
@@ -83,9 +85,14 @@
 			<!-- ============================= -->
 
 			<section id="high-score">
-				<h2>High-score Topp 10</h2>
-				<ol class="high-score-list"></ol>
-				<button class="planet-btn high-score-back-button">Tillbaka</button>
+				<div class="planet-container">
+					<h2>High-score Topp 10</h2>
+					<p class="no-high-scores">Inga high-scores ännu.</p>
+					<ol class="high-score-list"></ol>
+					<div class="planet-buttons">
+						<button class="planet-btn high-score-back-button">Tillbaka</button>
+					</div>
+				</div>
 			</section>
 
 			<!-- ============================= -->
@@ -98,8 +105,10 @@
 			<!-- ==================================== -->
 
 			<section id="neptune-room">
-				<p class="neptune-description">Välkommen till Neptunus!</p>
-				<button class="planet-btn neptune-button">FORTSÄTT</button>
+				<div class="planet-container">
+					<p class="neptune-description">Välkommen till Neptunus!</p>
+					<button class="planet-btn neptune-button">FORTSÄTT</button>
+				</div>
 			</section>
 
 			<!-- ========================= -->
@@ -184,10 +193,10 @@
 
 					<div class="saturn-viewport invisible">
 						<canvas id="saturn-board" class="saturn-board"></canvas>
-						<p>
+						<!-- <p>
 							Flytta rymdraket åt sidan med piltangenterna, skjut med
 							space-knappen
-						</p>
+						</p> -->
 					</div>
 				</div>
 			</section>
@@ -224,7 +233,7 @@
 							<canvas
 								id="jupiter-canvas"
 								class="jupiter-canvas"
-								width="800"
+								width="400"
 								height="400"></canvas>
 						</div>
 
@@ -337,29 +346,15 @@
 					<div class="planet-overlay mercury-start-layer">
 						<h2 id="mercury-title">Merkurius</h2>
 						<p id="mercury-description">PARAGRAF</p>
-						<button class="mercury-btn mercury-start-trigger">Starta</button>
+						<button class="planet-btn mercury-start-trigger">Starta</button>
 					</div>
 
-					<!-- <div class="mercury-overlay mercury-win-layer hidden">
-						<h2>Merkurius klar</h2>
-						<p>Tid: <span class="mercury-final-time">0</span></p>
-						<button class="mercury-btn mercury-next-planet">
-							Nästa planet
-						</button>
+					<!-- <div class="timer-display invisible">
+						Merkurius tid: <span class="mercury-timer-display">0:00</span>
 					</div> -->
 
-					<div class="timer-display">
-						Merkurius tid: <span class="mercury-timer-display">0:00</span>
-					</div>
-
-					<div class="mercury-viewport">
+					<div class="mercury-viewport invisible">
 						<div id="mercury-game" class="mercury-game-container">
-							<!-- Game Details (Timer + Score) -->
-							<!-- <div class="game-details">
-								<span id="mercury-timer">Tid: 0s</span>
-								<span id="mercury-score">Poäng: 1000</span>
-							</div> -->
-
 							<!-- Play Board (Pusslet) -->
 							<div class="play-board">
 								<h2>Knäck krypteringskoden</h2>
@@ -385,40 +380,9 @@
 								<p id="mercury-feedback" class="feedback"></p>
 								<p id="mercury-hint" class="hint"></p>
 							</div>
-
-							<!-- Controls (bara restart, INGEN skip) -->
-							<div class="controls">
-								<button id="mercury-restart-btn" class="btn btn-secondary">
-									Starta om rummet
-								</button>
-							</div>
 						</div>
 					</div>
 				</div>
-
-				<!-- Intro
-				<div id="mercury-intro" class="room-intro">
-					<h1 id="mercury-title"></h1>
-					<p id="mercury-description"></p>
-					<button id="mercury-start-btn" class="btn btn-primary">
-						Starta rummet
-					</button>
-				</div> -->
-
-				<!-- Game -->
-
-				<!-- Result
-				<div id="mercury-result" class="room-result" style="display: none">
-					<h2 id="mercury-result-title"></h2>
-					<p id="mercury-result-text"></p>
-					<div class="result-stats">
-						<p>Tid: <span id="mercury-final-time">0</span></p>
-						<p>Poäng: <span id="mercury-final-score">0</span></p>
-					</div>
-					<button id="mercury-continue-btn" class="btn btn-primary">
-						Fortsätt till nästa planet
-					</button>
-				</div> -->
 			</section>
 
 			<!-- ========================= -->
@@ -429,7 +393,7 @@
 				<div class="sun-content">
 					<h2 class="sun-title"></h2>
 					<p class="sun-description"></p>
-					<button class="sun-share">Dela ditt resultat</button>
+					<button class="sun-share hidden">Dela ditt resultat</button>
 					<button class="sun-restart">Spela om hela spelet</button>
 				</div>
 			</section>

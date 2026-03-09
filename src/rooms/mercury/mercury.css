@@ -9,12 +9,12 @@
 
 /* ===== MERCURY ROOM ===== */
 #mercury-room {
-	background: linear-gradient(135deg, var(--mercury-gray), var(--mercury-dark));
-	min-height: 100vh;
+	/* background: linear-gradient(135deg, var(--mercury-gray), var(--mercury-dark)); */
+	/* min-height: 100vh; */
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 20px;
+	/* padding: 20px; */
 	color: white;
 }
 
@@ -41,8 +41,10 @@
 
 /* ===== MERCURY GAME CONTAINER ===== */
 .mercury-game-container {
-	width: 65vmin;
-	min-height: 70vmin;
+	/* width: 65vmin; */
+	width: 665px;
+	aspect-ratio: 1 / 1;
+	/* min-height: 70vmin; */
 	display: flex;
 	flex-direction: column;
 	border-radius: 12px;

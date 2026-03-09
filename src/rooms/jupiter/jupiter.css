@@ -1,7 +1,7 @@
 .jupiter-viewport {
 	display: flex;
 	position: relative;
-	margin-block: 1rem;
+	/* margin-block: 1rem; */
 }
 
 .jupiter-game {
@@ -29,7 +29,8 @@
 		radial-gradient(1px 1px at 55% 65%, white, transparent),
 		linear-gradient(to bottom, #000000, #0a0a2e, #1a1a4e);
 	background-size: 100% 100%;
-	max-width: 100%;
+	/* max-width: 100%; */
+	width: 665px;
 	position: relative;
 }
 
