@@ -1,19 +1,6 @@
-/* ========================================== */
-/*          VIDEO BAKGRUND                    */
-/* ========================================== */
-
-html {
-	font-family: Play, sans-serif;
-}
-
-h1,
-h2 {
-	font-family: Orbitron, sans-serif;
-}
-
-h2 {
-	font-size: 2.5rem;
-}
+/* ============================*/
+/*      BAKGRUND & BODY        */
+/* =========================== */
 
 body {
 	color: white;
@@ -32,6 +19,34 @@ body {
 	object-fit: cover;
 	z-index: -10;
 	pointer-events: none;
+}
+
+/* ================================ */
+/*    DISPLAY (HIDDEN/VISIBILTY)    */
+/* ================================ */
+
+.hidden {
+	display: none;
+}
+
+.invisible {
+	visibility: hidden;
+}
+
+/* ========================== */
+/*  TEXTFONT OCH RUBRIKER     */
+/* ========================== */
+html {
+	font-family: Play, sans-serif;
+}
+
+h1,
+h2 {
+	font-family: Orbitron, sans-serif;
+}
+
+h2 {
+	font-size: 2.5rem;
 }
 
 header {
@@ -60,47 +75,9 @@ h1 {
 	}
 }
 
-main {
-	background-color: rgba(0, 0, 0, 0.85);
-	max-width: 64rem;
-	max-height: 64rem;
-	margin-inline: auto;
-	border-radius: 20px;
-	padding-block: 2rem;
-}
-
-.debug-bar {
-	position: fixed;
-	top: 0;
-	left: 0;
-	width: 100%;
-	background-color: rgba(0, 0, 0, 0.8);
-	padding: 10px;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 10px;
-
-	&:not(:hover) {
-		opacity: 0;
-	}
-}
-
-/* #login-overlay {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition:
-		opacity 0.5s ease,
-		visibility 0.5s ease;
-}
-
-#login-overlay.hidden {
-	opacity: 0;
-	visibility: hidden;
-	pointer-events: none;
-}
-*/
+/* ========================== */
+/*       LOGG IN SIDA         */
+/* ========================== */
 .login-card {
 	display: flex;
 	flex-direction: column;
@@ -118,26 +95,6 @@ main {
 	gap: 1rem;
 }
 
-/*
-.login-card h2 {
-	font-family: "Orbitron", sans-serif;
-	font-weight: 900;
-	font-size: 1.6rem;
-	letter-spacing: 0.15em;
-	color: beige;
-	margin: 0 0 6px;
-}
-
-.login-subtitle {
-	color: rgba(150, 200, 255, 0.6);
-	font-size: 0.75rem;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	margin: 0 0 28px;
-}
-
-*/
-
 .login-card label {
 	display: block;
 	margin-bottom: 6px;
@@ -147,76 +104,32 @@ main {
 	font-size: 2rem;
 	padding: 0.5rem 1.5rem;
 	border-radius: 0.75rem;
-} /*
-
-.login-card input:focus {
-	border-color: rgba(0, 200, 255, 0.6);
-	box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.1);
 }
 
-.login-card input.error {
-	border-color: rgba(255, 80, 80, 0.7);
-	animation: shake 0.3s ease;
-}
-
-@keyframes shake {
-	0%,
-	100% {
-		transform: translateX(0);
-	}
-	25% {
-		transform: translateX(-6px);
-	}
-	75% {
-		transform: translateX(6px);
-	}
-}
-*/
 .error-msg {
 	color: rgba(255, 110, 110, 0.9);
 	font-size: 2rem;
 	min-height: 1lh;
 	margin-block: 0.5rem;
 }
-/*
-.login-card button {
-	margin-top: 24px;
-	width: 100%;
-	padding: 13px;
-	background: linear-gradient(
-		135deg,
-		rgba(0, 120, 220, 0.7),
-		rgba(0, 70, 180, 0.8)
-	);
-	border: 1px solid rgba(0, 180, 255, 0.4);
-	border-radius: 4px;
-	color: beige;
-	font-family: "Orbitron", sans-serif;
-	font-weight: 700;
-	font-size: 0.78rem;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	cursor: pointer;
-	transition:
-		transform 0.15s,
-		box-shadow 0.2s;
+
+/* ================================ */
+/*     MAIN, CONTAINER & OVERLAYS   */
+/* ================================ */
+
+main {
+	background-color: rgba(0, 0, 0, 0.85);
+	max-width: 64rem;
+	max-height: 64rem;
+	margin-inline: auto;
+	border-radius: 20px;
+	padding-block: 2rem;
 }
 
-.login-card button:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 0 30px rgba(0, 160, 255, 0.3);
-} */
-
-.hidden {
-	display: none;
-}
-
-.invisible {
-	visibility: hidden;
-}
-
+/* INKL FONT SIZE FOR PLANET CONTAINER */
 .planet-container {
-	font-size: 2.5rem;
+	
+	font-size: 1.5rem;  
 	position: relative;
 	/* color: oklch(100% 0 0);
 	padding: 2rem;
@@ -224,6 +137,7 @@ main {
 
 	padding-inline: 2rem;
 	text-align: center;
+	align-items: center;
 
 	display: flex;
 	flex-direction: column;
@@ -253,6 +167,49 @@ main {
 	}
 }
 
+/* ================= */
+/*      BUTTONS      */
+/* ================= */
+
+button {
+font-size: 2rem;
+	padding: 0.5rem 1.5rem;
+	background-color: oklch(0% 0 0 / 0.5);
+	border: 2px solid oklch(100% 0 0 / 0.8);
+	border-radius: 0.75rem;
+	color: oklch(100% 0 0);
+	cursor: pointer;
+	transition:
+		background-color 0.3s,
+		border-color 0.3s,
+		color 0.3s;
+}
+
+button:hover {
+	background-color: oklch(100% 0 0 / 0.8);
+	border-color: oklch(100% 0 0 / 1);
+	color: oklch(10% 0 0 / 0.9);
+}
+
+button:focus-visible {
+	outline: 2px solid oklch(100% 0 0 / 0.9);
+	outline-offset: 4px;
+}
+
+button:active {
+	background-color: oklch(100% 0 0 / 1);
+	border-color: oklch(100% 0 0 / 1);
+	color: oklch(100% 0 0 / 1);
+}
+
+button.neptune-button {
+	width: fit-content;
+}
+
+/* ==================== */
+/*        TIMERS        */
+/* ==================== */
+
 .timer-display {
 	font-family: monospace;
 	font-variant-numeric: tabular-nums;
@@ -265,7 +222,133 @@ main {
 	border-radius: 0.5rem;
 }
 
-.planet-btn {
+/* ========================== */
+/*        DEBUG BAR           */
+/* ========================== */
+
+
+.debug-bar {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	background-color: rgba(0, 0, 0, 0.8);
+	padding: 10px;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+
+	&:not(:hover) {
+		opacity: 0;
+	}
+}
+.debug-bar button {
+font-size: 1rem;
+}
+
+/* ======================================== */
+/*  UNUSED CSS CODE (SAVED JUST IN CASE)    */
+/* ======================================== */
+
+/* #login-overlay {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		opacity 0.5s ease,
+		visibility 0.5s ease;
+}
+
+#login-overlay.hidden {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+*/
+
+
+/*
+.login-card h2 {
+	font-family: "Orbitron", sans-serif;
+	font-weight: 900;
+	font-size: 1.6rem;
+	letter-spacing: 0.15em;
+	color: beige;
+	margin: 0 0 6px;
+}
+
+.login-subtitle {
+	color: rgba(150, 200, 255, 0.6);
+	font-size: 0.75rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	margin: 0 0 28px;
+}
+
+*/
+
+ /*
+
+.login-card input:focus {
+	border-color: rgba(0, 200, 255, 0.6);
+	box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.1);
+}
+
+.login-card input.error {
+	border-color: rgba(255, 80, 80, 0.7);
+	animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-6px);
+	}
+	75% {
+		transform: translateX(6px);
+	}
+}
+*/
+
+/*
+.login-card button {
+	margin-top: 24px;
+	width: 100%;
+	padding: 13px;
+	background: linear-gradient(
+		135deg,
+		rgba(0, 120, 220, 0.7),
+		rgba(0, 70, 180, 0.8)
+	);
+	border: 1px solid rgba(0, 180, 255, 0.4);
+	border-radius: 4px;
+	color: beige;
+	font-family: "Orbitron", sans-serif;
+	font-weight: 700;
+	font-size: 0.78rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	cursor: pointer;
+	transition:
+		transform 0.15s,
+		box-shadow 0.2s;
+}
+
+.login-card button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 0 30px rgba(0, 160, 255, 0.3);
+} */
+
+
+
+
+
+
+/*.planet-btn {
 	font-size: 2rem;
 	padding: 0.5rem 1.5rem;
 	background-color: oklch(0% 0 0 / 0.5);
