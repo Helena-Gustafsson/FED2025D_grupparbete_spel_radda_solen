@@ -43,10 +43,14 @@ html {
 h1,
 h2 {
 	font-family: Orbitron, sans-serif;
+	text-shadow:
+		0 0 6px rgba(255, 200, 100, 0.8),
+		0 0 12px rgba(255, 200, 100, 0.5),
+		0 0 20px rgba(255, 200, 100, 0.3);
 }
 
 h2 {
-	font-size: 2.5rem;
+	font-size: 3rem;
 }
 
 header {
@@ -63,11 +67,7 @@ h1 {
 	border-radius: 10px; /* rundade hörn */
 	display: inline-block; /* gör att bakgrunden omsluter texten */
 	backdrop-filter: blur(2px); /* lätt glas-effekt mot videon */
-
-	text-shadow:
-		0 0 6px rgba(255, 200, 100, 0.8),
-		0 0 12px rgba(255, 200, 100, 0.5),
-		0 0 20px rgba(255, 200, 100, 0.3);
+	margin: 1rem;
 
 	a {
 		color: inherit;
@@ -119,8 +119,8 @@ h1 {
 
 main {
 	background-color: rgba(0, 0, 0, 0.85);
-	max-width: 64rem;
-	max-height: 64rem;
+	max-width: 62rem;
+	max-height: 62rem;
 	margin-inline: auto;
 	border-radius: 20px;
 	padding-block: 2rem;
@@ -213,7 +213,7 @@ button.neptune-button {
 .timer-display {
 	font-family: monospace;
 	font-variant-numeric: tabular-nums;
-	font-size: 2rem;
+	font-size: 1.5rem;
 	margin-inline: auto;
 	margin-bottom: 1rem;
 	width: fit-content;

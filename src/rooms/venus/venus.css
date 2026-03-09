@@ -45,7 +45,7 @@
 .venus-viewport {
 	position: relative;
 	/* width: 90vw; */
-	width: 665px;
+	width: 630px;
 	/* max-width: 30rem; */
 	aspect-ratio: 1 / 1;
 	background: oklch(0% 0 0);
