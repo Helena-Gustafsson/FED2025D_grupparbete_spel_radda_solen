@@ -22,7 +22,7 @@ body {
 }
 
 /* ================================ */
-/*    DISPLAY (HIDDEN/VISIBILTY)    */
+/*             DISPLAY              */
 /* ================================ */
 
 .hidden {
@@ -50,8 +50,9 @@ p {
 }
 
 /* ========================== */
-/*  TEXTFONT OCH RUBRIKER     */
+/*    TEXTFONT & RUBRIKER     */
 /* ========================== */
+
 html {
 	font-family: Play, sans-serif;
 }
@@ -93,6 +94,7 @@ h1 {
 /* ========================== */
 /*       LOGG IN SIDA         */
 /* ========================== */
+
 .login-card {
 	display: flex;
 	flex-direction: column;
@@ -179,7 +181,7 @@ main {
 }
 
 /* ================= */
-/*      BUTTONS      */
+/*      KNAPPAR      */
 /* ================= */
 
 button {
@@ -253,6 +255,30 @@ button.neptune-button {
 }
 
 /* ========================== */
+/*           OM OSS           */
+/* ========================== */
+
+#about-us p {
+	font-size: 1.5rem;
+	line-height: 1.5;
+}
+
+#about-us h3 {
+	font-size: 2rem;
+}
+
+#about-us .about-us-list {
+	font-size: 1.3rem;
+	line-height: 1.6;
+	list-style-position: inside;
+	padding: 0;
+}
+
+#about-us .about-us-list a {
+	font-size: 1.2rem;
+}
+
+/* ========================== */
 /*        DEBUG BAR           */
 /* ========================== */
 
@@ -274,34 +300,4 @@ button.neptune-button {
 }
 .debug-bar button {
 	font-size: 1rem;
-}
-
-/* ========================== */
-/*        ABOUT US PAGE       */
-/* ========================== */
-
-/* .planet-buttons {
-	display: flex;
-	justify-content: center;
-	margin-top: 1.5rem;
-} */
-
-#about-us p {
-	font-size: 1.5rem;
-	line-height: 1.5;
-}
-
-#about-us h3 {
-	font-size: 2rem;
-}
-
-#about-us .about-us-list {
-	font-size: 1.3rem;
-	line-height: 1.6;
-	list-style-position: inside;
-	padding: 0;
-}
-
-#about-us .about-us-list a {
-	font-size: 1.2rem;
 }

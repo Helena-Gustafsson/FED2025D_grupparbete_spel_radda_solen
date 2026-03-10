@@ -22,7 +22,7 @@
 		</video>
 
 		<!-- ========================================== -->
-		<!--    HEADER & RUBRIK (Kort beskrivning??)    -->
+		<!--            RUBRIK & TOTALTIMER             -->
 		<!-- ========================================== -->
 		<header>
 			<h1>
@@ -52,8 +52,8 @@
 					<p class="bold">
 						Det galaktiska rådet har upptäckt ett hot mot Solen. Om inget görs i
 						tid kan hela solsystemet vara i fara. Du har fått i uppdrag att ta
-						reda på vad som händer och rädda Solen. Res mellan planeterna och
-						klara utmaningarna som väntar på varje plats.
+						reda på vad som händer och försöka rädda Solen. Res mellan planeter
+						och klara utmaningarna som väntar på varje plats.
 					</p>
 					<p class="bold cursive">
 						Hoppa in i rymdraketen och påbörja ditt äventyr i Galaxen!
@@ -91,7 +91,7 @@
 			</div>
 
 			<!-- ============================= -->
-			<!--       HIGHSCORE DELEN        -->
+			<!--          HIGHSCORE            -->
 			<!-- ============================= -->
 
 			<section id="high-score">
@@ -106,7 +106,7 @@
 			</section>
 
 			<!-- ============================= -->
-			<!--         OM OSS DELEN          -->
+			<!--            OM OSS             -->
 			<!-- ============================= -->
 			<section id="about-us">
 				<div class="planet-container">
@@ -172,9 +172,11 @@
 						Efter en lång resa genom rymden har du äntligen nått Neptunus. Här
 						börjar ditt äventyr genom solsystemet på riktigt. På varje planet
 						väntar en ny utmaning som tar dig närmare hotet mot Solen. Till sist
-						når du Merkurius, där vi hoppas att du kan stoppa faran. Klicka på
-						knappen för att hoppa tillbaka in i rymdraketen och fortsätta din
-						resa mot nästa planet.
+						når du Merkurius, där vi hoppas att du kan stoppa faran.
+					</p>
+					<p class="cursive">
+						Klicka på knappen för att hoppa tillbaka in i rymdraketen och
+						fortsätta din resa mot nästa planet.
 					</p>
 					<button class="planet-btn neptune-button">
 						Res till nästa planet
@@ -328,7 +330,7 @@
 			<section id="mars-room" class="room">
 				<div class="planet-container">
 					<div class="planet-overlay mars-start-layer">
-						<h2 id="mars-title">Mars</h2>
+						<h2>Mars</h2>
 						<p class="bold">
 							Du har nu landat på Mars och ser till din förvåning ett märkligt
 							djur som samlat på sig mat som forskare lämnat kvar, precis vad du
@@ -358,7 +360,9 @@
 						<div id="mars-game" class="mars-game-container">
 							<!-- Game Details (marsbars) -->
 							<div class="game-details">
-								<span class="bars">Antal: <span id="mars-bars">0</span></span>
+								<span class="bars"
+									>Marsbars: <span id="mars-bars">0</span></span
+								>
 							</div>
 
 							<!-- Play Board (Snake-spelet) -->
@@ -451,7 +455,7 @@
 			<section id="mercury-room" class="room">
 				<div class="planet-container">
 					<div class="planet-overlay mercury-start-layer">
-						<h2 id="mercury-title">Merkurius</h2>
+						<h2>Merkurius</h2>
 						<p class="bold">
 							Bra jobbat! Du har nu nått Merkurius, den sista planeten innan
 							Solen. Men uppdraget är ännu inte över. Här gömmer sig hotet bakom
@@ -462,10 +466,6 @@
 
 						<button class="planet-btn mercury-start-trigger">Starta</button>
 					</div>
-
-					<!-- <div class="timer-display invisible">
-						Merkurius tid: <span class="mercury-timer-display">0:00</span>
-					</div> -->
 
 					<div class="mercury-viewport invisible">
 						<div id="mercury-game" class="mercury-game-container">
@@ -490,7 +490,7 @@
 								</div>
 
 								<button id="mercury-submit-btn" class="btn btn-primary">
-									Lås upp dörren
+									Lås upp
 								</button>
 
 								<p id="mercury-feedback" class="feedback"></p>
