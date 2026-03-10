@@ -5,6 +5,10 @@ import {
 	container as highScoreContainer,
 	initHighScoreRoom,
 } from "../highscore/highscore"
+import {
+	container as aboutUsContainer,
+	initAboutUsPage,
+} from "../../about_us"
 
 // ==== START PAGE ELEMENTS ====
 
@@ -21,6 +25,14 @@ export function initStartPageRoom() {
 			startPageContainer?.classList.add("hidden")
 			highScoreContainer?.classList.remove("hidden")
 			initHighScoreRoom()
+		})
+
+	startPageContainer
+		?.querySelector(".start-page-about-us")
+		?.addEventListener("click", () => {
+			startPageContainer?.classList.add("hidden")
+			aboutUsContainer?.classList.remove("hidden")
+			initAboutUsPage()
 		})
 }
 
