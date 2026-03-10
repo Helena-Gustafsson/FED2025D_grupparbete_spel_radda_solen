@@ -309,7 +309,7 @@ function resetPlayer() {
 // ================= Event Handlers =================
 
 function handleKeydown(ev: KeyboardEvent) {
-	if (ev.key === "Space" || ev.key === " ") {
+	if (ev.key === "ArrowUp" || ev.key === " ") {
 		ev.preventDefault()
 		if (coyoteCounter > 0 && !isDying) {
 			playerVelocityY = JUMP_STRENGTH
@@ -340,6 +340,7 @@ function startNewGame() {
 	timerDisplay.start()
 	globalTimer.start()
 	globalTimerDisplay.start()
+	document.querySelector(".global-timer")?.classList.remove("invisible")
 	document.addEventListener("keydown", handleKeydown)
 	document.addEventListener("keyup", handleKeyup)
 	requestAnimationFrame(gameLoop)

@@ -29,7 +29,7 @@
 				<a href="#" id="reload-link">Rädda Solen</a>
 			</h1>
 
-			<div class="timer-display invisible">
+			<div class="timer-display global-timer invisible">
 				Total tid: <span id="game-timer">0:00</span>
 			</div>
 		</header>
@@ -177,18 +177,18 @@
 				<div class="planet-container">
 					<div class="planet-overlay uranus-start-layer">
 						<h2>Uranus</h2>
-						<p>
+						<p class="bold">
 							För att fortsätta resan måste du visa att du känner till
 							planeterna. På Uranus finns kort med planeter gömda bakom sig. Din
 							uppgift är att matcha rätt planeter med varandra. Hitta alla par
 							för att fortsätta ditt äventyr!
 						</p>
-						<p>Spelinfo: ?</p>
-							Detta är ett klassiskt memoryspel där du vänder upp två kort i
-							taget för att hitta alla matchande par. Om korten inte matchas
-							vänds det tillbaka. Spelet är klart när alla kort är matchade och
-							uppåtvända. Kom ihåg att jobba så snabbt som möjligt för att lösa
-							spelet!
+						<p class="cursive">
+							<strong>Spelinfo:</strong> Detta är ett klassiskt memoryspel där
+							du vänder upp två kort i taget för att hitta alla matchande par.
+							Om korten inte matchas vänds det tillbaka. Spelet är klart när
+							alla kort är matchade och uppåtvända. Kom ihåg att jobba så snabbt
+							som möjligt för att lösa spelet!
 						</p>
 						<button
 							id="uranusStartButton"
@@ -223,15 +223,15 @@
 				<div class="planet-container">
 					<div class="planet-overlay saturn-start-layer">
 						<h2>Saturnus</h2>
-						<p>
+						<p class="bold">
 							En galaktisk storm har dragit in rymdraketen i omloppsbanan runt
 							Saturnus. För att kunna fortsätta måste du skjuta ner alla stenar
 							som omger raketen. Men skynda, du måste hinna innan stenarna
 							träffar dig!
 						</p>
-						<p>
-							Spelinfo: Använd piltangenterna för att flytta rymdskeppet åt
-							sidorna och skjut med space.
+						<p class="cursive">
+							<strong>Spelinfo:</strong> Använd piltangenterna för att flytta
+							rymdskeppet åt sidorna och skjut med space.
 						</p>
 						<button
 							id="saturnStartButton"
@@ -264,15 +264,15 @@
 				<div class="planet-container">
 					<div class="planet-overlay jupiter-start-layer">
 						<h2>Jupiter</h2>
-						<p>
+						<p class="bold">
 							Stormarna fortsätter runt Jupiter och därför måste du lämna
 							rymdraketen en stund. Ta dig fram genom att hoppa mellan
 							plattformarna, men undvik att ramla ner i den frätande syran. När
 							du har nått andra sidan kan du resa vidare!
 						</p>
-						<p>
-							Spelinfo: Använd piltangenterna för att flytta astronauten och
-							hoppa med space.
+						<p class="cursive">
+							<strong>Spelinfo:</strong> Använd piltangenterna för att flytta
+							astronauten och hoppa med space eller upp-pil.
 						</p>
 						<button
 							id="jupiterStartButton"
@@ -316,12 +316,15 @@
 				<div class="planet-container">
 					<div class="planet-overlay mars-start-layer">
 						<h2 id="mars-title">Mars</h2>
-						<p id="mars-description">
+						<p class="bold">
 							Du har nu landat på Mars och ser till din förvåning ett märkligt
 							djur som samlat på sig mat som forskare lämnat kvar, precis vad du
 							behöver! Styr det orm-liknande-djuret och samla 20 Marsbars för
 							att fylla på energin och kunna fortsätta uppdraget.
-							<br /><br />Spelinfo: Använd piltanganterna för att flytta ormen.
+						</p>
+						<p class="cursive">
+							<strong>Spelinfo:</strong> Använd piltanganterna för att flytta
+							ormen.
 						</p>
 						<button class="planet-btn mars-start-trigger">Starta</button>
 					</div>
@@ -361,11 +364,16 @@
 				<div class="planet-container">
 					<div class="planet-overlay earth-start-layer">
 						<h2>Jorden</h2>
-						<p>
+						<p class="bold">
 							När du passerar Jorden ser du att energisystemet har blivit
 							överbelastat då alldeles för många lampor är tända. För att få
 							allt i balans igen måste du släcka alla rutor. Först då kan du
 							resa vidare.
+						</p>
+						<p class="cursive">
+							<strong>Spelinfo:</strong> Klicka på en ruta för att släcka den
+							och de intilliggande rutorna. Målet är att släcka alla rutor på
+							brädet.
 						</p>
 						<button class="planet-btn earth-start-trigger">Starta</button>
 					</div>
@@ -394,10 +402,15 @@
 				<div class="planet-container">
 					<div class="planet-overlay venus-start-layer">
 						<h2>Venus</h2>
-						<p>
+						<p class="bold">
 							Venus täta atmosfär har stört raketens navigation och kartbilden
 							har delats upp i flera delar. Sätt ihop pusslet för att hitta rätt
 							kurs vidare mot den sista planeten.
+						</p>
+						<p class="cursive">
+							<strong>Spelinfo:</strong> Flytta bitarna genom att klicka på dem
+							och skjut dem till rätt plats. När alla bitar är på plats och
+							bilden är komplett kan du fortsätta resan!
 						</p>
 						<button class="planet-btn venus-start-trigger">Starta</button>
 					</div>
@@ -426,12 +439,14 @@
 				<div class="planet-container">
 					<div class="planet-overlay mercury-start-layer">
 						<h2 id="mercury-title">Merkurius</h2>
-						<p id="mercury-description">
+						<p class="bold">
 							Bra jobbat! Du har nu nått Merkurius, den sista planeten innan
 							Solen. Men uppdraget är ännu inte över. Här gömmer sig hotet bakom
 							ett mystisk kodlås. Lista ut rätt kod för att stoppa faran och
 							rädda solen från att sprängas.
 						</p>
+						<p class="cursive"><strong>Spelinfo:</strong> Lös koden</p>
+
 						<button class="planet-btn mercury-start-trigger">Starta</button>
 					</div>
 

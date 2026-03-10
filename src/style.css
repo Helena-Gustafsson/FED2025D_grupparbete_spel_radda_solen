@@ -32,6 +32,18 @@ body {
 	visibility: hidden;
 }
 
+.bold {
+	font-weight: 700;
+}
+
+.cursive {
+	font-style: italic;
+}
+
+p {
+	text-wrap: pretty;
+}
+
 /* ========================== */
 /*  TEXTFONT OCH RUBRIKER     */
 /* ========================== */
@@ -129,7 +141,10 @@ main {
 	font-size: 1.5rem;
 	position: relative;
 
-	padding-inline: 2rem;
+	width: 800px;
+	line-height: 1.5;
+
+	margin-inline: auto;
 	text-align: center;
 	align-items: center;
 
@@ -145,6 +160,11 @@ main {
 	justify-content: center;
 	align-items: center;
 	z-index: 10;
+	gap: 2rem;
+
+	> * {
+		margin-block: 0;
+	}
 }
 
 /* ================= */
@@ -241,20 +261,15 @@ button.neptune-button {
 	font-size: 1rem;
 }
 
-.invisible {
-	visibility: hidden;
-}
+/* ========================== */
+/*        ABOUT US PAGE       */
+/* ========================== */
 
-.planet-container {
-	font-size: 1.5rem;
-	position: relative;
-}
-
-.planet-buttons {
+/* .planet-buttons {
 	display: flex;
 	justify-content: center;
 	margin-top: 1.5rem;
-}
+} */
 
 #about-us p {
 	font-size: 1.5rem;
