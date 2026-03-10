@@ -6,37 +6,42 @@ PROJEKT BILD:
 
 ## ALLMÄNT ALLA
 
-Under fredagen höll vi ett heldagsmöte och bearbetade den helhetliga stylingen tillsammans och enades om hur grundstrukturen skulle se ut för samtliga rum.
-Vi testade även highscore och såg till att den fungerar som den skulle. Några buggar dök upp under tiden som vi hanterade tillsammans med Gustav vid rodret.
+Under måndagen var 3 av 4 gruppmedlemmar krassliga, därmed enades vi om att jobba på egen hand och justera och städa "våra rum", skriva färdigt story-writing och fixa diverse småsaker.
 
 ## Deltagare
 
 ### Märta ✅
 
-I mitt spel: Saturn, justeradfe jag så att skotten skjuts separat, så man inte kan skjuta ett långt sträck.
-Har även påbörjat texterna för storytelling för hela spelet.
+Gjorde klart intro-texter, samt annat små-fix.
+Gjorde klart gameover-sidan.
+Mergade ovan.
+Ska ändra Saturn så att även det spelet startar om efter en nedräkning på 3 sekunder, likt de andra rummen.
 
 ### Gustav ✅
 
-Eftersom vi jobbade heldag i fredags så tog jag helg direkt efter.
+Rättade till Jorden och Venus: tog bort överflödiga kommentarer och lade till nya kommentarer som förklarar koden lite bättre. Justerade bort onödig css.
+Såg till att även Jorden och Venus sparar till LS på samma sätt som de övriga rummen.
 
 ### Lottie ✅
 
-Eftersom vi jobbade heldag i fredags så tog jag helg direkt efter.
+Ändrat texten i Merkurius så den är mer användarvänlig och lättare att förstå vad man faktiskt ska göra.
+Skapat och lagt till innehåll i Om oss.
 
 ### Helena ✅
 
-Ändrade tillbaka i MAIN-branchen så att det fungerar som det är tänkt (vi hade ändrat så man klarade spelet genom att vända på 1 kort, för test- och flödes-utveckling)
+Gömt den globala timern så den syns först när Uranus startar.
+Såg över CSS och försökte hitta anledningen till varför man behöver scrolla upp/ner på vissa skärmar (mindre),
+så om man förslagsvis ändrar till 630px opå samtliga rum så borde det passa bättre på mindre skärmar.
+Upptäckte/ändrade på lite onödig space runt solen-rummet.
 
-- Har kikat efter anonyma funktioner och åtgärdat de jag funnit/fått feedback från Jenni om i min kod.
-- När jag och anhörig testat hela spelet, upptäcktes det att Merkurius-spelet inte är tydligt i vad man ska göra med talen, lätt att tro att man bara ska skriva in alla siffror.
-  öreslår åtgärd om att förtydliga spelets faktiska uppgift.
-- Upptäckt en bugg i slutet när solen sprängs, då dyker highscore upp men den går inte att komma ifrån.
-- Localstorage
+Förslår annan design på hover på knappar än grå (vore kul om det var annat än grå)
+
+Upptäckte någon oklarhet kring när man tabbar sig fram på sidan och fick inte det att fungera som jag vill. Vill att vi ser över tillgänglighetsaspekten kring detta så det faktiskt fungerar, så man inte ska behöva använda sig av"shift-tab". Något gör att sidan inte vill fokusera på spela-knappen.
+(Verkar som den hamnar på "Töm Local Storage"-knappen i debug-menyn)
 
 ## EFTER DAILYN
 
-Då 3 av 4 i gruppen är sjuka beslutar vi om att arbeta på egen hand fram till 13.30. Då tar vi ett möte för att stämma av läget.
-Innan vi avslutade mötet på morgenen stämde vi av vad alla ska göra och kollade genom Projektet på GitHub. Enades om att vi fortsatt strävar efter att färdigställa hela projektet till onsdagens slut, då inkluderat justeringar utifrån Jennis Feedback som kommer på tisdagen.
+Vi upptäckte att ändringen som Helena gjorde för att gömma timern utanför spelen blev felaktig. Åtgärdade detta så att timern syns varje gång man går in på respektiva spel (inte bara visas när man trycker på den unika knappen "Starta spel" enbart i Uranus)
 
-Vi har också enats i att fundera över hur vi ska genomföra presentationen på torsdag, trots att Märta är den enda som inte hållit i en demo än anser vi det rimligt att samtliga överväger hur vi kan delta som grupp i presentationen.
+Jenni har kört feedback med copilot så vi bestämmer oss för att kika på det så fort feedbacken publicerats.
+Fram till dess går vi genom det Helena har upptäckt att vi behöver justera gällande tillgängligheten med tab-knapparna.
