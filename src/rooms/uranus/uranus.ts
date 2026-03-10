@@ -24,7 +24,9 @@ import { handleWin } from "../../shared/handle_win"
 let timer: Timer
 let timerDisplay: TimerDisplay
 
-const container = document.getElementById("uranus-room") as HTMLElement
+const uranusRoomContainer = document.getElementById(
+	"uranus-room",
+) as HTMLElement
 
 export function initUranusRoom() {
 	timer = new Timer() // Samma individuella timer för alla rum
@@ -222,7 +224,7 @@ export function initUranusRoom() {
 	// ========================= //
 
 	function completedRoom() {
-		const nextRoomButton = container.querySelector(
+		const nextRoomButton = uranusRoomContainer.querySelector(
 			".uranus-next-planet",
 		) as HTMLButtonElement
 
@@ -230,7 +232,7 @@ export function initUranusRoom() {
 
 		nextRoomButton.addEventListener("click", markUranusRoomCompleted)
 
-		handleWin("uranus", container, timer, timerDisplay)
+		handleWin("uranus", uranusRoomContainer, timer, timerDisplay)
 		nextRoomButton.focus()
 	}
 
@@ -242,8 +244,10 @@ export function initUranusRoom() {
 // ========================= //
 
 function startNewGame() {
-	container?.querySelector(".uranus-start-layer")?.classList.add("hidden")
-	container
+	uranusRoomContainer
+		?.querySelector(".uranus-start-layer")
+		?.classList.add("hidden")
+	uranusRoomContainer
 		?.querySelectorAll(".invisible")
 		.forEach((el) => el.classList.remove("invisible"))
 
@@ -259,10 +263,12 @@ function startNewGame() {
 function initDom() {
 	timerDisplay = new TimerDisplay(
 		timer,
-		container.querySelector(".uranus-timer-display") as HTMLSpanElement,
+		uranusRoomContainer.querySelector(
+			".uranus-timer-display",
+		) as HTMLSpanElement,
 	)
 
-	const startButton = container.querySelector(
+	const startButton = uranusRoomContainer.querySelector(
 		".uranus-start-trigger",
 	) as HTMLButtonElement
 
@@ -270,7 +276,7 @@ function initDom() {
 
 	startButton.focus()
 
-	container
+	uranusRoomContainer
 		.querySelector(".uranus-next-planet")
 		?.addEventListener("click", markUranusRoomCompleted)
 }
@@ -279,7 +285,16 @@ function initDom() {
 //    WIN & NEXT ROOM   //
 // ==================== //
 
-function markUranusRoomCompleted() {
+function markUranusRoomCompleted(event: Event) {
+	// Hämtar knappen som triggat klicket med mus (NextRoomButton)
+	const nextRoomButtonToFocus = event.currentTarget as HTMLButtonElement
+
+	// Sätter fokus på knappen innan rummet göms
+	nextRoomButtonToFocus.focus()
+
+	// Skickar eventet som resten av spelet lyssnar på
 	dispatchEvent(new Event("URANUS_ROOM_COMPLETED"))
-	container?.classList.add("hidden")
+
+	// Gömmer hela Uranus-rummet
+	document.getElementById("uranus-room")?.classList.add("hidden")
 }
