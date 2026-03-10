@@ -83,9 +83,11 @@
 		pointer-events: none; /* gör kortet oklickbart efter match */
 	}
 
-	.card:focus {
+	.card:focus-visible,
+	.card:hover {
 		outline: 3px solid rgb(223, 173, 229); /* Visuell indikation för fokus */
 		box-shadow: 0 0 14px 6px rgba(180, 80, 255, 0.9);
+		cursor: pointer;
 	}
 }
 

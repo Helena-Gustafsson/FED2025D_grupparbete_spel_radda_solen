@@ -156,17 +156,6 @@
 	color: white;
 }
 
-.hint {
-	margin-top: 20px;
-	padding: 15px;
-	background: rgba(255, 193, 7, 0.2);
-	border: 2px solid #ffc107;
-	border-radius: 8px;
-	font-style: italic;
-	width: 100%;
-	max-width: 400px;
-}
-
 /* ===== BUTTONS ===== */
 .btn {
 	padding: 15px 40px;

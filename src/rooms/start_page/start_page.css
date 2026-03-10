@@ -1,7 +1,7 @@
-div.start-page-buttons {
+.start-page-buttons {
 	display: flex;
-	flex-direction: row;
-	gap: 25rem;
+	width: 100%;
+	justify-content: space-between;
 }
 
 .start-page-login-button {
