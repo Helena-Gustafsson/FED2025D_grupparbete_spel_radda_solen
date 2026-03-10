@@ -1,19 +1,10 @@
 import "./venus.css"
 import { Timer, TimerDisplay } from "../../shared/timer"
-
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-// import { calculateScore } from "../../shared/score"
-// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 import { handleWin } from "../../shared/handle_win"
 
-interface VenusState {
-	tileIndices: number[]
-	elapsedTime: number
-}
-
-const STORAGE_KEY = "venus-puzzle-state"
 const GRID_SIZE = 4
-const EMPTY_TILE = -1
+const EMPTY_TILE_VALUE = -1
 const TOTAL_TILES = GRID_SIZE * GRID_SIZE
 
 let tileIndices: number[] = []
@@ -28,21 +19,11 @@ export function initVenusRoom() {
 
 	timer = new Timer()
 
-	const saved = loadState()
+	tileIndices = [...Array(TOTAL_TILES - 1).keys(), EMPTY_TILE_VALUE]
 
-	if (saved) {
-		tileIndices = saved.tileIndices
-		timer.load(saved.elapsedTime)
-	} else {
-		// Startläge: 0, 1, 2... 14, -1
-		tileIndices = [...Array(TOTAL_TILES - 1).keys(), EMPTY_TILE]
-	}
-
-	emptyTileIndex = tileIndices.indexOf(EMPTY_TILE)
+	emptyTileIndex = tileIndices.indexOf(EMPTY_TILE_VALUE)
 
 	initDom()
-
-	if (saved) resumeGame()
 }
 
 function initDom() {
@@ -52,6 +33,7 @@ function initDom() {
 	const timerElement = container!.querySelector(
 		".venus-timer-display",
 	) as HTMLElement
+
 	timerDisplay = new TimerDisplay(timer, timerElement)
 
 	// Sätt CSS-variabler för gränssnittet
@@ -60,33 +42,42 @@ function initDom() {
 
 	tileElements = []
 
-	for (let value = 0; value < TOTAL_TILES; value++) {
-		const isEmpty = value === TOTAL_TILES - 1
-		const el = document.createElement("button")
-		el.className = isEmpty ? "venus-tile venus-tile-empty" : "venus-tile"
-		el.setAttribute("tabindex", "-1") // Hantera fokus manuellt
+	for (let tileIndex = 0; tileIndex < TOTAL_TILES; tileIndex++) {
+		const isEmpty = tileIndex === TOTAL_TILES - 1
+		const tileElement = document.createElement("button")
+
+		tileElement.className =
+			isEmpty ? "venus-tile venus-tile-empty" : "venus-tile"
+		tileElement.setAttribute("tabindex", "-1") // Hantera fokus manuellt
 
 		if (!isEmpty) {
-			const row = Math.floor(value / GRID_SIZE)
-			const col = value % GRID_SIZE
+			const row = Math.floor(tileIndex / GRID_SIZE)
+			const col = tileIndex % GRID_SIZE
 
 			// Låser bild-delen till brickan (0-100% baserat på originalposition)
-			el.style.setProperty("--tile-x", `${(col / (GRID_SIZE - 1)) * 100}%`)
-			el.style.setProperty("--tile-y", `${(row / (GRID_SIZE - 1)) * 100}%`)
+			tileElement.style.setProperty(
+				"--tile-x",
+				`${(col / (GRID_SIZE - 1)) * 100}%`,
+			)
+			tileElement.style.setProperty(
+				"--tile-y",
+				`${(row / (GRID_SIZE - 1)) * 100}%`,
+			)
 
-			el.addEventListener("click", () => handleTileClick(value))
+			tileElement.addEventListener("click", () => handleTileClick(tileIndex))
 		}
 
-		puzzleElement.appendChild(el)
-		tileElements[value] = el
+		puzzleElement.appendChild(tileElement)
+		tileElements[tileIndex] = tileElement
 	}
 
-	container!
+	container
 		.querySelector(".venus-start-trigger")
 		?.addEventListener("click", startNewGame)
-	container!
+	container
 		.querySelector(".venus-next-planet")
 		?.addEventListener("click", markVenusRoomCompleted)
+
 	puzzleElement.addEventListener("keydown", handleKeyDown)
 
 	renderAllPositions()
@@ -106,15 +97,6 @@ function startNewGame() {
 
 	globalTimer.start()
 	globalTimerDisplay.start()
-
-	saveState()
-}
-
-function resumeGame() {
-	container?.querySelector(".venus-start-layer")?.classList.add("hidden")
-	timer.start()
-	timerDisplay.start()
-	renderAllPositions()
 }
 
 function handleTileClick(tileValue: number) {
@@ -129,10 +111,12 @@ function handleTileClick(tileValue: number) {
 
 function handleKeyDown(ev: KeyboardEvent) {
 	if (timer.getTime() === 0) return
+
 	const row = Math.floor(emptyTileIndex / GRID_SIZE)
 	const col = emptyTileIndex % GRID_SIZE
 	let target = -1
 
+	// Bestämmer vilken bricka som ska flyttas baserat på piltangenterna och den tomma brickans position
 	if (ev.key === "ArrowUp" && row < GRID_SIZE - 1)
 		target = emptyTileIndex + GRID_SIZE
 	else if (ev.key === "ArrowDown" && row > 0)
@@ -142,6 +126,7 @@ function handleKeyDown(ev: KeyboardEvent) {
 	else if (ev.key === "ArrowRight" && col > 0) target = emptyTileIndex - 1
 
 	ev.preventDefault()
+
 	if (target !== -1) {
 		performMove(target)
 	}
@@ -149,15 +134,17 @@ function handleKeyDown(ev: KeyboardEvent) {
 
 function performMove(targetIdx: number) {
 	const prevEmptyIdx = emptyTileIndex
+
+	// Byt plats på den klickade brickan och den tomma platsen [A, B] = [B, A]
 	;[tileIndices[emptyTileIndex], tileIndices[targetIdx]] = [
 		tileIndices[targetIdx],
 		tileIndices[emptyTileIndex],
 	]
+	// Uppdatera indexet för den tomma brickan
 	emptyTileIndex = targetIdx
 
 	updateElementPosition(prevEmptyIdx)
 	updateElementPosition(emptyTileIndex)
-	saveState()
 
 	if (isSolved()) handleWin("venus", container, timer, timerDisplay)
 }
@@ -166,15 +153,23 @@ function renderAllPositions() {
 	tileIndices.forEach((_, i) => updateElementPosition(i))
 }
 
-function updateElementPosition(index: number) {
-	const val = tileIndices[index]
-	const el =
-		val === EMPTY_TILE ? tileElements[TOTAL_TILES - 1] : tileElements[val]
-	if (el) {
-		el.style.setProperty("--offset-x", `${(index % GRID_SIZE) * 100}%`)
-		el.style.setProperty(
+function updateElementPosition(tileIndex: number) {
+	// Hämta värdet på brickan som ska visas på den aktuella positionen
+	const tileValue = tileIndices[tileIndex]
+	// Om det är den tomma brickan, använd den sista elementet i tileElements (som är reserverat för den tomma brickan), annars använd det element som motsvarar tileValue
+	const tileElement =
+		tileValue === EMPTY_TILE_VALUE ?
+			tileElements[TOTAL_TILES - 1]
+		:	tileElements[tileValue]
+
+	if (tileElement) {
+		tileElement.style.setProperty(
+			"--offset-x",
+			`${(tileIndex % GRID_SIZE) * 100}%`,
+		)
+		tileElement.style.setProperty(
 			"--offset-y",
-			`${Math.floor(index / GRID_SIZE) * 100}%`,
+			`${Math.floor(tileIndex / GRID_SIZE) * 100}%`,
 		)
 	}
 }
@@ -186,24 +181,30 @@ function areAdjacent(a: number, b: number) {
 	const rowB = Math.floor(b / GRID_SIZE)
 	const colB = b % GRID_SIZE
 
+	// Två brickor är intill varandra om de är i samma rad och kolumnerna skiljer sig med 1, eller i samma kolumn och raderna skiljer sig med 1
 	return Math.abs(rowA - rowB) + Math.abs(colA - colB) === 1
 }
 
 function shufflePuzzle() {
-	let lastIdx = -1
+	let lastMoveIndex = -1
 
-	for (let i = 0; i < GRID_SIZE * 100; i++) {
+	for (let i = 0; i < GRID_SIZE * 200; i++) {
 		const moves = tileIndices
-			.map((_, idx) => idx)
-			.filter((idx) => areAdjacent(idx, emptyTileIndex) && idx !== lastIdx)
+			.map((_, tileIndex) => tileIndex)
+			.filter(
+				(tileIndex) =>
+					areAdjacent(tileIndex, emptyTileIndex) && tileIndex !== lastMoveIndex,
+			)
 
 		const move = moves[Math.floor(Math.random() * moves.length)]
 
-		lastIdx = emptyTileIndex
+		lastMoveIndex = emptyTileIndex
+		// Byt plats på den valda brickan och den tomma platsen [A, B] = [B, A]
 		;[tileIndices[emptyTileIndex], tileIndices[move]] = [
 			tileIndices[move],
 			tileIndices[emptyTileIndex],
 		]
+
 		emptyTileIndex = move
 	}
 
@@ -213,54 +214,9 @@ function shufflePuzzle() {
 function isSolved() {
 	return tileIndices.every(
 		(tileValue, tileIndex) =>
-			tileValue === (tileIndex === TOTAL_TILES - 1 ? EMPTY_TILE : tileIndex),
+			tileValue ===
+			(tileIndex === TOTAL_TILES - 1 ? EMPTY_TILE_VALUE : tileIndex),
 	)
-}
-
-// function handleWin() {
-// 	timer.stop()
-// 	timerDisplay.stop()
-
-// 	globalTimer.stop()
-// 	globalTimerDisplay.stop()
-
-// 	const finalTime = container?.querySelector(".venus-final-time")
-// 	const winLayer = container?.querySelector(".venus-win-layer")
-// 	const finalScore = container?.querySelector(".venus-final-score")
-
-// 	const score = calculateScore(timer.getTime())
-
-// 	if (finalTime) finalTime.textContent = (timer.getTime() / 1000).toFixed(1)
-
-// 	if (finalScore) finalScore.textContent = score.toString()
-
-// 	saveScore(score)
-
-// 	setElapsedTime(globalTimer.getTime())
-
-// 	setCurrentRoom("mercury")
-
-// 	winLayer?.classList.remove("hidden")
-
-// 	localStorage.removeItem(STORAGE_KEY)
-// }
-
-function saveState() {
-	localStorage.setItem(
-		STORAGE_KEY,
-		JSON.stringify({ tileIndices, elapsedTime: timer.getTime() }),
-	)
-}
-
-function loadState(): VenusState | null {
-	try {
-		const raw = localStorage.getItem(STORAGE_KEY)
-		if (!raw) return null
-		const state = JSON.parse(raw)
-		return isSolved() ? null : state
-	} catch {
-		return null
-	}
 }
 
 function markVenusRoomCompleted() {

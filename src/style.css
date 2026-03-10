@@ -42,10 +42,16 @@ html {
 h1,
 h2 {
 	font-family: Orbitron, sans-serif;
+  color: beige;
 	text-shadow:
 		0 0 6px rgba(255, 200, 100, 0.8),
 		0 0 12px rgba(255, 200, 100, 0.5),
 		0 0 20px rgba(255, 200, 100, 0.3);
+  background-color: rgba(0, 0, 0, 0.4);
+	padding: 0.5rem 1.2rem; 
+	border-radius: 10px; 
+	display: inline-block; 
+	backdrop-filter: blur(2px); 
 }
 
 h2 {
@@ -58,15 +64,7 @@ header {
 
 h1 {
 	text-transform: uppercase;
-	color: beige;
 	font-size: 6rem;
-
-	background-color: rgba(0, 0, 0, 0.4); /* svart, 40% transparent */
-	padding: 0.5rem 1.2rem; /* luft runt texten */
-	border-radius: 10px; /* rundade hörn */
-	display: inline-block; /* gör att bakgrunden omsluter texten */
-	backdrop-filter: blur(2px); /* lätt glas-effekt mot videon */
-	margin: 1rem;
 
 	a {
 		color: inherit;
@@ -127,12 +125,8 @@ main {
 
 /* INKL FONT SIZE FOR PLANET CONTAINER */
 .planet-container {
-	
-	font-size: 1.5rem;  
+	font-size: 1.5rem;
 	position: relative;
-	/* color: oklch(100% 0 0);
-	padding: 2rem;
-	overflow: hidden; */
 
 	padding-inline: 2rem;
 	text-align: center;
@@ -140,30 +134,16 @@ main {
 
 	display: flex;
 	flex-direction: column;
-	/* align-items: center; */
-
-	/* background-color: oklch(20% 0 0 / 0.5);
-	backdrop-filter: blur(0.25rem);
-	padding-block: 2rem;
-	margin-block: 2rem;
-	border-radius: 1rem; */
 }
 
 .planet-overlay {
 	position: absolute;
 	inset: 0;
-	/* background-color: oklch(0% 0 0 / 0.5);
-	backdrop-filter: blur(0.25rem); */
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	align-items: center;
 	z-index: 10;
-
-	/* &:nth-of-type(2) {
-		background-color: oklch(0% 0 0 / 0.5);
-		backdrop-filter: blur(0.25rem);
-	} */
 }
 
 /* ================= */
@@ -171,7 +151,7 @@ main {
 /* ================= */
 
 button {
-font-size: 2rem;
+	font-size: 2rem;
 	padding: 0.5rem 1.5rem;
 	background-color: oklch(0% 0 0 / 0.5);
 	border: 2px solid oklch(100% 0 0 / 0.8);
@@ -240,7 +220,6 @@ button.neptune-button {
 /*        DEBUG BAR           */
 /* ========================== */
 
-
 .debug-bar {
 	position: fixed;
 	top: 0;
@@ -258,137 +237,40 @@ button.neptune-button {
 	}
 }
 .debug-bar button {
-font-size: 1rem;
+	font-size: 1rem;
 }
 
-/* ======================================== */
-/*  UNUSED CSS CODE (SAVED JUST IN CASE)    */
-/* ======================================== */
-
-/* #login-overlay {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	transition:
-		opacity 0.5s ease,
-		visibility 0.5s ease;
-}
-
-#login-overlay.hidden {
-	opacity: 0;
+.invisible {
 	visibility: hidden;
-	pointer-events: none;
-}
-*/
-
-
-/*
-.login-card h2 {
-	font-family: "Orbitron", sans-serif;
-	font-weight: 900;
-	font-size: 1.6rem;
-	letter-spacing: 0.15em;
-	color: beige;
-	margin: 0 0 6px;
 }
 
-.login-subtitle {
-	color: rgba(150, 200, 255, 0.6);
-	font-size: 0.75rem;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	margin: 0 0 28px;
+.planet-container {
+	font-size: 1.5rem;
+	position: relative;
 }
 
-*/
-
- /*
-
-.login-card input:focus {
-	border-color: rgba(0, 200, 255, 0.6);
-	box-shadow: 0 0 0 3px rgba(0, 180, 255, 0.1);
+.planet-buttons {
+	display: flex;
+	justify-content: center;
+	margin-top: 1.5rem;
 }
 
-.login-card input.error {
-	border-color: rgba(255, 80, 80, 0.7);
-	animation: shake 0.3s ease;
+#about-us p {
+	font-size: 1.5rem;
+	line-height: 1.5;
 }
 
-@keyframes shake {
-	0%,
-	100% {
-		transform: translateX(0);
-	}
-	25% {
-		transform: translateX(-6px);
-	}
-	75% {
-		transform: translateX(6px);
-	}
-}
-*/
-
-/*
-.login-card button {
-	margin-top: 24px;
-	width: 100%;
-	padding: 13px;
-	background: linear-gradient(
-		135deg,
-		rgba(0, 120, 220, 0.7),
-		rgba(0, 70, 180, 0.8)
-	);
-	border: 1px solid rgba(0, 180, 255, 0.4);
-	border-radius: 4px;
-	color: beige;
-	font-family: "Orbitron", sans-serif;
-	font-weight: 700;
-	font-size: 0.78rem;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	cursor: pointer;
-	transition:
-		transform 0.15s,
-		box-shadow 0.2s;
-}
-
-.login-card button:hover {
-	transform: translateY(-2px);
-	box-shadow: 0 0 30px rgba(0, 160, 255, 0.3);
-} */
-
-
-
-
-
-
-/*.planet-btn {
+#about-us h3 {
 	font-size: 2rem;
-	padding: 0.5rem 1.5rem;
-	background-color: oklch(0% 0 0 / 0.5);
-	border: 2px solid oklch(100% 0 0 / 0.8);
-	border-radius: 0.75rem;
-	color: oklch(100% 0 0);
-	cursor: pointer;
-	transition:
-		background-color 0.3s,
-		border-color 0.3s,
-		color 0.3s;
 }
 
-.planet-btn:hover {
-	background-color: oklch(100% 0 0 / 0.8);
-	border-color: oklch(100% 0 0 / 1);
-	color: oklch(10% 0 0 / 0.9);
+#about-us .about-us-list {
+	font-size: 1.3rem;
+	line-height: 1.6;
+	list-style-position: inside;
+	padding: 0;
 }
 
-.planet-btn:focus-visible {
-	outline: 2px solid oklch(100% 0 0 / 0.9);
-	outline-offset: 4px;
-}
-
-.planet-btn:active {
-	background-color: oklch(100% 0 0 / 1);
-	border-color: oklch(100% 0 0 / 1);
-	color: oklch(100% 0 0 / 1);
+#about-us .about-us-list a {
+	font-size: 1.2rem;
 }

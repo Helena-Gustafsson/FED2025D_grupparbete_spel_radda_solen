@@ -6,7 +6,7 @@ En galaktisk storm har dragit in spelaren i omloppsbanan runt saturnus. För att
 
 ## Utmaning
 
-Spelet är en enklare variant av Space invaders. Spelaren styr en raket som kan röra sig i sidled och skjuta uppåt. Målet är att skjuta ner fem fallande stenar. Om en sten når kärnan eller nuddar raketen är det game over. Oavsett om spelaren klarar sig eller förlorar kan man välja att spela om eller gå vidare till nästa rum. Men artefakten blir olika beroende på om man vinner eller förlorar.
+Spelet är en enklare variant av Space invaders. Spelaren styr en raket som kan röra sig i sidled och skjuta uppåt. Målet är att skjuta ner fallande stenar. Om en sten når kärnan eller nuddar raketen är det game over. Oavsett om spelaren klarar sig eller förlorar kan man välja att spela om eller gå vidare till nästa rum. Men artefakten blir olika beroende på om man vinner eller förlorar.
 
 ## Flöde från Uranusrummet
 

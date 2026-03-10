@@ -309,7 +309,7 @@ function resetPlayer() {
 // ================= Event Handlers =================
 
 function handleKeydown(ev: KeyboardEvent) {
-	if (ev.key === "ArrowUp" || ev.key === " ") {
+	if (ev.key === "Space" || ev.key === " ") {
 		ev.preventDefault()
 		if (coyoteCounter > 0 && !isDying) {
 			playerVelocityY = JUMP_STRENGTH

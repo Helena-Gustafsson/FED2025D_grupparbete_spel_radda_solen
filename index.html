@@ -50,31 +50,36 @@
 					</div>
 					<div class="start-page-description">
 						<p>
-							Solen håller på att sprängas! The Galactic Council har utsett dig
-							till att rädda den genom att klara av utmanande pussel på varje
-							planet i solsystemet. Varje planet har en unik utmaning som testar
-							din logik, snabbhet och problemlösningsförmåga. Klarar du av alla
-							planeter och räddar solen i tid? Ditt äventyr börjar nu!
+							Det galaktiska rådet har upptäckt ett hot mot Solen. Om inget görs
+							i tid kan hela solsystemet vara i fara. Du har fått i uppdrag att
+							ta reda på vad som händer och rädda Solen. Res mellan planeterna
+							och klara utmaningarna som väntar på varje plats.
 						</p>
+						<p>Hoppa in i rymdraketen och påbörja ditt äventyr i Galaxen!</p>
 					</div>
-					<button class="planet-btn start-page-login-button">Logga in</button>
+					<button class="planet-btn start-page-login-button">
+						Starta resan
+					</button>
 				</div>
 			</section>
 
 			<section id="login">
 				<div id="login-overlay" class="planet-container">
 					<div class="login-card">
-						<!-- <h2>Rädda Solen</h2> -->
 						<form id="login-form" novalidate>
-							<label for="player-name">Ange ditt namn för att börja</label>
+							<label for="player-name"
+								>Rymdraketen behöver ditt namn för att kunna starta</label
+							>
 							<input
 								type="text"
 								id="player-name"
-								placeholder="Skriv ditt namn..."
+								placeholder="Skriv ditt namn här..."
 								autocomplete="off"
 								maxlength="30" />
 							<p class="error-msg" id="name-error"></p>
-							<button type="submit" class="planet-btn">Börja äventyret</button>
+							<button type="submit" class="planet-btn">
+								Starta rymdraketen
+							</button>
 						</form>
 					</div>
 				</div>
@@ -98,7 +103,58 @@
 			<!-- ============================= -->
 			<!--         OM OSS DELEN          -->
 			<!-- ============================= -->
-			<section id="about-us"></section>
+			<section id="about-us">
+				<div class="planet-container">
+					<h2>Om oss</h2>
+					<p class="about-us-description">
+						Vi är fyra studerande på Frontendutbildningen vid Medieinstitutet:
+						Lottie, Helena, Gustav och Märta. Projektet Rädda Solen har
+						utvecklats som en del av våra kurser i JavaScript och Agila metoder,
+						där målet har varit att tillsammans skapa en interaktiv
+						webbapplikation och omsätta våra teoretiska kunskaper i ett
+						praktiskt projekt.
+					</p>
+
+					<p>
+						Spelet är uppbyggt av flera planetbaserade rum där varje del
+						innehåller olika typer av utmaningar och spelmoment. Genom projektet
+						har vi fått arbeta med JavaScript-logik, DOM-hantering och
+						frontendstruktur samtidigt som vi samarbetat i ett team enligt agila
+						arbetssätt, planerat funktionalitet i mindre delar och arbetat
+						tillsammans i kod via GitHub.
+					</p>
+					<h3>Utvecklingsteam</h3>
+
+					<ul class="about-us-list">
+						<li>
+							Lottie –
+							<a href="https://github.com/lotjons" target="_blank"> GitHub</a>
+						</li>
+
+						<li>
+							Helena –
+							<a href="https://github.com/Helena-Gustafsson" target="_blank">
+								GitHub
+							</a>
+						</li>
+
+						<li>
+							Gustav –
+							<a href="https://github.com/gulumige" target="_blank"> GitHub </a>
+						</li>
+
+						<li>
+							Märta –
+							<a href="https://github.com/martatornqvist" target="_blank">
+								GitHub
+							</a>
+						</li>
+					</ul>
+					<div class="planet-buttons">
+						<button class="planet-btn about-us-back-button">Tillbaka</button>
+					</div>
+				</div>
+			</section>
 
 			<!-- ==================================== -->
 			<!--    STARTSIDA FÖR SPELET – NEPTUNUS   -->
@@ -106,8 +162,10 @@
 
 			<section id="neptune-room">
 				<div class="planet-container">
-					<p class="neptune-description">Välkommen till Neptunus!</p>
-					<button class="planet-btn neptune-button">FORTSÄTT</button>
+					<p class="neptune-description">Välkommen!</p>
+					<button class="planet-btn neptune-button">
+						Res till nästa planet
+					</button>
 				</div>
 			</section>
 
@@ -120,6 +178,12 @@
 					<div class="planet-overlay uranus-start-layer">
 						<h2>Uranus</h2>
 						<p>
+							För att fortsätta resan måste du visa att du känner till
+							planeterna. På Uranus finns kort med planeter gömda bakom sig. Din
+							uppgift är att matcha rätt planeter med varandra. Hitta alla par
+							för att fortsätta ditt äventyr!
+						</p>
+						<p>Spelinfo: ?</p>
 							Detta är ett klassiskt memoryspel där du vänder upp två kort i
 							taget för att hitta alla matchande par. Om korten inte matchas
 							vänds det tillbaka. Spelet är klart när alla kort är matchade och
@@ -150,15 +214,6 @@
 						<div id="game-board" class="uranus-board"></div>
 					</div>
 				</div>
-
-				<!-- <div class="uranus-controls">
-					<span id="uranusTimer">0:00</span>
-					<button id="uranusStartButton">Starta spel</button>
-				</div>
-				<div id="game-board"></div>
-				<div>
-					<button id="nextRoomButton" class="hidden">Gå vidare</button>
-				</div> -->
 			</section>
 
 			<!-- ========================= -->
@@ -169,15 +224,14 @@
 					<div class="planet-overlay saturn-start-layer">
 						<h2>Saturnus</h2>
 						<p>
-							En galaktisk storm har dragit in din rymdraket i omloppsbanan runt
-							Saturnus. För att kunna fortsätta resan genom solsystemet måste du
-							först skjuta ner alla stenar som omger raketen och Saturnus. Men
-							skynda dig, du måste hinna innan stenarna träffar raketen eller
-							sugs in i Saturnus kärna!
+							En galaktisk storm har dragit in rymdraketen i omloppsbanan runt
+							Saturnus. För att kunna fortsätta måste du skjuta ner alla stenar
+							som omger raketen. Men skynda, du måste hinna innan stenarna
+							träffar dig!
 						</p>
 						<p>
-							Spelinfo: använd piltangenterna för att flytta rymdskeppet åt
-							sidorna och skjut med space-knappen.
+							Spelinfo: Använd piltangenterna för att flytta rymdskeppet åt
+							sidorna och skjut med space.
 						</p>
 						<button
 							id="saturnStartButton"
@@ -199,10 +253,6 @@
 
 					<div class="saturn-viewport invisible">
 						<canvas id="saturn-board" class="saturn-board"></canvas>
-						<!-- <p>
-							Flytta rymdraket åt sidan med piltangenterna, skjut med
-							space-knappen
-						</p> -->
 					</div>
 				</div>
 			</section>
@@ -214,8 +264,16 @@
 				<div class="planet-container">
 					<div class="planet-overlay jupiter-start-layer">
 						<h2>Jupiter</h2>
-						<p>Hoppa mellan plattformarna för att nå andra sidan!</p>
-						<p>Tryck ↑ för att hoppa! Pilar för höger vänster.</p>
+						<p>
+							Stormarna fortsätter runt Jupiter och därför måste du lämna
+							rymdraketen en stund. Ta dig fram genom att hoppa mellan
+							plattformarna, men undvik att ramla ner i den frätande syran. När
+							du har nått andra sidan kan du resa vidare!
+						</p>
+						<p>
+							Spelinfo: Använd piltangenterna för att flytta astronauten och
+							hoppa med space.
+						</p>
 						<button
 							id="jupiterStartButton"
 							class="planet-btn jupiter-start-trigger">
@@ -244,12 +302,13 @@
 						</div>
 
 						<div id="jupiter-game-over" class="jupiter-game-over hidden">
-							<h2>💥 Du ramlade i syran! 💥</h2>
+							<h2>Du ramlade i syran!</h2>
 							<p>Försök igen</p>
 						</div>
 					</div>
 				</div>
 			</section>
+
 			<!-- ========================= -->
 			<!--      RUM 4 – MARS         -->
 			<!-- ========================= -->
@@ -257,7 +316,13 @@
 				<div class="planet-container">
 					<div class="planet-overlay mars-start-layer">
 						<h2 id="mars-title">Mars</h2>
-						<p id="mars-description"></p>
+						<p id="mars-description">
+							Du har nu landat på Mars och ser till din förvåning ett märkligt
+							djur som samlat på sig mat som forskare lämnat kvar, precis vad du
+							behöver! Styr det orm-liknande-djuret och samla 20 Marsbars för
+							att fylla på energin och kunna fortsätta uppdraget.
+							<br /><br />Spelinfo: Använd piltanganterna för att flytta ormen.
+						</p>
 						<button class="planet-btn mars-start-trigger">Starta</button>
 					</div>
 
@@ -288,6 +353,7 @@
 					</div>
 				</div>
 			</section>
+
 			<!-- ========================= -->
 			<!--      RUM 5 – JORDEN   -->
 			<!-- ========================= -->
@@ -295,7 +361,12 @@
 				<div class="planet-container">
 					<div class="planet-overlay earth-start-layer">
 						<h2>Jorden</h2>
-						<p>Släck alla rutor</p>
+						<p>
+							När du passerar Jorden ser du att energisystemet har blivit
+							överbelastat då alldeles för många lampor är tända. För att få
+							allt i balans igen måste du släcka alla rutor. Först då kan du
+							resa vidare.
+						</p>
 						<button class="planet-btn earth-start-trigger">Starta</button>
 					</div>
 
@@ -323,7 +394,11 @@
 				<div class="planet-container">
 					<div class="planet-overlay venus-start-layer">
 						<h2>Venus</h2>
-						<p>Ordna brickorna i rätt ordning</p>
+						<p>
+							Venus täta atmosfär har stört raketens navigation och kartbilden
+							har delats upp i flera delar. Sätt ihop pusslet för att hitta rätt
+							kurs vidare mot den sista planeten.
+						</p>
 						<button class="planet-btn venus-start-trigger">Starta</button>
 					</div>
 
@@ -351,7 +426,12 @@
 				<div class="planet-container">
 					<div class="planet-overlay mercury-start-layer">
 						<h2 id="mercury-title">Merkurius</h2>
-						<p id="mercury-description">PARAGRAF</p>
+						<p id="mercury-description">
+							Bra jobbat! Du har nu nått Merkurius, den sista planeten innan
+							Solen. Men uppdraget är ännu inte över. Här gömmer sig hotet bakom
+							ett mystisk kodlås. Lista ut rätt kod för att stoppa faran och
+							rädda solen från att sprängas.
+						</p>
 						<button class="planet-btn mercury-start-trigger">Starta</button>
 					</div>
 
@@ -363,11 +443,13 @@
 						<div id="mercury-game" class="mercury-game-container">
 							<!-- Play Board (Pusslet) -->
 							<div class="play-board">
-								<h2>Knäck krypteringskoden</h2>
+								<h2>MERKURIUS</h2>
 								<p class="puzzle-instruction">
-									Varje bokstav har ett nummer.<br />
-									A=1, B=2, C=3, och så vidare...<br /><br />
-									Vad blir <strong>MERKURIUS</strong>?
+									Varje bokstav i ordet <strong>Merkurius</strong> representerar
+									ett nummer. A=1, B=2, C=3, osv.
+								</p>
+								<p class="puzzle-instruction">
+									Vad blir det om du adderar alla siffror?
 								</p>
 
 								<div class="code-input">
@@ -397,10 +479,11 @@
 			<section id="sun-room" class="sun-room hidden">
 				<video class="sun-video" autoplay muted loop></video>
 				<div class="sun-content">
-					<h2 class="sun-title"></h2>
 					<p class="sun-description"></p>
-					<button class="sun-share hidden">Dela ditt resultat</button>
-					<button class="sun-restart">Spela om hela spelet</button>
+					<button class="sun-button sun-share hidden">
+						Dela ditt resultat
+					</button>
+					<button class="sun-button sun-restart">Spela om hela spelet</button>
 				</div>
 			</section>
 		</main>
