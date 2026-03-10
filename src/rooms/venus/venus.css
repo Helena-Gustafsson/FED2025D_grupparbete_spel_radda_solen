@@ -1,6 +1,6 @@
 .venus-viewport {
 	position: relative;
-	width: 665px;
+	width: 630px;
 	aspect-ratio: 1 / 1;
 	background: oklch(0% 0 0);
 	border-radius: 0.75rem;

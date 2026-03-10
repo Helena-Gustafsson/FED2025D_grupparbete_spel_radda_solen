@@ -13,7 +13,7 @@
 
 /* ===== MARS ROOM ===== */
 #mars-room {
-	max-height: 64rem;
+	max-height: 62rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -47,7 +47,7 @@
 .mars-game-container {
 	/* width: 65vmin; */
 	/* height: 70vmin; */
-	width: 665px;
+	width: 630px;
 	height: auto;
 	aspect-ratio: 1 / 1;
 	display: flex;
