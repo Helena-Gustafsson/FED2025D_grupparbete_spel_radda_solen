@@ -212,6 +212,7 @@ function startNewGame() {
 
 	globalTimer.start()
 	globalTimerDisplay.start()
+	document.querySelector(".global-timer")?.classList.remove("invisible")
 }
 
 function initDom() {

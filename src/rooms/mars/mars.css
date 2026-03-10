@@ -13,7 +13,7 @@
 
 /* ===== MARS ROOM ===== */
 #mars-room {
-	max-height: 64rem;
+	max-height: 62rem;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -47,7 +47,7 @@
 .mars-game-container {
 	/* width: 65vmin; */
 	/* height: 70vmin; */
-	width: 665px;
+	width: 630px;
 	height: auto;
 	aspect-ratio: 1 / 1;
 	display: flex;
@@ -104,7 +104,7 @@
 .mars-play-board .head {
 	background: var(--mars-green);
 	border-radius: 4px 4px 2px 2px;
-	outline: 1px solid #085f08(0, 0, 0, 0.5);
+	outline: 1px solid #085f08;
 	outline-offset: -1px;
 	z-index: 5;
 	filter: drop-shadow(0 0 2px var(--mars-green));

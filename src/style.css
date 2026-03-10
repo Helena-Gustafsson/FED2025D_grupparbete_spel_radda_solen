@@ -3,7 +3,7 @@
 /* =========================== */
 
 body {
-	color: white;
+	color: blanchedalmond;
 	margin: 0;
 	padding: 0;
 	overflow-x: hidden;
@@ -18,7 +18,7 @@ body {
 	height: 100vh;
 	object-fit: cover;
 	z-index: -10;
-	pointer-events: none;
+	filter: brightness(0.8);
 }
 
 /* ================================ */
@@ -33,6 +33,22 @@ body {
 	visibility: hidden;
 }
 
+.bold {
+	font-weight: 700;
+}
+
+.cursive {
+	font-style: italic;
+}
+
+.small {
+	font-size: smaller;
+}
+
+p {
+	text-wrap: pretty;
+}
+
 /* ========================== */
 /*  TEXTFONT OCH RUBRIKER     */
 /* ========================== */
@@ -43,28 +59,17 @@ html {
 h1,
 h2 {
 	font-family: Orbitron, sans-serif;
-}
-
-h2 {
-	font-size: 2.5rem;
-	text-transform: uppercase;
-	color: beige;
-
-	background-color: rgba(0, 0, 0, 0.4); /* svart, 40% transparent */
-	padding: 0.5rem 1.2rem; /* luft runt texten */
-	border-radius: 10px; /* rundade hörn */
-	display: inline-block; /* gör att bakgrunden omsluter texten */
-	backdrop-filter: blur(2px); /* lätt glas-effekt mot videon */
-
 	text-shadow:
 		0 0 6px rgba(255, 200, 100, 0.8),
 		0 0 12px rgba(255, 200, 100, 0.5),
 		0 0 20px rgba(255, 200, 100, 0.3);
+	padding: 0.5rem 1.2rem;
+	border-radius: 10px;
+	display: inline-block;
+}
 
-	a {
-		color: inherit;
-		text-decoration: none;
-	}
+h2 {
+	font-size: 3rem;
 }
 
 header {
@@ -73,19 +78,11 @@ header {
 
 h1 {
 	text-transform: uppercase;
-	color: beige;
 	font-size: 6rem;
+	margin: 1rem;
 
-	background-color: rgba(0, 0, 0, 0.4); /* svart, 40% transparent */
-	padding: 0.5rem 1.2rem; /* luft runt texten */
-	border-radius: 10px; /* rundade hörn */
-	display: inline-block; /* gör att bakgrunden omsluter texten */
-	backdrop-filter: blur(2px); /* lätt glas-effekt mot videon */
-
-	text-shadow:
-		0 0 6px rgba(255, 200, 100, 0.8),
-		0 0 12px rgba(255, 200, 100, 0.5),
-		0 0 20px rgba(255, 200, 100, 0.3);
+	background-color: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(6px);
 
 	a {
 		color: inherit;
@@ -136,12 +133,13 @@ h1 {
 /* ================================ */
 
 main {
-	background-color: rgba(0, 0, 0, 0.85);
-	max-width: 64rem;
-	max-height: 64rem;
+	background-color: rgba(0, 0, 0, 0.5);
+	max-width: 62rem;
+	max-height: 62rem;
 	margin-inline: auto;
 	border-radius: 20px;
 	padding-block: 2rem;
+	backdrop-filter: blur(6px);
 }
 
 /* INKL FONT SIZE FOR PLANET CONTAINER */
@@ -149,12 +147,20 @@ main {
 	font-size: 1.5rem;
 	position: relative;
 
-	padding-inline: 2rem;
+	width: 800px;
+	line-height: 1.5;
+
+	margin-inline: auto;
 	text-align: center;
 	align-items: center;
 
 	display: flex;
 	flex-direction: column;
+	gap: 2rem;
+
+	> * {
+		margin-block: 0;
+	}
 }
 
 .planet-overlay {
@@ -165,6 +171,11 @@ main {
 	justify-content: center;
 	align-items: center;
 	z-index: 10;
+	gap: 2rem;
+
+	> * {
+		margin-block: 0;
+	}
 }
 
 /* ================= */
@@ -175,9 +186,9 @@ button {
 	font-size: 2rem;
 	padding: 0.5rem 1.5rem;
 	background-color: oklch(0% 0 0 / 0.5);
-	border: 2px solid oklch(100% 0 0 / 0.8);
+	border: 2px solid blanchedalmond;
 	border-radius: 0.75rem;
-	color: oklch(100% 0 0);
+	color: blanchedalmond;
 	cursor: pointer;
 	transition:
 		background-color 0.3s,
@@ -185,21 +196,36 @@ button {
 		color 0.3s;
 }
 
+/* Hover: glow */
 button:hover {
-	background-color: oklch(100% 0 0 / 0.8);
-	border-color: oklch(100% 0 0 / 1);
-	color: oklch(10% 0 0 / 0.9);
+	background-color: rgba(255, 220, 150, 0.15);
+	border-color: rgba(255, 220, 150, 1);
+	color: white;
+	box-shadow:
+		0 0 10px rgba(255, 220, 150, 0.6),
+		0 0 20px rgba(255, 220, 150, 0.4);
 }
 
+/* Focus: highlight */
 button:focus-visible {
-	outline: 2px solid oklch(100% 0 0 / 0.9);
-	outline-offset: 4px;
+	background-color: rgba(255, 220, 150, 0.2);
+	color: white;
+	border-color: rgba(255, 220, 150, 1);
+	outline: none;
+	box-shadow:
+		0 0 12px rgba(255, 220, 150, 0.9),
+		0 0 24px rgba(255, 220, 150, 0.7),
+		0 0 40px rgba(255, 220, 150, 0.4);
 }
 
+/* Active: kort energipuls */
 button:active {
-	background-color: oklch(100% 0 0 / 1);
-	border-color: oklch(100% 0 0 / 1);
-	color: oklch(100% 0 0 / 1);
+	background-color: rgba(255, 220, 150, 0.3);
+	border-color: rgba(255, 220, 150, 1);
+	color: black;
+	box-shadow:
+		0 0 6px rgba(255, 220, 150, 0.8),
+		inset 0 0 10px rgba(255, 220, 150, 0.6);
 }
 
 button.neptune-button {
@@ -213,13 +239,17 @@ button.neptune-button {
 .timer-display {
 	font-family: monospace;
 	font-variant-numeric: tabular-nums;
-	font-size: 2rem;
+	font-size: 1.5rem;
 	margin-inline: auto;
 	margin-bottom: 1rem;
 	width: fit-content;
-	background-color: oklch(0% 0 0 / 0.5);
 	padding-inline: 1rem;
 	border-radius: 0.5rem;
+}
+
+.global-timer {
+	background-color: oklch(0% 0 0 / 0.5);
+	backdrop-filter: blur(6px);
 }
 
 /* ========================== */
@@ -246,20 +276,15 @@ button.neptune-button {
 	font-size: 1rem;
 }
 
-.invisible {
-	visibility: hidden;
-}
+/* ========================== */
+/*        ABOUT US PAGE       */
+/* ========================== */
 
-.planet-container {
-	font-size: 1.5rem;
-	position: relative;
-}
-
-.planet-buttons {
+/* .planet-buttons {
 	display: flex;
 	justify-content: center;
 	margin-top: 1.5rem;
-}
+} */
 
 #about-us p {
 	font-size: 1.5rem;

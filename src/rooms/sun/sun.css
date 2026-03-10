@@ -24,14 +24,14 @@
 	.sun-content {
 		background: rgba(0, 0, 0, 0.782);
 		padding: 40px 60px;
-		border-radius: 99px;
+		border-radius: 20px;
 		text-align: center;
 		max-width: 800px;
 		width: 90%;
 		backdrop-filter: blur(6px);
 	}
 
-	.sun-button {
+	/* .sun-button {
 		font-size: 1.5rem;
 		padding: 0.5rem 1.5rem;
 		background-color: oklch(0% 0 0 / 0.5);
@@ -60,5 +60,5 @@
 		background-color: oklch(100% 0 0 / 1);
 		border-color: oklch(100% 0 0 / 1);
 		color: oklch(100% 0 0 / 1);
-	}
+	} */
 }
