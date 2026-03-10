@@ -33,22 +33,6 @@ body {
 	visibility: hidden;
 }
 
-.bold {
-	font-weight: 700;
-}
-
-.cursive {
-	font-style: italic;
-}
-
-.small {
-	font-size: smaller;
-}
-
-p {
-	text-wrap: pretty;
-}
-
 /* ========================== */
 /*  TEXTFONT OCH RUBRIKER     */
 /* ========================== */
@@ -90,9 +74,26 @@ h1 {
 	}
 }
 
+.bold {
+	font-weight: 700;
+}
+
+.cursive {
+	font-style: italic;
+}
+
+.small {
+	font-size: smaller;
+}
+
+p {
+	text-wrap: pretty;
+}
+
 /* ========================== */
 /*       LOGG IN SIDA         */
 /* ========================== */
+
 .login-card {
 	display: flex;
 	flex-direction: column;
@@ -138,7 +139,8 @@ main {
 	max-height: 62rem;
 	margin-inline: auto;
 	border-radius: 20px;
-	padding-block: 2rem;
+	padding-top: 1rem;
+	padding-bottom: 2rem;
 	backdrop-filter: blur(6px);
 }
 
@@ -156,7 +158,7 @@ main {
 
 	display: flex;
 	flex-direction: column;
-	gap: 2rem;
+	gap: 1rem;
 
 	> * {
 		margin-block: 0;
@@ -232,6 +234,10 @@ button.neptune-button {
 	width: fit-content;
 }
 
+.start-page-buttons {
+	margin-top: 1rem;
+}
+
 /* ==================== */
 /*        TIMERS        */
 /* ==================== */
@@ -241,7 +247,6 @@ button.neptune-button {
 	font-variant-numeric: tabular-nums;
 	font-size: 1.5rem;
 	margin-inline: auto;
-	margin-bottom: 1rem;
 	width: fit-content;
 	padding-inline: 1rem;
 	border-radius: 0.5rem;
@@ -250,6 +255,7 @@ button.neptune-button {
 .global-timer {
 	background-color: oklch(0% 0 0 / 0.5);
 	backdrop-filter: blur(6px);
+	margin-bottom: 1rem;
 }
 
 /* ========================== */
