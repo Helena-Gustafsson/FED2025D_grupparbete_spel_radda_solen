@@ -1,4 +1,4 @@
-# Daily Standup: mondag 2026-03-09
+# Daily Standup: Måndag 2026-03-09
 
 Scrum master: Lottie
 

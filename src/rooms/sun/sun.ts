@@ -30,13 +30,13 @@ export function initSunRoom(winner: boolean) {
 			})
 	})
 
-	//knappen som laddar om hela spelet
+	// Knappen som laddar om hela spelet
 	container
 		.querySelector(".sun-restart")
 		?.addEventListener("click", restartGame)
 }
 
-// slutskärmen som visas bereoende på om spelaren lyckas eller misslyckas
+// Slutskärmen som visas bereoende på om spelaren lyckas eller misslyckas
 function showEnding(success: boolean) {
 	container?.classList.remove("hidden")
 

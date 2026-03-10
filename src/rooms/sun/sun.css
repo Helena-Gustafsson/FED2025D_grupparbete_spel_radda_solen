@@ -30,35 +30,4 @@
 		width: 90%;
 		backdrop-filter: blur(6px);
 	}
-
-	/* .sun-button {
-		font-size: 1.5rem;
-		padding: 0.5rem 1.5rem;
-		background-color: oklch(0% 0 0 / 0.5);
-		border: 2px solid blanchedalmond;
-		border-radius: 0.75rem;
-		color: blanchedalmond;
-		cursor: pointer;
-		transition:
-			background-color 0.3s,
-			border-color 0.3s,
-			color 0.3s;
-	}
-
-	.sun-button:hover {
-		background-color: blanchedalmond;
-		border-color: blanchedalmond;
-		color: oklch(10% 0 0 / 0.9);
-	}
-
-	.sun-button:focus-visible {
-		outline: 2px solid oklch(100% 0 0 / 0.9);
-		outline-offset: 4px;
-	}
-
-	.sun-button:active {
-		background-color: oklch(100% 0 0 / 1);
-		border-color: oklch(100% 0 0 / 1);
-		color: oklch(100% 0 0 / 1);
-	} */
 }

@@ -5,10 +5,7 @@ import {
 	container as highScoreContainer,
 	initHighScoreRoom,
 } from "../highscore/highscore"
-import {
-	container as aboutUsContainer,
-	initAboutUsPage,
-} from "../../about_us"
+import { container as aboutUsContainer, initAboutUsPage } from "../../about_us"
 
 // ==== START PAGE ELEMENTS ====
 
@@ -45,7 +42,6 @@ function markStartPageCompleted() {
 
 const loginContainer = document.getElementById("login")
 
-// const overlay = document.getElementById("login-overlay") as HTMLElement
 const form = document.getElementById("login-form") as HTMLFormElement
 const nameInput = document.getElementById("player-name") as HTMLInputElement
 const nameError = document.getElementById("name-error") as HTMLElement
