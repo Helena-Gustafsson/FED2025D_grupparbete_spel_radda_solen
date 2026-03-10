@@ -40,7 +40,7 @@
 
 		<main>
 			<!-- ============================= -->
-			<!--          START + LOGIN        -->
+			<!--          START                -->
 			<!-- ============================= -->
 			<section id="start-page">
 				<div class="start-page-content planet-container">
@@ -48,22 +48,27 @@
 						<button class="planet-btn start-page-high-score">High-score</button>
 						<button class="planet-btn start-page-about-us">Om oss</button>
 					</div>
-					<div class="start-page-description">
-						<p>
-							Det galaktiska rådet har upptäckt ett hot mot Solen. Om inget görs
-							i tid kan hela solsystemet vara i fara. Du har fått i uppdrag att
-							ta reda på vad som händer och rädda Solen. Res mellan planeterna
-							och klara utmaningarna som väntar på varje plats.
-						</p>
-						<p>Hoppa in i rymdraketen och påbörja ditt äventyr i Galaxen!</p>
-					</div>
+					<h2>Vi behöver din hjälp!</h2>
+					<p class="bold">
+						Det galaktiska rådet har upptäckt ett hot mot Solen. Om inget görs i
+						tid kan hela solsystemet vara i fara. Du har fått i uppdrag att ta
+						reda på vad som händer och rädda Solen. Res mellan planeterna och
+						klara utmaningarna som väntar på varje plats.
+					</p>
+					<p class="bold cursive">
+						Hoppa in i rymdraketen och påbörja ditt äventyr i Galaxen!
+					</p>
 					<button class="planet-btn start-page-login-button">
 						Starta resan
 					</button>
 				</div>
 			</section>
 
-			<section id="login">
+			<!-- ============================= -->
+			<!--          LOGIN                -->
+			<!-- ============================= -->
+
+			<div id="login">
 				<div id="login-overlay" class="planet-container">
 					<div class="login-card">
 						<form id="login-form" novalidate>
@@ -83,7 +88,7 @@
 						</form>
 					</div>
 				</div>
-			</section>
+			</div>
 
 			<!-- ============================= -->
 			<!--       HIGHSCORE DELEN        -->
@@ -162,7 +167,15 @@
 
 			<section id="neptune-room">
 				<div class="planet-container">
-					<p class="neptune-description">Välkommen!</p>
+					<h2 class="neptune-title">Välkommen! {namn}</h2>
+					<p class="bold">
+						Efter en lång resa genom rymden har du äntligen nått Neptunus. Här
+						börjar ditt äventyr genom solsystemet på riktigt. På varje planet
+						väntar en ny utmaning som tar dig närmare hotet mot Solen. Till sist
+						når du Merkurius, där vi hoppas att du kan stoppa faran. Klicka på
+						knappen för att hoppa tillbaka in i rymdraketen och fortsätta din
+						resa mot nästa planet.
+					</p>
 					<button class="planet-btn neptune-button">
 						Res till nästa planet
 					</button>
@@ -494,7 +507,8 @@
 			<section id="sun-room" class="sun-room hidden">
 				<video class="sun-video" autoplay muted loop></video>
 				<div class="sun-content">
-					<p class="sun-description"></p>
+					<h2 class="sun-title"></h2>
+					<div class="sun-description"></div>
 					<button class="sun-button sun-share hidden">
 						Dela ditt resultat
 					</button>

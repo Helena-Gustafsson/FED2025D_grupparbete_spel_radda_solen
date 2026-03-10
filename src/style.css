@@ -40,6 +40,10 @@ body {
 	font-style: italic;
 }
 
+.small {
+	font-size: smaller;
+}
+
 p {
 	text-wrap: pretty;
 }
@@ -150,6 +154,11 @@ main {
 
 	display: flex;
 	flex-direction: column;
+	gap: 2rem;
+
+	> * {
+		margin-block: 0;
+	}
 }
 
 .planet-overlay {

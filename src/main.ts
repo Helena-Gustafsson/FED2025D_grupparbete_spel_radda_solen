@@ -29,8 +29,8 @@ const mercuryContainer = document.getElementById("mercury-room")
 const sunContainer = document.getElementById("sun-room")
 
 function initAll() {
-	document.querySelectorAll("main section").forEach((section) => {
-		;(section as HTMLElement).classList.add("hidden")
+	document.querySelectorAll("main > *").forEach((element) => {
+		;(element as HTMLElement).classList.add("hidden")
 	})
 
 	const elapsedTime = getElapsedTime()
