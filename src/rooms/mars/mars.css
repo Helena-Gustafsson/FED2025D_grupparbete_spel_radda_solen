@@ -104,7 +104,7 @@
 .mars-play-board .head {
 	background: var(--mars-green);
 	border-radius: 4px 4px 2px 2px;
-	outline: 1px solid #085f08(0, 0, 0, 0.5);
+	outline: 1px solid #085f08;
 	outline-offset: -1px;
 	z-index: 5;
 	filter: drop-shadow(0 0 2px var(--mars-green));
