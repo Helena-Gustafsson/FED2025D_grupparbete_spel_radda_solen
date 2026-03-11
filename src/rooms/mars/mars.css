@@ -13,17 +13,21 @@
 
 /* ===== MARS ROOM ===== */
 #mars-room {
-	max-height: 62rem;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+	/* max-height: 62rem; */
+	/* display: flex; */
+	/* justify-content: center; */
+	/* align-items: center; */
 	/* padding: 20px; */
 	/* color: white; */
-	z-index: 0;
+	/* z-index: 0; */
+
+	/* * {
+		max-width: 100% !important;
+	} */
 }
 
 /* ===== INTRO ===== */
-.room-intro {
+/* .room-intro {
 	max-width: 600px;
 	text-align: center;
 	padding: 40px;
@@ -41,6 +45,11 @@
 	font-size: 1.2rem;
 	line-height: 1.8;
 	margin-bottom: 30px;
+} */
+
+.mars-viewport {
+	max-width: 100%;
+	padding-inline: 1rem;
 }
 
 /* ===== MARS GAME CONTAINER ===== */
@@ -48,7 +57,8 @@
 	/* width: 65vmin; */
 	/* height: 70vmin; */
 	width: 630px;
-	height: auto;
+	max-width: 100%;
+	/* height: auto; */
 	aspect-ratio: 1 / 1;
 	display: flex;
 	overflow: hidden;
@@ -81,12 +91,14 @@
 	background: rgba(0, 0, 0, 0.2);
 	grid-template-columns: repeat(30, minmax(0, 1fr));
 	grid-template-rows: repeat(30, minmax(0, 1fr));
-	overflow: hidden;
+	/* grid-template-columns: repeat(30, 10px);
+	grid-template-rows: repeat(30, 10px); */
+	/* overflow: hidden; */
 }
 
 /* Mat-behållaren (Mars-loggan) */
 .mars-play-board .food {
-	background-image: url("marslogo.svg"); /* Se till att namnet är exakt rätt nu! */
+	background-image: url(./marslogo.svg); /* Se till att namnet är exakt rätt nu! */
 	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;

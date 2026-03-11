@@ -11,13 +11,25 @@ function saveGameState(state: IGameState) {
 	localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
 }
 
-function getGameState(): IGameState {
-	const stateString = localStorage.getItem(STORAGE_KEY)
+const defaultState = {
+	playerName: "",
+	scores: [],
+	currentRoom: null,
+	elapsedTime: 0,
+}
 
-	if (stateString) {
-		return JSON.parse(stateString) as IGameState
+function getGameState(): IGameState {
+	try {
+		const stateString = localStorage.getItem(STORAGE_KEY)
+		if (stateString) {
+			return JSON.parse(stateString) as IGameState
+		} else {
+			return defaultState
+		}
+	} catch (error) {
+		console.error("Error parsing game state from localStorage: ", error)
+		return defaultState
 	}
-	return { playerName: "", scores: [], currentRoom: null, elapsedTime: 0 }
 }
 
 function savePlayerName(name: string) {

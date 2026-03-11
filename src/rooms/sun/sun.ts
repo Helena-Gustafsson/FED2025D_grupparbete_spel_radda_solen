@@ -15,7 +15,7 @@ export function initSunRoom(winner: boolean) {
 
 	container.querySelector(".sun-share")?.addEventListener("click", () => {
 		const totalScore = calculateTotalScore()
-		const shareText = `Jag räddade solen i och fick ${totalScore} poäng! Kan du slå mitt resultat? https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
+		const shareText = `Jag räddade solen och fick ${totalScore} poäng! Kan du slå mitt resultat? https://medieinstitutet.github.io/fed25d-js-intro-grupparbete-the-galactic-council/`
 
 		navigator.clipboard
 			.writeText(shareText)
@@ -83,6 +83,6 @@ function showEnding(success: boolean) {
 }
 
 function restartGame() {
-	location.reload()
 	localStorage.removeItem("gameState")
+	location.reload()
 }

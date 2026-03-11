@@ -21,7 +21,7 @@ const mercuryFeedback = document.querySelector(
 mercurySubmitBtn?.addEventListener("click", checkAnswer)
 
 // Enter-tangent
-mercuryAnswer?.addEventListener("keypress", (e) => {
+mercuryAnswer?.addEventListener("keydown", (e) => {
 	if (e.key === "Enter") checkAnswer()
 })
 

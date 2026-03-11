@@ -1,6 +1,7 @@
 .earth-viewport {
 	position: relative;
 	width: 630px;
+	max-width: 100%;
 	aspect-ratio: 1 / 1;
 	background-color: oklch(0% 0 0);
 	border-radius: 0.75rem;

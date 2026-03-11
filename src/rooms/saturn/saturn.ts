@@ -31,15 +31,15 @@ board.height = TILE_SIZE * ROWS
 interface IShip {
 	width: number
 	height: number
-	x_pos: number
-	y_pos: number
+	xPos: number
+	yPos: number
 }
 
 const ship: IShip = {
 	width: TILE_SIZE * 4,
 	height: TILE_SIZE * 2,
-	x_pos: board.width / 2 - TILE_SIZE,
-	y_pos: board.height - TILE_SIZE * 2,
+	xPos: board.width / 2 - TILE_SIZE,
+	yPos: board.height - TILE_SIZE * 2,
 }
 
 let shipImg: HTMLImageElement
@@ -49,8 +49,8 @@ interface IRock {
 	image: HTMLImageElement
 	width: number
 	height: number
-	x_pos: number
-	y_pos: number
+	xPos: number
+	yPos: number
 	alive: boolean
 }
 
@@ -128,13 +128,7 @@ export function initSaturnRoom() {
 
 		shipImg.onload = () => {
 			console.log("Image loaded successfully")
-			context.drawImage(
-				shipImg,
-				ship.x_pos,
-				ship.y_pos,
-				ship.width,
-				ship.height,
-			)
+			context.drawImage(shipImg, ship.xPos, ship.yPos, ship.width, ship.height)
 		}
 
 		shipImg.onerror = (err) => {
@@ -158,7 +152,7 @@ function startGame() {
 	rockImg.src = rockurl
 	rockArray.length = 0
 	bulletArray.length = 0
-	ship.x_pos = board.width / 2 - TILE_SIZE
+	ship.xPos = board.width / 2 - TILE_SIZE
 	rockVelocityX = 60
 
 	createRocks()
@@ -176,7 +170,7 @@ function resetGame() {
 
 	rockArray.length = 0
 	bulletArray.length = 0
-	ship.x_pos = board.width / 2 - TILE_SIZE
+	ship.xPos = board.width / 2 - TILE_SIZE
 	rockVelocityX = 60
 
 	stopClock()
@@ -201,8 +195,8 @@ function update(time: number) {
 	let maxX = -Infinity
 	for (const rock of rockArray) {
 		if (!rock.alive) continue
-		minX = Math.min(minX, rock.x_pos)
-		maxX = Math.max(maxX, rock.x_pos)
+		minX = Math.min(minX, rock.xPos)
+		maxX = Math.max(maxX, rock.xPos)
 	}
 	if (minX !== Infinity) {
 		if (minX + moveAmount < 0 || maxX + moveAmount + rockWidth > board.width) {
@@ -213,17 +207,17 @@ function update(time: number) {
 	if (hitEdge) {
 		rockVelocityX *= -1
 		for (let j = 0; j < rockArray.length; j++) {
-			rockArray[j].y_pos += rockHeight // Flytta ner alla stenar när de når kanten
+			rockArray[j].yPos += rockHeight // Flytta ner alla stenar när de når kanten
 		}
 	} else {
 		for (const rock of rockArray) {
 			if (!rock.alive) continue
-			rock.x_pos += moveAmount
+			rock.xPos += moveAmount
 		}
 	}
 
 	for (const rock of rockArray) {
-		if (rock.alive && rock.y_pos >= ship.y_pos) {
+		if (rock.alive && rock.yPos >= ship.yPos) {
 			gameOver = true
 		}
 	}
@@ -269,7 +263,7 @@ function update(time: number) {
 
 	// Ritar skeppet igen på den nya positionen
 	if (shipImg) {
-		context.drawImage(shipImg, ship.x_pos, ship.y_pos, ship.width, ship.height)
+		context.drawImage(shipImg, ship.xPos, ship.yPos, ship.width, ship.height)
 	}
 
 	for (let i = 0; i < rockArray.length; i++) {
@@ -278,13 +272,7 @@ function update(time: number) {
 			continue
 		}
 
-		context.drawImage(
-			rock.image,
-			rock.x_pos,
-			rock.y_pos,
-			rock.width,
-			rock.height,
-		)
+		context.drawImage(rock.image, rock.xPos, rock.yPos, rock.width, rock.height)
 	}
 
 	for (let i = 0; i < bulletArray.length; i++) {
@@ -352,13 +340,13 @@ function moveShip(e: KeyboardEvent) {
 		e.preventDefault()
 	}
 
-	if (e.code == "ArrowLeft" && ship.x_pos - shipVelocityX >= 0) {
-		ship.x_pos -= shipVelocityX // Flyttar en tile vänster, men inte längre än utanför bilden
+	if (e.code == "ArrowLeft" && ship.xPos - shipVelocityX >= 0) {
+		ship.xPos -= shipVelocityX // Flyttar en tile vänster, men inte längre än utanför bilden
 	} else if (
 		e.code == "ArrowRight" &&
-		ship.x_pos + shipVelocityX + ship.width <= board.width
+		ship.xPos + shipVelocityX + ship.width <= board.width
 	) {
-		ship.x_pos += shipVelocityX // Flyttar en tile göger, men inte längre än utanför bild
+		ship.xPos += shipVelocityX // Flyttar en tile göger, men inte längre än utanför bild
 	}
 }
 
@@ -369,8 +357,8 @@ function createRocks() {
 		for (let r = 0; r < rows; r++) {
 			const rock: IRock = {
 				image: rockImg,
-				x_pos: rockX + c * rockWidth,
-				y_pos: rockY + r * rockHeight,
+				xPos: rockX + c * rockWidth,
+				yPos: rockY + r * rockHeight,
 				width: rockWidth,
 				height: rockHeight,
 				alive: true,
@@ -391,8 +379,8 @@ function shoot(e: KeyboardEvent) {
 
 		// Skott
 		const bullet = {
-			x: ship.x_pos + (ship.width * 20) / 41,
-			y: ship.y_pos,
+			x: ship.xPos + (ship.width * 20) / 41,
+			y: ship.yPos,
 			width: TILE_SIZE / 8,
 			height: TILE_SIZE / 2,
 			used: false,
@@ -403,10 +391,10 @@ function shoot(e: KeyboardEvent) {
 
 function detectCollision(bullet: IBullet, rock: IRock) {
 	return (
-		bullet.x < rock.x_pos + rock.width &&
-		bullet.x + bullet.width > rock.x_pos &&
-		bullet.y < rock.y_pos + rock.height &&
-		bullet.y + bullet.height > rock.y_pos
+		bullet.x < rock.xPos + rock.width &&
+		bullet.x + bullet.width > rock.xPos &&
+		bullet.y < rock.yPos + rock.height &&
+		bullet.y + bullet.height > rock.yPos
 	)
 }
 
