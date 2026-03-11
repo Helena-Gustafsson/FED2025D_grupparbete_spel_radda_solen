@@ -3,6 +3,8 @@
 Scrum master: Märta
 
 PROJEKT BILD:
+<img width="2167" height="1153" alt="image" src="https://github.com/user-attachments/assets/7cde87df-816b-4090-8bbd-1f2802bc9aec" />
+
 
 ## ALLMÄNT ALLA
 
@@ -31,6 +33,7 @@ Rensade upp all utkommenterad kod i hela projektet (förutom enskilda rummen). S
 Gjorde vi retro där vi kom fram till att vi har haft en fint samarbete längs hela projektet (trots lite strul i början och två avhopp av medlemmar). Vi är nöjda att vi är klara med projektet och slutresultatet liknar visionen vi hade i början. Tråkigt att grupparbetet snart är över. Vissa av oss känner lite oroligt kring hur mycket kunskap man egentligen har, det går inte lika snabbt och lätt att lösa problem.
 
 Se bild på retro för denna vecka här nedanför:
-BILD HÄR!!
+<img width="1111" height="1089" alt="image" src="https://github.com/user-attachments/assets/ec45c02e-98a2-4435-85ea-dc9d79d719e9" />
+
 
 Efter retron gick vi igenom feedback från Copilot (som vi fick vid 21 igår), det var bara en kommentar och ca 8 småfix-grejer. Några av sakrna copilot gett feedback på valde vi att inte ändra då vi ansåg att det inte påverkade spelet. Men vi gick igenom allt och sållade ut det som inte var rimligt att ändra.
