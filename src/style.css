@@ -135,14 +135,17 @@ p {
 /* ================================ */
 
 main {
-	background-color: rgba(0, 0, 0, 0.5);
 	max-width: 62rem;
 	max-height: 62rem;
 	margin-inline: auto;
-	border-radius: 20px;
-	padding-top: 1rem;
-	padding-bottom: 2rem;
-	backdrop-filter: blur(6px);
+
+	> * {
+		background-color: rgba(0, 0, 0, 0.5);
+		backdrop-filter: blur(6px);
+		border-radius: 20px;
+		padding-top: 1rem;
+		padding-bottom: 2rem;
+	}
 }
 
 /* INKL FONT SIZE FOR PLANET CONTAINER */
@@ -273,14 +276,22 @@ button.neptune-button {
 }
 
 #about-us .about-us-list {
-	font-size: 1.3rem;
+	display: flex;
+	flex-flow: row wrap;
+	gap: 1rem;
 	line-height: 1.6;
-	list-style-position: inside;
+	list-style-type: none;
 	padding: 0;
 }
 
 #about-us .about-us-list a {
-	font-size: 1.2rem;
+	color: blanchedalmond;
+	text-decoration: none;
+
+	&:hover {
+		color: rgba(255, 220, 150, 1);
+		text-decoration: underline;
+	}
 }
 
 /* ========================== */

@@ -17,7 +17,6 @@ const mercurySubmitBtn = document.querySelector(
 const mercuryFeedback = document.querySelector(
 	"#mercury-feedback",
 ) as HTMLElement
-const mercuryHint = document.querySelector("#mercury-hint") as HTMLElement
 
 mercurySubmitBtn?.addEventListener("click", checkAnswer)
 
@@ -64,7 +63,6 @@ function showFeedback(message: string, type: "success" | "error"): void {
 function resetRoomState(): void {
 	mercuryAnswer.value = ""
 	mercuryFeedback.style.display = "none"
-	mercuryHint.style.display = "none"
 }
 
 function startNewGame() {
