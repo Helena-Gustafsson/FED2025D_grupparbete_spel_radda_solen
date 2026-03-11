@@ -43,7 +43,7 @@ function showEnding(success: boolean) {
 	const video = container?.querySelector(".sun-video") as HTMLVideoElement
 	const title = container?.querySelector(".sun-title") as HTMLElement
 
-	title.textContent = success ? "Grattis!" : "Tyvärr!"
+	title.textContent = success ? "Solen är räddad!" : "Uppdraget misslyckades!"
 	const description = container?.querySelector(
 		".sun-description",
 	) as HTMLElement
@@ -62,9 +62,9 @@ function showEnding(success: boolean) {
 		highScore.addOrUpdate(getPlayerName(), calculateTotalScore())
 
 		description.innerHTML = `
-		<p>Rätt kod! Hotet mot solen stoppades i sista stund. Solsystemet är räddat och planeterna fortsätter sin bana runt solen.<p> 
+		<p>${getPlayerName()}, du lyckades stoppa hotet mot solen och planeterna kan nu fortsätta sina banor i fred.<p> 
 		
-		<p>Det galaktiska rådet tackar dig för att du lyckades genomföra uppdraget.</p>
+		<p>Det galaktiska rådet tackar dig för att din insats!</p>
 		
 		<p class="small">Totala poäng: ${calculateTotalScore()}</p>
 		
@@ -73,12 +73,12 @@ function showEnding(success: boolean) {
 		video.src = failureVideo
 		video.play()
 
-		description.innerHTML = `<p>Fel kod. Uppdraget misslyckades.</p>
+		description.innerHTML = `<p> Tyvärr, ${getPlayerName()}.</p>
 			<p>
 				Solen exploderade i en gigantisk supernova och hela solsystemet
 				utplånades.
 			</p>
-			<p>Men du kan försöka igen. Starta raketen igen för att rädda solen!</p>`
+			<p>Men du kan försöka på nytt. Starta raketen igen för att rädda solen!</p>`
 	}
 }
 
