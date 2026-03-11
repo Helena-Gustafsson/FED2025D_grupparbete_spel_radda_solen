@@ -8,11 +8,14 @@ import { handleWin } from "../../shared/handle_win"
 
 let timer: Timer
 let timerDisplay: TimerDisplay
+let restartScheduled = false
+let showingWaveText = false
+let waveTextTimer = 0
 
 const backgroundImg = new Image()
 backgroundImg.src = backgroundUrl
 
-// board
+// Canvasen
 const TILE_SIZE = 41
 const ROWS = 16
 const COLUMNS = 16
@@ -24,7 +27,7 @@ if (!context) throw new Error("No 2D context")
 board.width = TILE_SIZE * COLUMNS
 board.height = TILE_SIZE * ROWS
 
-// ship
+// Skepp
 interface IShip {
 	width: number
 	height: number
@@ -40,7 +43,7 @@ const ship: IShip = {
 }
 
 let shipImg: HTMLImageElement
-const shipVelocityX = TILE_SIZE // skeppets moving speed
+const shipVelocityX = TILE_SIZE // Skeppets hastighet
 
 interface IRock {
 	image: HTMLImageElement
@@ -51,7 +54,7 @@ interface IRock {
 	alive: boolean
 }
 
-// rocks
+// Stenar
 const rockArray: IRock[] = []
 const rockWidth = TILE_SIZE
 const rockHeight = TILE_SIZE
@@ -59,11 +62,10 @@ const rockX = TILE_SIZE
 const rockY = TILE_SIZE
 let rockImg: HTMLImageElement
 
-const rockRows = 2
-const rockColumns = 13
-let rockVelocityX = 60 // pixlar per sekund
+const rockColumns = 14
+let rockVelocityX = 60 // Pixlar per sekund
 
-// bullets
+// Skott
 interface IBullet {
 	x: number
 	y: number
@@ -106,13 +108,6 @@ function stopClock() {
 	}
 }
 
-function handleRestartKey(e: KeyboardEvent) {
-	if (gameOver && e.code === "Enter" && !victory) {
-		resetGame()
-		startGame()
-	}
-}
-
 export function initSaturnRoom() {
 	timer = new Timer()
 
@@ -151,14 +146,14 @@ export function initSaturnRoom() {
 
 	document.addEventListener("keydown", moveShip)
 	document.addEventListener("keydown", shoot)
-	document.addEventListener("keydown", handleRestartKey)
 
 	initDom()
 }
 
 function startGame() {
 	started = true
-	// skapar nya stenar och bullets varje gång spelet startas
+	wave = 1
+	// skapar nya stenar och skott varje gång spelet startas
 	rockImg = new Image()
 	rockImg.src = rockurl
 	rockArray.length = 0
@@ -177,6 +172,7 @@ function startGame() {
 function resetGame() {
 	gameOver = false
 	victory = false
+	wave = 1
 
 	rockArray.length = 0
 	bulletArray.length = 0
@@ -217,7 +213,7 @@ function update(time: number) {
 	if (hitEdge) {
 		rockVelocityX *= -1
 		for (let j = 0; j < rockArray.length; j++) {
-			rockArray[j].y_pos += rockHeight // Flytta ner alla stenar när dom når kanten
+			rockArray[j].y_pos += rockHeight // Flytta ner alla stenar när de når kanten
 		}
 	} else {
 		for (const rock of rockArray) {
@@ -231,12 +227,12 @@ function update(time: number) {
 			gameOver = true
 		}
 	}
-	// bullets
+	// Skotten
 	for (let i = 0; i < bulletArray.length; i++) {
 		const bullet = bulletArray[i]
 		bullet.y += bulletVelocityY * deltaTime
 
-		// bullet collision med stenarna
+		// Skott-kollision med stenarna
 		for (let j = 0; j < rockArray.length; j++) {
 			const rock = rockArray[j]
 			if (!bullet.used && rock.alive && detectCollision(bullet, rock)) {
@@ -246,16 +242,19 @@ function update(time: number) {
 		}
 	}
 
-	// check for victory, don't draw the last bullet
+	// Kollar efter vinst, för att inte rita sista skottet
 	const anyAliveAfter = rockArray.some((r) => r.alive)
 	if (!anyAliveAfter && rockArray.length > 0) {
 		if (wave === 1) {
-			// lägt till en till våg med stenar, ska fixa lite med
+			// En till våg med stenarx2 + snabbare hastighet
 			wave = 2
+			rockVelocityX = 90
+
+			showingWaveText = true
+			waveTextTimer = 1 // Texten visas i 1 sekund
+
 			rockArray.length = 0
 			bulletArray.length = 0
-
-			createRocks()
 		} else {
 			victory = true
 			gameOver = true
@@ -265,7 +264,7 @@ function update(time: number) {
 
 	context.clearRect(0, 0, board.width, board.height) // Rensar skeppet på sidorna
 
-	// skojigare bakgrund ist för svart
+	// Skojigare bakgrund ist för svart
 	context.drawImage(backgroundImg, 0, 0, board.width, board.height)
 
 	// Ritar skeppet igen på den nya positionen
@@ -296,7 +295,7 @@ function update(time: number) {
 		}
 	}
 
-	// clear bullets
+	// Rensar skotten
 	while (
 		bulletArray.length > 0 &&
 		(bulletArray[0].used || bulletArray[0].y < 0)
@@ -305,28 +304,43 @@ function update(time: number) {
 	}
 
 	if (gameOver) {
-		context.fillStyle = "orange"
-		context.font = "32px courier"
-		context.textAlign = "center"
-		const msg = victory ? "" : "Åh nej, du blev träffad!"
-		context.fillText(msg, board.width / 2, 60, board.width - 20)
+		const line1 = "Åh nej, du blev träffad!"
+		const line2 = "Försök igen om 3 sekunder..."
 
-		if (!victory) {
-			context.font = "20px courier"
-			context.fillText(
-				"Tryck enter för att försöka igen",
-				board.width / 2,
-				100,
-				board.width - 20,
-			)
-		}
+		context.fillStyle = "orange"
+		context.textAlign = "center"
+		context.font = "40px courier"
+		context.fillText(line1, board.width / 2, 60)
+		context.font = "30px courier"
+		context.fillText(line2, board.width / 2, 100)
 
 		stopClock()
 
 		if (victory) {
 			handleWin("saturn", container, timer, timerDisplay)
+		} else if (!restartScheduled) {
+			restartScheduled = true
+			setTimeout(() => {
+				resetGame()
+				restartScheduled = false
+				startGame()
+			}, 3000)
 		}
 	} else {
+		if (showingWaveText) {
+			context.fillStyle = "yellow"
+			context.font = "40px courier"
+			context.textAlign = "center"
+			context.fillText("Våg två av stenar!", board.width / 2, board.height / 2)
+
+			waveTextTimer -= deltaTime
+
+			if (waveTextTimer <= 0) {
+				showingWaveText = false
+				createRocks()
+			}
+		}
+
 		requestAnimationFrame(update)
 	}
 }
@@ -335,22 +349,24 @@ function moveShip(e: KeyboardEvent) {
 	if (!started || gameOver) return
 
 	if (e.code === "ArrowLeft" || e.code === "ArrowRight") {
-		e.preventDefault() // Hindrar sidan från att flyttas höger/vänster
+		e.preventDefault()
 	}
 
 	if (e.code == "ArrowLeft" && ship.x_pos - shipVelocityX >= 0) {
-		ship.x_pos -= shipVelocityX // Move left one tile, men inte längre än utanför bilden
+		ship.x_pos -= shipVelocityX // Flyttar en tile vänster, men inte längre än utanför bilden
 	} else if (
 		e.code == "ArrowRight" &&
 		ship.x_pos + shipVelocityX + ship.width <= board.width
 	) {
-		ship.x_pos += shipVelocityX // Move right  one tile, men inte längre än utanför bild
+		ship.x_pos += shipVelocityX // Flyttar en tile göger, men inte längre än utanför bild
 	}
 }
 
 function createRocks() {
+	const rows = wave === 1 ? 2 : 4
+
 	for (let c = 0; c < rockColumns; c++) {
-		for (let r = 0; r < rockRows; r++) {
+		for (let r = 0; r < rows; r++) {
 			const rock: IRock = {
 				image: rockImg,
 				x_pos: rockX + c * rockWidth,
@@ -367,13 +383,13 @@ function createRocks() {
 function shoot(e: KeyboardEvent) {
 	if (!started || gameOver) return
 
-	// gör så att det inte går att håller nere space och skjuta ett streck
+	// Gör så att det inte går att håller nere space för att skjuta ett streck
 	if (e.repeat) return
 
 	if (e.code === "Space") {
-		e.preventDefault() // Hindrar space från att scrolla sidan
+		e.preventDefault()
 
-		//shoot
+		// Skott
 		const bullet = {
 			x: ship.x_pos + (ship.width * 20) / 41,
 			y: ship.y_pos,
@@ -387,10 +403,10 @@ function shoot(e: KeyboardEvent) {
 
 function detectCollision(bullet: IBullet, rock: IRock) {
 	return (
-		bullet.x < rock.x_pos + rock.width && // a's top left corner dosen't reach b's top right corner
-		bullet.x + bullet.width > rock.x_pos && // a's top right corner passes b's top left corner
-		bullet.y < rock.y_pos + rock.height && // a's top left corner dosen't reach b's bottom left corner
-		bullet.y + bullet.height > rock.y_pos // a's bottom left corner passes b's top left corner
+		bullet.x < rock.x_pos + rock.width &&
+		bullet.x + bullet.width > rock.x_pos &&
+		bullet.y < rock.y_pos + rock.height &&
+		bullet.y + bullet.height > rock.y_pos
 	)
 }
 
