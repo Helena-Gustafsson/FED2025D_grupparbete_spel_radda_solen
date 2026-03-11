@@ -9,6 +9,8 @@ import { handleWin } from "../../shared/handle_win"
 let timer: Timer
 let timerDisplay: TimerDisplay
 
+const SCORE_TO_WIN = 10
+
 export function initMarsRoom(): void {
 	timer = new Timer()
 
@@ -74,7 +76,7 @@ export function initMarsRoom(): void {
 		score = 0
 
 		gameOver = false
-		scoreElement.textContent = "0"
+		scoreElement.textContent = `0/${SCORE_TO_WIN}`
 
 		updateFoodPosition()
 	}
@@ -122,9 +124,9 @@ export function initMarsRoom(): void {
 			updateFoodPosition()
 			snakeBody.push([foodX, foodY])
 			score++
-			scoreElement.textContent = score.toString()
+			scoreElement.textContent = `${score}/${SCORE_TO_WIN}`
 
-			if (score >= 2) {
+			if (score >= SCORE_TO_WIN) {
 				clearInterval(intervalId)
 				handleWin("mars", container, timer, timerDisplay)
 				return

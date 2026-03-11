@@ -274,6 +274,10 @@ function triggerSplash() {
  */
 function handleVictory() {
 	gameWon = true
+
+	document.removeEventListener("keydown", handleKeydown)
+	document.removeEventListener("keyup", handleKeyup)
+
 	handleWin("jupiter", container, timer, timerDisplay)
 }
 

@@ -1,6 +1,6 @@
 /* ===== MARS FÄRGSCHEMA ===== */
 :root {
-	--mars-red: #c1440e;
+	--mars-red: brown;
 	--mars-orange: #ff6b35;
 	--mars-dark: #2d1b14;
 	--mars-light: #f4a261;
@@ -73,13 +73,12 @@
 
 /* ===== GAME DETAILS (Timer + Score) ===== */
 .game-details {
-	color: #b8c6dc;
 	font-weight: 500;
 	font-size: 1.2rem;
 	padding: 20px 27px;
 	display: flex;
 	justify-content: space-between;
-	background: rgba(0, 0, 0, 0.4);
+	background-color: var(--mars-red);
 }
 
 /* ===== PLAY BOARD (Snake-spelet) ===== */

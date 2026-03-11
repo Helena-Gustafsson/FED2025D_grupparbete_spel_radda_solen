@@ -161,7 +161,7 @@ headerLink?.addEventListener("click", () => {
 })
 
 //#region DEBUG
-
+/*
 const debugBar = document.createElement("div")
 
 debugBar.classList.add("debug-bar")
@@ -214,5 +214,5 @@ debugButtons.forEach((btn) => {
 	})
 	debugBar.appendChild(button)
 })
-
+*/
 //#endregion
