@@ -145,11 +145,12 @@ initAll()
 
 // HACK
 
-const hackCounter = localStorage.getItem("hackCounter") || "0"
 const headerLink = document.getElementById("reload-link")
 
 headerLink?.addEventListener("click", () => {
+	const hackCounter = localStorage.getItem("hackCounter") || "0"
 	const counter = parseInt(hackCounter) + 1
+
 	localStorage.setItem("hackCounter", counter.toString())
 
 	if (counter >= 5) {
