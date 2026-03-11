@@ -18,25 +18,27 @@
 
 		background-color: rgb(15, 166, 204);
 		border: solid 5px rgb(15, 166, 204);
+
+		max-width: 630px;
 	}
 
 	/* Korten */
 	.card {
-		min-width: 9.5rem;
-		min-height: 9.5rem;
+		/* min-width: 9.5rem;
+		min-height: 9.5rem; */
 		position: relative; /* behövs för att framsidan/baksidan av korten ska kunna ligga ovanpå varandra */
 	}
 
 	/* Grundposition för båda sidorna */
 	.card-front,
 	.card-back {
-		position: absolute; /* lägger dem ovanpå varandra */
-		inset: 0; /* fyller hela kortet */
 		backface-visibility: hidden; /* döljer baksidan när framsidan är vänd mot användaren */
 	}
 
 	.card-front {
 		border: solid 3px white;
+		position: absolute; /* lägger dem ovanpå varandra */
+		inset: 0; /* fyller hela kortet */
 	}
 
 	/* Framsidan överst */
@@ -53,6 +55,7 @@
 	.card img {
 		width: 100%;
 		height: 100%;
+		display: block;
 	}
 
 	/* Gör så att cardRotate kan rotera */

@@ -63,7 +63,7 @@ header {
 
 h1 {
 	text-transform: uppercase;
-	font-size: 6rem;
+	font-size: 3rem;
 	margin: 1rem;
 
 	background-color: rgba(0, 0, 0, 0.5);
@@ -72,6 +72,12 @@ h1 {
 	a {
 		color: inherit;
 		text-decoration: none;
+	}
+}
+
+@media screen and (width > 1024px) {
+	h1 {
+		font-size: 6rem;
 	}
 }
 
@@ -101,14 +107,14 @@ p {
 	justify-content: center;
 	align-items: center;
 	aspect-ratio: 1 / 1;
-	width: 665px;
+	/* width: 665px; */
 	margin-inline: auto;
 }
 
 .login-card form {
 	display: flex;
 	flex-direction: column;
-
+	align-items: center;
 	gap: 1rem;
 }
 
@@ -145,6 +151,7 @@ main {
 		border-radius: 20px;
 		padding-top: 1rem;
 		padding-bottom: 2rem;
+		padding-inline: 2rem;
 	}
 }
 
@@ -153,7 +160,8 @@ main {
 	font-size: 1.5rem;
 	position: relative;
 
-	width: 800px;
+	/* width: 800px; */
+	max-width: 100%;
 	line-height: 1.5;
 
 	margin-inline: auto;
@@ -189,8 +197,8 @@ main {
 /* ================= */
 
 button {
-	font-size: 2rem;
-	padding: 0.5rem 1.5rem;
+	font-size: 1rem;
+	padding: 0.25rem 0.75rem;
 	background-color: oklch(0% 0 0 / 0.5);
 	border: 2px solid blanchedalmond;
 	border-radius: 0.75rem;
@@ -200,6 +208,13 @@ button {
 		background-color 0.3s,
 		border-color 0.3s,
 		color 0.3s;
+}
+
+@media screen and (width > 1024px) {
+	button {
+		font-size: 2rem;
+		padding: 0.5rem 1.5rem;
+	}
 }
 
 /* Hover: glow */
