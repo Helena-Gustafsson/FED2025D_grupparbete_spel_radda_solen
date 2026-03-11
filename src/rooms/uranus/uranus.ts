@@ -5,12 +5,8 @@
 import "./uranus.css"
 import { planetCards } from "./planetcards"
 import memoryBackSvg from "./svg/memory-back.svg"
-
 import { Timer, TimerDisplay } from "../../shared/timer"
-// import { calculateScore } from "../../shared/score"
-
 import { globalTimer, globalTimerDisplay } from "../../global_timer"
-// import { saveScore, setCurrentRoom, setElapsedTime } from "../../shared/storage"
 import { handleWin } from "../../shared/handle_win"
 
 // ========================= //
@@ -123,23 +119,17 @@ export function initUranusRoom() {
 	//   CREATE CARD LOOP AND ELEMENTS  //
 	// ================================ //
 
+	// Loopar 16 gånger - hela längden av arrayen duplicatedCards
 	for (let i = 0; i < duplicatedCards.length; i++) {
-		// Loopar 16 gånger - hela längden av arrayen duplicatedCards
-
 		const planet = duplicatedCards[i] // Hämtar planet-objektet för detta kort genom indexet i arrayen
-
 		const card = document.createElement("div") // Skapar kortets ytter-container för korten som ska innehålla både framsidan och baksidan
 		card.classList.add("card") // Lägger till klassen "card"
 		card.tabIndex = 0 // gör kortet tabb-bart
-
 		card.dataset.planet = planet.name // sparar planetens namn på kortet för att kunna jämföra två kort i memory-logiken
-
 		const cardRotate = document.createElement("div") // Skapar containern som ska rotera vid flip
 		cardRotate.classList.add("card-rotate") // Lägger till klassen "card-rotate"
-
 		const cardFront = document.createElement("div") // Skapar en container för framsidan av kortet
 		cardFront.classList.add("card-front") // Lägger till klassen "card-front"
-
 		const cardBack = document.createElement("div") // Skapar en container för baksidan av kortet
 		cardBack.classList.add("card-back") // Lägger till klassen "card-back"
 
@@ -147,8 +137,8 @@ export function initUranusRoom() {
 		//   ADD FUNCTIONALITY FLIP, CLICK & KEY  //
 		// ====================================== //
 
-		let flippedCard = false // Variabel för att hålla koll på om kortet är vänt upp eller ner
-		// false = baksidan syns (grundläge)
+		// Variabel för att hålla koll på om kortet är vänt upp eller ner, false = baksidan syns (grundläge)
+		let flippedCard = false
 
 		function flipCard() {
 			// Funktion som vänder kortet
@@ -161,9 +151,8 @@ export function initUranusRoom() {
 			} else {
 				flippedCard = false // Om kortet är vänt → gör det ovänt
 			}
-
-			card.classList.toggle("flipped")
 			// Lägger till eller tar bort klassen "flipped" på kortet, används av CSS för att rotera kortet
+			card.classList.toggle("flipped")
 		}
 
 		function handleCardClick() {
