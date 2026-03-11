@@ -33,20 +33,17 @@
 		backface-visibility: hidden; /* döljer baksidan när framsidan är vänd mot användaren */
 	}
 
+	.card-back {
+		z-index: 1; /* ligger under framsidan */
+		transform: rotateY(0deg); /* baksidan synlig */
+	}
+
 	.card-front {
 		border: solid 3px white;
 		position: absolute; /* lägger dem ovanpå varandra */
 		inset: 0; /* fyller hela kortet */
-	}
-
-	/* Framsidan överst */
-	.card-front {
 		z-index: 2; /* ligger över baksidan */
-	}
-
-	/* Baksidan underst */
-	.card-back {
-		z-index: 1; /* ligger under framsidan */
+		transform: rotateY(180deg); /* framsidan gömd */
 	}
 
 	/*Bilderna*/
@@ -64,20 +61,9 @@
 		transform-style: preserve-3d; /* behövs för 3D-flip */
 	}
 
-	/* Grundläge: framsidan är vänd bort */
-	.card-front {
-		transform: rotateY(180deg); /* framsidan gömd */
-	}
-
-	/* Baksidan syns i grundläge */
-	.card-back {
-		transform: rotateY(0deg); /* baksidan synlig */
-	}
-
-	/* När kortet är vänt */
+	/* När kortet är vänt (180grader) */
 	.card.flipped .card-rotate {
 		transform: rotateY(180deg);
-		/* Framsidan syns genom att vänds upp 180 grader och baksidan göms genom att vändas ner 180 grader */
 	}
 
 	.card.matched {
@@ -88,6 +74,6 @@
 	.card:hover {
 		outline: 3px solid rgb(223, 173, 229); /* Visuell indikation för fokus */
 		box-shadow: 0 0 14px 6px rgba(180, 80, 255, 0.9);
-		cursor: pointer;
+		cursor: pointer; /*Vid musanvändning*/
 	}
 }
