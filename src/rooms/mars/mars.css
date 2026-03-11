@@ -98,7 +98,7 @@
 
 /* Mat-behållaren (Mars-loggan) */
 .mars-play-board .food {
-	background-image: url("./marslogo.svg"); /* Se till att namnet är exakt rätt nu! */
+	background-image: url(./marslogo.svg); /* Se till att namnet är exakt rätt nu! */
 	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;
