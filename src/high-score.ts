@@ -1,3 +1,5 @@
+import { highScores as defaultHighScores } from "./high-scores.json"
+
 const STORAGE_KEY = "highScore"
 const MAX_HIGH_SCORES = 10
 
@@ -50,3 +52,7 @@ export const highScore = {
 		this.save(scores.slice(0, MAX_HIGH_SCORES))
 	},
 }
+
+defaultHighScores.forEach((entry: HighScore) => {
+	highScore.addOrUpdate(entry.name, entry.score)
+})
