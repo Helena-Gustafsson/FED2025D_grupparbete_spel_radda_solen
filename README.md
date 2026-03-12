@@ -104,6 +104,42 @@ Under projektet har vi framför allt tränat på:
 ![START](https://github.com/user-attachments/assets/96f7ef08-3e45-4531-b933-112f25f6f574)
 Start sidan, Om oss, Logg-in, Välkommen/Neptunus
 
+#### URANUS
+
+![URANUS](https://github.com/user-attachments/assets/260413a5-3bec-40f4-ac45-7094dc479df8)
+
+#### SATURNUS
+
+![SATURNUS](https://github.com/user-attachments/assets/5744692e-a424-4c55-9c16-f156fe2c0d5b)
+
+#### JUPITER
+
+![JUPITER](https://github.com/user-attachments/assets/38726565-e6bb-40b3-850b-7005efbbad05)
+
+#### MARS
+
+![MARS](https://github.com/user-attachments/assets/55610d1e-8eac-4123-ab37-2f16b06ed7c0)
+
+#### JORDEN
+
+![JORDEN](https://github.com/user-attachments/assets/d44e55c8-98b0-4067-870c-2df3ec83ab1e)
+
+#### VENUS
+
+![VENUS](https://github.com/user-attachments/assets/609cd013-6811-41f0-8904-953663c5bc46)
+
+#### MERKURIUS
+
+![MERKURIUS](https://github.com/user-attachments/assets/b7d20b52-17a9-4135-9970-ecca672188cb)
+
+#### GAME OVER - LYCKAT RESULTAT!
+
+![GAME_OVER_LYCKAT](https://github.com/user-attachments/assets/a87b5a41-64aa-4115-b31f-e45a96c84866)
+
+#### GAME OVER - MISSLYCKAT RESULTAT...
+
+![GAME_OVER_MISSLYCKAT](https://github.com/user-attachments/assets/e7f59855-2000-4599-8b23-cdf715080c81)
+
 ## Förbättringar framöver
 
 Om projektet skulle utvecklas vidare:
