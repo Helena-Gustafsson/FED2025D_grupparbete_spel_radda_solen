@@ -99,10 +99,10 @@ Under projektet har vi framför allt tränat på:
 
 ### Bilder
 
-ex.
-![Startsida](./dokumentation/bild/startsida.png)
-![Highscore - ](./dokumentation/bilder/highscore.png)
-![Uranus - Memory](./dokumentation/bilder/uranus.png)
+#### START
+
+![START](https://github.com/user-attachments/assets/96f7ef08-3e45-4531-b933-112f25f6f574)
+Start sidan, Om oss, Logg-in, Välkommen/Neptunus
 
 ## Förbättringar framöver
 
