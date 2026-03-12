@@ -115,3 +115,7 @@ Om projektet skulle utvecklas vidare:
 5. Ljud, animationer och fler visuella effekter
 
 ![Lighthouse](image.png)
+
+![HTML validering](image-1.png)
+
+![CSS validering](image-2.png)
