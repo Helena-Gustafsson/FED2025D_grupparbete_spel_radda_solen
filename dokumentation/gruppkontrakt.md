@@ -13,16 +13,17 @@ Vilka "negativa förväntningar" kommer ni in i detta med?
 
 Obligatoriskt: Daily standup _varje vardagsmorgon_ kl. 09.00 - 09.15
 Resten av mötestiden 09.30 - 11.15 (12.00 vid behov) är även den obligatorisk där vi tillsammans bestämmer hur vi ska arbeta.
-**Om det är lektion så tar vi daily direkt efter lektionen.** 
+**Om det är lektion så tar vi daily direkt efter lektionen.**
 
 Vi är överens om att:
+
 - Vi kommer lägga mer tid på planering i början av projektet.
 - Loggar varje daily, som sparas under dokument/vecka/"daily_veckodag.md".
   **Utvärderar veckovis när det passar bäst att planera in dessa**
 - Större avstämningar måndagar och fredagar.
 - Vi avsätter tid för backlog refining varje vecka (cirka 1 h).
 - Vi avsätter tid för sprint planning varje vecka (cirka 1-2 h).
-- Vi avsätter tid för retrospektiv varje vecka (cirka 1 h).
+- Vi avsätter tid för retrospektiv varje vecka (cirka 1 h), på tisdagar.
 
 ## Möteskanaler & format
 
@@ -78,11 +79,13 @@ A:
   Vi roterar Scrummaster vad 2e dag. Helena börjar, Lottie, Märta, Anders, Gustav, osv.
 
 ## Personlighetstyp
+
 Vi alla tar på oss att kommunicera ifall man hamnar i ett stress-mode.
 Försöker uttrycka sig till en stressad medlem med eftertänksamhet, snällt tonfall, tydlig kommunikation osv.
 Den stressade försöker snälltolka allt som medlemmarna säger, och om något landar fel/skär sig: be om en reset-pause på 5 minuter och testa igen därefter.
 
 ### Hurdant reagerar varje gruppmedlem vid stress?
+
 Märta:
 Kan låsa sig, vill i första hand försöka lösa själv, kan tycka det är utmanande att be om hjälp, försöker hitta roten till.
 
@@ -91,7 +94,7 @@ Jag har tyvärr dåligt tålamod. Jag är dock ganska chill av mig, så undviker
 
 Helena:
 Vid kod-stress - behöver jag fokusera utan att bli störd.
-Gruppstress - Kan ev frysa till, men går oftast snabbt till problemlösning då jag är extremt lösningsorienterad, försöker analysera, summerar och funderar över hur man kan lösa utmaningen och komma vidare. Försöker kommunicera med gruppen och involvera gruppmedlemmar att bolla och gemmensamt kunna få fram ett bra resultat.  
+Gruppstress - Kan ev frysa till, men går oftast snabbt till problemlösning då jag är extremt lösningsorienterad, försöker analysera, summerar och funderar över hur man kan lösa utmaningen och komma vidare. Försöker kommunicera med gruppen och involvera gruppmedlemmar att bolla och gemmensamt kunna få fram ett bra resultat.
 
 Anders:
 Försöker få kontroll över triggern. Kan frysa till och försöker lösa i tystnad. Rör det gruppen vill jag diskutera med medlemmarna.
@@ -99,7 +102,6 @@ Försöker få kontroll över triggern. Kan frysa till och försöker lösa i ty
 Gustav:
 Fokuserar på att hålla lugnet om något strular. Systematisk problemlösning, försöker hitta vad det är som gör att det inte går.
 Har lättare att bli irriterad på sig själv än andra.
-
 
 Vilken roll brukar varje gruppmedlem ta på sig i ett grupparbete? Vilken roll har du "i det tysta" för dig själv?
 
@@ -132,8 +134,8 @@ Anders, Helena, Märta, Lottie
 **Pepparen:** Positiv, empatisk, skapar god stämning.
 Helena, Märta, Lottie
 
-
 ## Uppgiftsfördelning
+
 - Hur fördelas uppgifter?
   Vi fördelar uppgifterna under våra dagliga möten, efter daylies.
 - Hur kommunicerar man när man tar på sig en uppgift utanför daily standupen, eller ska man vänta till standupen?
@@ -148,8 +150,8 @@ Helena, Märta, Lottie
   Kopiera/klistra in kod som man har feedback/idéer till ändring på så är det enklare att hitta/justera (undvik screenshot).
   Layout-design är screenshot bättre för feedback.
 
-
 ## Övriga förväntningar
+
 - Vilken ambitionsnivå har vi?
   Vi siktar (tematiskt) mot stjärnorna, VG (även om man bara kan få G).
   Grund: Vi gör hellre någonting enkelt som är jättebra, snarare än ett super-advancerat som är halvbra.
@@ -188,8 +190,8 @@ Märta
 Anders
 Gustav
 
-
 ## Kodstandard
+
 - Hur skriver vi våra commit-meddelande?
   Vi skriver beskrivande men kortfattat på Engelska.
 - Hur indenterar vi vår kod?
