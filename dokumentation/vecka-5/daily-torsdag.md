@@ -3,8 +3,7 @@
 Scrum master: Märta
 
 PROJEKT BILD:
-<img width="1737" height="843" alt="image" src="https://github.com/user-attachments/assets/c0afc929-3a0f-43cb-9624-ea77ea05b3b6" />
-
+<img width="1737" height="843" alt="image" src="https://github.com/user-attachments/assets/dc356c10-daf6-4d11-861d-861d68664015" />
 
 ## ALLMÄNT ALLA
 
