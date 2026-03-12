@@ -9,7 +9,7 @@ import { handleWin } from "../../shared/handle_win"
 let timer: Timer
 let timerDisplay: TimerDisplay
 
-const SCORE_TO_WIN = 10
+const SCORE_TO_WIN = 20
 
 export function initMarsRoom(): void {
 	timer = new Timer()
