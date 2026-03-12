@@ -113,3 +113,5 @@ Om projektet skulle utvecklas vidare:
 3. Bättre mobilanpassning för alla spel
 4. Fler tester för spel-logik och poäng
 5. Ljud, animationer och fler visuella effekter
+
+![Lighthouse](image.png)
