@@ -13,6 +13,7 @@ let emptyTileIndex: number = -1
 let timer: Timer
 let timerDisplay: TimerDisplay
 const container = document.getElementById("venus-room")
+let completed = false
 
 export function initVenusRoom() {
 	if (!container) return
@@ -134,6 +135,8 @@ function handleKeyDown(ev: KeyboardEvent) {
 }
 
 function performMove(targetIdx: number) {
+	if (completed) return
+
 	const prevEmptyIdx = emptyTileIndex
 
 	// Byt plats på den klickade brickan och den tomma platsen [A, B] = [B, A]
@@ -147,7 +150,13 @@ function performMove(targetIdx: number) {
 	updateElementPosition(prevEmptyIdx)
 	updateElementPosition(emptyTileIndex)
 
-	if (isSolved()) handleWin("venus", container, timer, timerDisplay)
+	if (isSolved()) {
+		completed = true
+
+		setTimeout(() => {
+			handleWin("venus", container, timer, timerDisplay)
+		}, 400)
+	}
 }
 
 function renderAllPositions() {
