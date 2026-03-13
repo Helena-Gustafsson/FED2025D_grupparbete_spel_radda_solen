@@ -13,7 +13,7 @@ Man reser mellan planeter, löser spel och pussel, och försoker få så bra tid
 - Genre: Escape room / minispel
 - Tema: Solsystemet
 - Mål: Ta dig genom alla planeter och lös sista kodlåset på Merkurius
-- Fokus: JavaScript, DOM, spel-logik, samarbete i team/agila metoder
+- Fokus: JavaScript (Typescript), DOM, spel-logik, samarbete i team/agila metoder
 
 ## Team
 
@@ -24,15 +24,15 @@ Projektet startade med 6 medlemmar och lämnades in av 4:
 - Lottie
 - Helena
 
-## Funktioner
+## Beskrivning
 
 - Flera olika minispel i olika rum
 - Global timer och poängsystem
-- Progression mellan planeter
+- Spelflöde mellan planeterna
 - High-score och sparad spelstatus
 - Tangentbordsstöd (tab, enter och i flera spel piltangenter/space)
 
-## Spelupplagg
+## Spelupplägg
 
 Spelaren färdas genom planeterna i ordningen:
 
@@ -68,17 +68,17 @@ För att använda sig av detta hack med resultat krävs det att man klickar 5 g�
         1. Klona repot
         2. Installera beroenden med npm install
         3. Starta utvecklingsservern med npm run dev
-        4. Oppna adressen som visas i terminalen
+        4. Öppna adressen som visas i terminalen
 
 ### Scripts
 
     - npm run dev: startar projektet lokalt
     - npm run build: bygger projektet for produktion
-    - npm run preview: kor den byggda versionen lokalt
+    - npm run preview: kör den byggda versionen lokalt
 
 ### Tillgänglighet och responsivitet
 
-Spelet är i huvudsak byggt för laptop, men är responsivt och fungerar på mindre skärmar.
+Spelet är i huvudsak byggt för desktop, men är responsivt och fungerar på mindre skärmar.
 
 Vi har arbetat med grundläggande tillgänglighet, bland annat tangentbordsnavigering.
 
@@ -96,6 +96,16 @@ Under projektet har vi framför allt tränat på:
 - Planering i sprintar och dagliga standups
 - Dela upp ansvar mellan olika spel/rum
 - Jobba med större kodbas i TypeScript
+
+## Förbättringar framöver
+
+Om projektet skulle utvecklas vidare:
+
+1. Addera samtliga krav som var i uppgiften som behövde bortprioriteras pga bortfall av gruppmedlemmar
+2. Fler nivåer/svårighetsgrader
+3. Bättre mobilanpassning för alla spel
+4. Fler tester för spel-logik och poäng
+5. Ljud, animationer och fler visuella effekter
 
 ### Bilder
 
@@ -140,15 +150,11 @@ Start sidan, Om oss, Logg-in, Välkommen/Neptunus
 
 ![GAME_OVER_MISSLYCKAT](https://github.com/user-attachments/assets/e7f59855-2000-4599-8b23-cdf715080c81)
 
-## Förbättringar framöver
+#### HIGHSCORE
 
-Om projektet skulle utvecklas vidare:
+<img width="1905" height="911" alt="image" src="https://github.com/user-attachments/assets/096641db-f988-49ea-b70f-da7731c3db21" />
 
-1. Addera samtliga krav som i uppgiften klassas som "nice to have", eftersom vi mist 2 medlemmar under arbetets gång.
-2. Fler nivåer/svårighetsgrader
-3. Bättre mobilanpassning för alla spel
-4. Fler tester för spel-logik och poäng
-5. Ljud, animationer och fler visuella effekter
+#### LIGHTHOUSE & VALIDERING
 
 ![Lighthouse](image.png)
 
