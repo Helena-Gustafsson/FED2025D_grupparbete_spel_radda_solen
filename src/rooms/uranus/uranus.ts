@@ -62,6 +62,11 @@ export function initUranusRoom() {
 	// Låser spelet så att man inte kan vända fler kort under jämförelsen
 	let lockCards = false
 
+	//Fördröjning så korten syns innan nästa spel
+	function delayCompletedRoom() {
+		completedRoom() //
+	}
+
 	// Hanterar när ett kort vänds
 	function handleCardFlip(card: HTMLDivElement) {
 		if (lockCards) return // spelet är låst → gör inget
@@ -111,7 +116,7 @@ export function initUranusRoom() {
 			document.querySelectorAll(".card.matched").length ===
 			duplicatedCards.length
 		) {
-			completedRoom() // Alla kort matchade → visa vinstlager och aktivera nästa-rum-knappen
+			setTimeout(delayCompletedRoom, ONE_SECOND) //  Lägger in 1 sec när alla kort matchade → visa vinstlager och aktivera nästa-rum-knappen
 		}
 	}
 
