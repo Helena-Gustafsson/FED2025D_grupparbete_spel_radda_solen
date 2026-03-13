@@ -1,5 +1,3 @@
 import { defineConfig } from "vite"
 
-export default defineConfig({
-	base: "/fed25d-js-intro-grupparbete-the-galactic-council/",
-})
+export default defineConfig({ base: "/FED2025D_grupparbete_spel_radda_solen/" })
