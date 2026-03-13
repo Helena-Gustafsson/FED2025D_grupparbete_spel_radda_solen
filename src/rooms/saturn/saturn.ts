@@ -16,16 +16,17 @@ const backgroundImg = new Image()
 backgroundImg.src = backgroundUrl
 
 // Canvasen
-const TILE_SIZE = 41
-const ROWS = 16
+
 const COLUMNS = 16
 
 const board = document.getElementById("saturn-board") as HTMLCanvasElement
 const context = board.getContext("2d") as CanvasRenderingContext2D | null
 if (!context) throw new Error("No 2D context")
 
-board.width = TILE_SIZE * COLUMNS
-board.height = TILE_SIZE * ROWS
+board.width = 630
+board.height = 630
+
+const TILE_SIZE = board.width / COLUMNS
 
 // Skepp
 interface IShip {
@@ -36,7 +37,7 @@ interface IShip {
 }
 
 const ship: IShip = {
-	width: TILE_SIZE * 4,
+	width: TILE_SIZE * 2,
 	height: TILE_SIZE * 2,
 	xPos: board.width / 2 - TILE_SIZE,
 	yPos: board.height - TILE_SIZE * 2,
@@ -54,16 +55,16 @@ interface IRock {
 	alive: boolean
 }
 
+const rockColumns = 14
+let rockVelocityX = 60 // Pixlar per sekund
+
 // Stenar
 const rockArray: IRock[] = []
 const rockWidth = TILE_SIZE
 const rockHeight = TILE_SIZE
-const rockX = TILE_SIZE
+const rockX = (board.width - rockColumns * rockWidth) / 2
 const rockY = TILE_SIZE
 let rockImg: HTMLImageElement
-
-const rockColumns = 14
-let rockVelocityX = 60 // Pixlar per sekund
 
 // Skott
 interface IBullet {
@@ -297,9 +298,9 @@ function update(time: number) {
 
 		context.fillStyle = "orange"
 		context.textAlign = "center"
-		context.font = "40px courier"
+		context.font = "bold 40px Courier New"
 		context.fillText(line1, board.width / 2, 60)
-		context.font = "30px courier"
+		context.font = "bold 30px Courier New"
 		context.fillText(line2, board.width / 2, 100)
 
 		stopClock()
@@ -319,6 +320,7 @@ function update(time: number) {
 			context.fillStyle = "yellow"
 			context.font = "40px courier"
 			context.textAlign = "center"
+			context.textBaseline = "middle"
 			context.fillText("Våg två av stenar!", board.width / 2, board.height / 2)
 
 			waveTextTimer -= deltaTime
@@ -379,7 +381,7 @@ function shoot(e: KeyboardEvent) {
 
 		// Skott
 		const bullet = {
-			x: ship.xPos + (ship.width * 20) / 41,
+			x: ship.xPos + ship.width / 2 - TILE_SIZE / 16,
 			y: ship.yPos,
 			width: TILE_SIZE / 8,
 			height: TILE_SIZE / 2,
